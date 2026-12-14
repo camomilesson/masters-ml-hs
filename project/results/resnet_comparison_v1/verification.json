@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "frozen split/embedding provenance unchanged",
+    "same common warmup weights and initial predictions for both arms",
+    "same validation IDs, no excluded images in fitting/predictions",
+    "scores and threshold accuracies recompute from saved predictions",
+    "checkpoint selection matches lowest validation median in history",
+    "only declared trainable weights changed; all BN buffers and frozen prefix unchanged",
+    "partial selected checkpoint changes layer4 when selected_epoch>0",
+    "raw-image checkpoint inference agrees with cache-based predictions on 8 train/validation examples",
+    "independent sklearn haversine error spot checks",
+    "per-epoch timer values plausible after corrected execution"
+  ],
+  "raw_image_vs_saved_max_drift_km": {
+    "frozen": 0.0,
+    "partial": 0.0
+  },
+  "verification_device": "mps"
+}

@@ -1,0 +1,6 @@
+{
+  "repo_id": "osv5m/osv5m",
+  "revision_observed": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+  "last_modified": "2024-04-27T01:39:53.000Z",
+  "note": "Revision observed during pilot; image bytes are independently validated against saved ZIP CRCs."
+}

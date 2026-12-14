@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "original_baseline_reproduction": true,
+  "disjoint_training_validation_holdout_sequences": true,
+  "minimum_training_to_heldout_km": 1.0000165827410454,
+  "fresh_holdout_scored": false,
+  "official_test_rescored": false,
+  "scores_independently_recomputed": true,
+  "protocol_sha256": "8745ed230dfc87070c3bb85efa3a5f5301e98c106d75aafebf8481637bb3ba90"
+}

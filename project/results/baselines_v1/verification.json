@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "prediction hashes and frozen split hash",
+    "same 2000 validation IDs for every model",
+    "all 6396 training references eligible; no validation/excluded retrieval entries",
+    "ridge scaler fit to retained training features only",
+    "saved metrics and threshold scores recompute from prediction CSV",
+    "independent sklearn haversine spot checks",
+    "retrieved coordinates agree with retained reference IDs",
+    "serialized regressors reproduce saved predictions"
+  ]
+}

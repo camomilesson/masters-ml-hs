@@ -1,0 +1,16 @@
+{
+  "images": 20000,
+  "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+  "manifest_sha256": "4628da126a03368dd68bc3ffbe877e75a406419e720a064be603b420ae65ea02",
+  "embedding_sha256": "1bf835f4c8f158df25952f8c1e3474a212b26b6abc01a5944f28ab03a6a7b8fa",
+  "shape": [
+    20000,
+    768
+  ],
+  "dtype": "float32",
+  "device": "mps",
+  "batch_size": 16,
+  "elapsed_seconds": 1624.217559624929,
+  "preprocessing": "same pinned official CLIPImageProcessor as pilot",
+  "holdout": "not encoded or scored"
+}

@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "f74a543bfdaf0cc85a261b06a97886d642473b8f5c0f3fd35df6ef90f50b65a3",
+  "holdout_manifest_sha256": "3995d7fc8f554b3aeccf3b863bd6fc3dbfdbaeb72bcf39a9f98448938b701a7f",
+  "encoder_id": "geolocal/StreetCLIP",
+  "encoder_revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+  "shape": [
+    1000,
+    768
+  ],
+  "dtype": "float32",
+  "device": "mps",
+  "batch_size": 16,
+  "elapsed_seconds": 77.62771845888346,
+  "images_per_second": 12.88199653232966,
+  "embedding_sha256": "ed827b8a7813704bc45f2153014331bef448d06af73321416309d6a80d4c6d64",
+  "cache_bytes": 3072000,
+  "timing": "decode/preprocess, frozen inference, CPU copy, incremental writes and MPS synchronization; local model loading and one warmup batch excluded"
+}

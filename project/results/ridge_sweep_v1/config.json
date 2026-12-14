@@ -1,0 +1,18 @@
+{
+  "alphas": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "selection": "lowest validation median geographic error; first (smaller alpha) wins exact ties",
+  "feature_scaling": "train-only StandardScaler",
+  "target": "fixed WGS84 AEQD east/north kilometers",
+  "solver": "cholesky",
+  "fit_intercept": true,
+  "threads": 6
+}

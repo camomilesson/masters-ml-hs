@@ -1,0 +1,103 @@
+{
+  "training": {
+    "6396": {
+      "unique_sequences": 6396,
+      "images_per_sequence_histogram": {
+        "1": 6396
+      },
+      "regions": {
+        "Andalusia": 895,
+        "Aragon": 396,
+        "Asturias": 195,
+        "Basque Country": 220,
+        "Cantabria": 196,
+        "Castille and Leon": 1347,
+        "Castille-La Mancha": 272,
+        "Catalonia": 979,
+        "Extremadura": 410,
+        "Galicia": 538,
+        "La Rioja": 95,
+        "Madrid": 222,
+        "Murcia": 67,
+        "Navarre": 182,
+        "Valencia": 382
+      },
+      "validation_nearest_reference_median_km": 2.034415901205751,
+      "validation_nearest_reference_mean_km": 2.909697278080811
+    },
+    "16396": {
+      "unique_sequences": 12580,
+      "images_per_sequence_histogram": {
+        "1": 10325,
+        "2": 1242,
+        "3": 465,
+        "4": 548
+      },
+      "regions": {
+        "Andalusia": 2196,
+        "Aragon": 988,
+        "Asturias": 379,
+        "Basque Country": 880,
+        "Cantabria": 481,
+        "Castille and Leon": 2594,
+        "Castille-La Mancha": 536,
+        "Catalonia": 3071,
+        "Extremadura": 771,
+        "Galicia": 1277,
+        "La Rioja": 161,
+        "Madrid": 1348,
+        "Murcia": 126,
+        "Navarre": 467,
+        "Valencia": 1121
+      },
+      "validation_nearest_reference_median_km": 1.6305278346508278,
+      "validation_nearest_reference_mean_km": 2.499029885383902
+    },
+    "26396": {
+      "unique_sequences": 12580,
+      "images_per_sequence_histogram": {
+        "1": 6294,
+        "2": 2001,
+        "3": 1040,
+        "4": 3245
+      },
+      "regions": {
+        "Andalusia": 3454,
+        "Aragon": 1346,
+        "Asturias": 667,
+        "Basque Country": 1402,
+        "Cantabria": 884,
+        "Castille and Leon": 4136,
+        "Castille-La Mancha": 688,
+        "Catalonia": 5107,
+        "Extremadura": 1211,
+        "Galicia": 2276,
+        "La Rioja": 286,
+        "Madrid": 1945,
+        "Murcia": 219,
+        "Navarre": 822,
+        "Valencia": 1953
+      },
+      "validation_nearest_reference_median_km": 1.499468675230117,
+      "validation_nearest_reference_mean_km": 2.3713227979242277
+    }
+  },
+  "fresh_holdout_regions": {
+    "Andalusia": 106,
+    "Aragon": 16,
+    "Asturias": 29,
+    "Basque Country": 68,
+    "Cantabria": 54,
+    "Castille and Leon": 136,
+    "Castille-La Mancha": 4,
+    "Catalonia": 235,
+    "Extremadura": 35,
+    "Galicia": 109,
+    "La Rioja": 11,
+    "Madrid": 63,
+    "Murcia": 2,
+    "Navarre": 37,
+    "Valencia": 95
+  },
+  "holdout_policy": "metadata audit only; no feature/model/prediction examination"
+}

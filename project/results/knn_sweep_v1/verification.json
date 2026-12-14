@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "frozen split and embedding provenance unchanged",
+    "reference index contains retained training only",
+    "k=1 controls reproduce original baseline",
+    "all candidates use identical 2000 validation IDs",
+    "exported metrics recompute from predictions",
+    "medoid predictions reference retained training points"
+  ]
+}

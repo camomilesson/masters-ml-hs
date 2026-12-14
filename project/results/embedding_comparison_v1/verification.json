@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "frozen split and embedding hashes match initial baselines",
+    "alpha=1 control reproduces original ridge validation median",
+    "minimum validation median selects ridge alpha and MLP checkpoint",
+    "same train/validation IDs and no excluded rows in prediction files",
+    "feature scaler and target center/scale fit retained training only",
+    "saved metrics and threshold scores recompute from predictions",
+    "independent sklearn haversine spot checks",
+    "serialized ridge and CPU MLP checkpoint reproduce saved predictions (MLP tolerance 0.001 degrees across CPU/MPS)"
+  ]
+}

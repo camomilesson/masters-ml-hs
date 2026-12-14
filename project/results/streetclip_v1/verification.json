@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "same frozen split and image order as ResNet18",
+    "StreetCLIP embedding cache hash/shape/finiteness verified",
+    "same eight-alpha ridge and five-k/three-aggregation search spaces",
+    "all 15 candidates share the same 2000 validation IDs",
+    "candidate metrics and threshold scores recompute from prediction CSVs",
+    "independent sklearn haversine error spot checks",
+    "medoids reference retained training IDs only",
+    "ridge scaler fit to 6396 retained-training feature rows",
+    "serialized selected ridge reproduces saved predictions",
+    "k=1 aggregation controls agree and selected configurations minimize declared criteria"
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "holdout_row": 558,
+    "id": "486998959184242",
+    "selected_training_id": "831820570755441",
+    "zero_based_error_rank": 100,
+    "error_km": 2.289120806515909
+  },
+  {
+    "holdout_row": 642,
+    "id": "465202644708432",
+    "selected_training_id": "820381288685257",
+    "zero_based_error_rank": 500,
+    "error_km": 21.25614338306071
+  },
+  {
+    "holdout_row": 290,
+    "id": "264497895707033",
+    "selected_training_id": "1055420775312404",
+    "zero_based_error_rank": 900,
+    "error_km": 385.4358881824732
+  }
+]

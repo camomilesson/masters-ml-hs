@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "frozen split and StreetCLIP provenance preserved",
+    "KMeans label arrays and classifier/scaler use 6396 retained-training rows",
+    "saved classifier reproduces gate probabilities from image embeddings only",
+    "all finite retrieval candidates are retained training rows in the predicted top areas",
+    "all 60 candidates share identical validation rows",
+    "candidate scores and threshold accuracies recompute from saved errors",
+    "independent sklearn haversine spot checks",
+    "medoid predictions match an eligible retrieved training point",
+    "declared median/mean selection rules reproduced"
+  ],
+  "notes": "Validation coordinates assign nearest-center diagnostic labels only, not gates. No official-test evaluation."
+}

@@ -1,0 +1,72 @@
+Loading pinned StreetCLIP vision model on mps
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 35568.02it/s]
+[transformers] [1mCLIPVisionModelWithProjection LOAD REPORT[0m from: geolocal/StreetCLIP
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+256/10000 StreetCLIP embeddings; 19.9 sec cumulative extraction
+512/10000 StreetCLIP embeddings; 40.3 sec cumulative extraction
+768/10000 StreetCLIP embeddings; 60.8 sec cumulative extraction
+1024/10000 StreetCLIP embeddings; 80.9 sec cumulative extraction
+1280/10000 StreetCLIP embeddings; 101.0 sec cumulative extraction
+1536/10000 StreetCLIP embeddings; 121.2 sec cumulative extraction
+1792/10000 StreetCLIP embeddings; 141.9 sec cumulative extraction
+2048/10000 StreetCLIP embeddings; 163.2 sec cumulative extraction
+2304/10000 StreetCLIP embeddings; 184.6 sec cumulative extraction
+2560/10000 StreetCLIP embeddings; 206.2 sec cumulative extraction
+2816/10000 StreetCLIP embeddings; 227.9 sec cumulative extraction
+3072/10000 StreetCLIP embeddings; 249.8 sec cumulative extraction
+3328/10000 StreetCLIP embeddings; 271.5 sec cumulative extraction
+3584/10000 StreetCLIP embeddings; 292.7 sec cumulative extraction
+3840/10000 StreetCLIP embeddings; 314.0 sec cumulative extraction
+4096/10000 StreetCLIP embeddings; 335.2 sec cumulative extraction
+4352/10000 StreetCLIP embeddings; 356.0 sec cumulative extraction
+4608/10000 StreetCLIP embeddings; 376.7 sec cumulative extraction
+4864/10000 StreetCLIP embeddings; 397.7 sec cumulative extraction
+5120/10000 StreetCLIP embeddings; 418.8 sec cumulative extraction
+5376/10000 StreetCLIP embeddings; 439.6 sec cumulative extraction
+5632/10000 StreetCLIP embeddings; 460.6 sec cumulative extraction
+5888/10000 StreetCLIP embeddings; 481.8 sec cumulative extraction
+6144/10000 StreetCLIP embeddings; 503.2 sec cumulative extraction
+6400/10000 StreetCLIP embeddings; 524.5 sec cumulative extraction
+6656/10000 StreetCLIP embeddings; 546.0 sec cumulative extraction
+6912/10000 StreetCLIP embeddings; 567.2 sec cumulative extraction
+7168/10000 StreetCLIP embeddings; 588.2 sec cumulative extraction
+7424/10000 StreetCLIP embeddings; 610.1 sec cumulative extraction
+7680/10000 StreetCLIP embeddings; 631.4 sec cumulative extraction
+7936/10000 StreetCLIP embeddings; 653.0 sec cumulative extraction
+8192/10000 StreetCLIP embeddings; 674.6 sec cumulative extraction
+8448/10000 StreetCLIP embeddings; 695.8 sec cumulative extraction
+8704/10000 StreetCLIP embeddings; 717.1 sec cumulative extraction
+8960/10000 StreetCLIP embeddings; 738.3 sec cumulative extraction
+9216/10000 StreetCLIP embeddings; 759.8 sec cumulative extraction
+9472/10000 StreetCLIP embeddings; 780.9 sec cumulative extraction
+9728/10000 StreetCLIP embeddings; 803.0 sec cumulative extraction
+9984/10000 StreetCLIP embeddings; 824.7 sec cumulative extraction
+10000/10000 StreetCLIP embeddings; 826.2 sec cumulative extraction
+Extraction complete {"model": {"model_id": "geolocal/StreetCLIP", "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea", "representation": "unnormalized projected image_embeds from CLIPVisionModelWithProjection; cosine retrieval handles L2 normalization internally; ridge uses train-only StandardScaler", "dtype": "float32", "expected_dimensions": 768, "preprocessing": "pinned official CLIPImageProcessor (RGB, bicubic resize336, center crop336, CLIP normalization)", "benchmark_batch_sizes": [4, 8, 16], "benchmark_images": 64, "benchmark_warmup_batches": 1, "extraction_rows": "all 10000 pilot images in frozen manifest order; no training/fine-tuning", "trust_remote_code": false}, "device": "mps", "parameters": 304293888, "model_and_processor_load_seconds": 1.3240491668693721, "versions": {"python": "3.11.15", "torch": "2.15.0", "transformers": "5.27.0"}, "timing": "JPEG decode, pinned official preprocessing, loading, forward pass, CPU feature copy and MPS synchronization; excludes model load and one warmup batch", "manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638", "batch_size": 16, "images": 10000, "shape": [10000, 768], "cache_bytes": 30720000, "elapsed_seconds": 826.2488302499987, "images_per_second": 12.102891567149683, "embedding_sha256": "de60378fdae7c602c96dff1351a575e841c07dd0cf62634d00e4acd1a5046932", "resumed_from": 0}

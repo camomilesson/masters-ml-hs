@@ -1,0 +1,40 @@
+{
+  "model": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "representation": "unnormalized projected image_embeds from CLIPVisionModelWithProjection; cosine retrieval handles L2 normalization internally; ridge uses train-only StandardScaler",
+    "dtype": "float32",
+    "expected_dimensions": 768,
+    "preprocessing": "pinned official CLIPImageProcessor (RGB, bicubic resize336, center crop336, CLIP normalization)",
+    "benchmark_batch_sizes": [
+      4,
+      8,
+      16
+    ],
+    "benchmark_images": 64,
+    "benchmark_warmup_batches": 1,
+    "extraction_rows": "all 10000 pilot images in frozen manifest order; no training/fine-tuning",
+    "trust_remote_code": false
+  },
+  "device": "mps",
+  "parameters": 304293888,
+  "model_and_processor_load_seconds": 1.3240491668693721,
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0",
+    "transformers": "5.27.0"
+  },
+  "timing": "JPEG decode, pinned official preprocessing, loading, forward pass, CPU feature copy and MPS synchronization; excludes model load and one warmup batch",
+  "manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+  "batch_size": 16,
+  "images": 10000,
+  "shape": [
+    10000,
+    768
+  ],
+  "cache_bytes": 30720000,
+  "elapsed_seconds": 826.2488302499987,
+  "images_per_second": 12.102891567149683,
+  "embedding_sha256": "de60378fdae7c602c96dff1351a575e841c07dd0cf62634d00e4acd1a5046932",
+  "resumed_from": 0
+}

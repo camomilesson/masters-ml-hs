@@ -1,0 +1,8 @@
+# Downloaded images, embeddings, activations and fitted model weights.
+/data/
+# Large source-image archive indexes; keep summary audits and split manifests.
+/audit/images_*.json
+# Local Python and model-download caches.
+__pycache__/
+.venv/
+.cache/

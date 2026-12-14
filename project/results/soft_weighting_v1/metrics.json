@@ -1,0 +1,127 @@
+{
+  "completed_utc": "2026-12-11T14:42:30.900059+00:00",
+  "config": {
+    "lambdas": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "score": "cosine_similarity + lambda * log(max(P(training_area | query), 1e-12))",
+    "probability_floor": 1e-12,
+    "k": 5,
+    "aggregation": "same inverse ORIGINAL cosine-distance weighted geographic medoid; soft score changes neighbour ranking only",
+    "classifier": "reuse saved expanded K60 StandardScaler+LogisticRegression C1; no refit or calibration",
+    "training_images": 26396,
+    "validation_images": 2000,
+    "selection": "lowest development validation median km, first lambda wins exact ties; compare selected soft candidate against unchanged hard gate",
+    "control": "lambda0 is unrestricted k5 weighted medoid; also reproduce existing hard top3 k5 baseline",
+    "evaluation": "original development validation only; fresh holdout and official test not scored",
+    "model_sha256": "4187276a26e529d044f9a020f9b410728489b55fbd51cdb1bac79451d958470e",
+    "expansion_protocol_sha256": "8745ed230dfc87070c3bb85efa3a5f5301e98c106d75aafebf8481637bb3ba90"
+  },
+  "protocol_sha256": "f9f5cb3e749b4ccba3324de1d5d536dcc06f9542f2d5be455513656c0716a4fe",
+  "scores": [
+    {
+      "lambda": 0,
+      "images": 2000,
+      "median_km": 53.71141854945071,
+      "mean_km": 150.76607580278272,
+      "p90_km": 445.5146375133911,
+      "within_25_km": 0.37,
+      "within_50_km": 0.4885,
+      "within_100_km": 0.5975
+    },
+    {
+      "lambda": 0.005,
+      "images": 2000,
+      "median_km": 37.447025123037555,
+      "mean_km": 124.14839520381571,
+      "p90_km": 394.97016076512705,
+      "within_25_km": 0.4205,
+      "within_50_km": 0.5605,
+      "within_100_km": 0.668
+    },
+    {
+      "lambda": 0.01,
+      "images": 2000,
+      "median_km": 42.5121608972505,
+      "mean_km": 132.73018847787947,
+      "p90_km": 409.2755247998961,
+      "within_25_km": 0.4,
+      "within_50_km": 0.5355,
+      "within_100_km": 0.644
+    },
+    {
+      "lambda": 0.02,
+      "images": 2000,
+      "median_km": 48.41103162331248,
+      "mean_km": 142.9350669156327,
+      "p90_km": 430.336908305223,
+      "within_25_km": 0.374,
+      "within_50_km": 0.508,
+      "within_100_km": 0.618
+    },
+    {
+      "lambda": 0.05,
+      "images": 2000,
+      "median_km": 55.56505884245031,
+      "mean_km": 149.86686943186695,
+      "p90_km": 446.3884937251753,
+      "within_25_km": 0.361,
+      "within_50_km": 0.488,
+      "within_100_km": 0.6015
+    },
+    {
+      "lambda": 0.1,
+      "images": 2000,
+      "median_km": 57.9092670833802,
+      "mean_km": 153.14767189506344,
+      "p90_km": 454.6623758062444,
+      "within_25_km": 0.355,
+      "within_50_km": 0.481,
+      "within_100_km": 0.595
+    },
+    {
+      "lambda": 0.2,
+      "images": 2000,
+      "median_km": 59.48338362421376,
+      "mean_km": 155.08906837317045,
+      "p90_km": 459.68701795828207,
+      "within_25_km": 0.3505,
+      "within_50_km": 0.476,
+      "within_100_km": 0.5905
+    }
+  ],
+  "selected_by_median": {
+    "lambda": 0.005,
+    "images": 2000,
+    "median_km": 37.447025123037555,
+    "mean_km": 124.14839520381571,
+    "p90_km": 394.97016076512705,
+    "within_25_km": 0.4205,
+    "within_50_km": 0.5605,
+    "within_100_km": 0.668
+  },
+  "hard_baseline": {
+    "name": "hard_top3_k5",
+    "images": 2000,
+    "median_km": 44.1053326115274,
+    "mean_km": 135.6399171372812,
+    "p90_km": 423.3829256632813,
+    "within_25_km": 0.396,
+    "within_50_km": 0.5255,
+    "within_100_km": 0.642
+  },
+  "hard_baseline_predictions_reproduced": true,
+  "elapsed_seconds": 5.715920292306691,
+  "selected_beats_hard_median": true,
+  "caveats": [
+    "Seven lambda choices selected on reused development validation; no new independent test result.",
+    "Area probabilities are uncalibrated; lambda depends on the specified log-probability scale.",
+    "Repeated training sequences and unknown external encoder pretraining overlap remain."
+  ]
+}

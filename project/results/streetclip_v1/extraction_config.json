@@ -1,0 +1,17 @@
+{
+  "model_id": "geolocal/StreetCLIP",
+  "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+  "representation": "unnormalized projected image_embeds from CLIPVisionModelWithProjection; cosine retrieval handles L2 normalization internally; ridge uses train-only StandardScaler",
+  "dtype": "float32",
+  "expected_dimensions": 768,
+  "preprocessing": "pinned official CLIPImageProcessor (RGB, bicubic resize336, center crop336, CLIP normalization)",
+  "benchmark_batch_sizes": [
+    4,
+    8,
+    16
+  ],
+  "benchmark_images": 64,
+  "benchmark_warmup_batches": 1,
+  "extraction_rows": "all 10000 pilot images in frozen manifest order; no training/fine-tuning",
+  "trust_remote_code": false
+}

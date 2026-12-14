@@ -1,0 +1,80 @@
+{
+  "python": "3.11.15",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "mps_available": true,
+  "mps_built": true,
+  "model": "resnet18",
+  "weights": "IMAGENET1K_V1",
+  "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "torch_cpu_threads": 6,
+  "model_load_seconds": 1.540818499866873,
+  "results": [
+    {
+      "device": "cpu",
+      "batch_size": 32,
+      "loader_workers": 0,
+      "images": 512,
+      "elapsed_seconds": 8.87064424995333,
+      "images_per_second": 57.718468419325205,
+      "forward_and_transfer_seconds": 7.823540708515793,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    },
+    {
+      "device": "mps",
+      "batch_size": 16,
+      "loader_workers": 0,
+      "images": 512,
+      "elapsed_seconds": 1.548308291938156,
+      "images_per_second": 330.68349673376986,
+      "forward_and_transfer_seconds": 0.4869268755428493,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    },
+    {
+      "device": "mps",
+      "batch_size": 32,
+      "loader_workers": 0,
+      "images": 512,
+      "elapsed_seconds": 1.539668083190918,
+      "images_per_second": 332.53920477385924,
+      "forward_and_transfer_seconds": 0.4663236625492573,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    },
+    {
+      "device": "mps",
+      "batch_size": 64,
+      "loader_workers": 0,
+      "images": 512,
+      "elapsed_seconds": 1.5386905833147466,
+      "images_per_second": 332.75046039276884,
+      "forward_and_transfer_seconds": 0.46402274910360575,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    },
+    {
+      "device": "mps",
+      "batch_size": 32,
+      "loader_workers": 4,
+      "images": 512,
+      "elapsed_seconds": 22.45879975007847,
+      "images_per_second": 22.79730019847615,
+      "forward_and_transfer_seconds": 0.5945994993671775,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    },
+    {
+      "device": "mps",
+      "batch_size": 64,
+      "loader_workers": 4,
+      "images": 512,
+      "elapsed_seconds": 22.28025099961087,
+      "images_per_second": 22.97999246098898,
+      "forward_and_transfer_seconds": 0.5306483334861696,
+      "warmup_batches": 3,
+      "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded"
+    }
+  ]
+}

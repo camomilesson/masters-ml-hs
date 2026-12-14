@@ -1,0 +1,40 @@
+Loading pinned local StreetCLIP; frozen holdout extraction on mps
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 43181.19it/s]
+[transformers] [1mCLIPVisionModelWithProjection LOAD REPORT[0m from: geolocal/StreetCLIP
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+128/1000 holdout embeddings; 9.8 sec
+256/1000 holdout embeddings; 19.6 sec
+384/1000 holdout embeddings; 29.5 sec
+512/1000 holdout embeddings; 39.5 sec
+640/1000 holdout embeddings; 49.5 sec
+768/1000 holdout embeddings; 59.6 sec
+896/1000 holdout embeddings; 69.6 sec
+1000/1000 holdout embeddings; 77.6 sec
+Holdout extraction complete: {"protocol_sha256": "f74a543bfdaf0cc85a261b06a97886d642473b8f5c0f3fd35df6ef90f50b65a3", "holdout_manifest_sha256": "3995d7fc8f554b3aeccf3b863bd6fc3dbfdbaeb72bcf39a9f98448938b701a7f", "encoder_id": "geolocal/StreetCLIP", "encoder_revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea", "shape": [1000, 768], "dtype": "float32", "device": "mps", "batch_size": 16, "elapsed_seconds": 77.62771845888346, "images_per_second": 12.88199653232966, "embedding_sha256": "ed827b8a7813704bc45f2153014331bef448d06af73321416309d6a80d4c6d64", "cache_bytes": 3072000, "timing": "decode/preprocess, frozen inference, CPU copy, incremental writes and MPS synchronization; local model loading and one warmup batch excluded"}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "holdout_images": 1000,
+  "unique_sequences": 1000,
+  "crc_and_size_verified_images": 1000,
+  "references": {
+    "original": {
+      "training_images": 6396,
+      "shared_ids": 0,
+      "shared_sequences": 0,
+      "minimum_distance_km": 1.0011441799357363,
+      "median_nearest_reference_km": 2.003537897326077
+    },
+    "expanded": {
+      "training_images": 26396,
+      "shared_ids": 0,
+      "shared_sequences": 0,
+      "minimum_distance_km": 1.0000165827410454,
+      "median_nearest_reference_km": 1.2855209343218361
+    }
+  },
+  "regions": {
+    "Andalusia": 106,
+    "Aragon": 16,
+    "Asturias": 29,
+    "Basque Country": 68,
+    "Cantabria": 54,
+    "Castille and Leon": 136,
+    "Castille-La Mancha": 4,
+    "Catalonia": 235,
+    "Extremadura": 35,
+    "Galicia": 109,
+    "La Rioja": 11,
+    "Madrid": 63,
+    "Murcia": 2,
+    "Navarre": 37,
+    "Valencia": 95
+  }
+}

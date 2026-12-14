@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "all3000_predictions_and_metrics_verified": true,
+  "model_hashes_unchanged": true,
+  "development_predictions_reproduced_before_holdout": true,
+  "bootstrap_intervals_and_paired_differences_verified": true,
+  "independent_great_circle_checks": 30,
+  "paired_bootstrap_draws_independently_recomputed": 10,
+  "geometry_and_crc_audit_passed": true,
+  "official_test_model_and_cache_unchanged": true,
+  "protocol_sha256": "f74a543bfdaf0cc85a261b06a97886d642473b8f5c0f3fd35df6ef90f50b65a3"
+}

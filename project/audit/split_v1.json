@@ -1,0 +1,138 @@
+{
+  "status": "frozen",
+  "seed": 20261211,
+  "method": "80/20 individual-image sampling, proportional allocation by autonomous community (largest remainders), random within region; no whole cells held out",
+  "source_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+  "buffer_km": 1.0,
+  "distance": "spherical haversine; mean Earth radius 6371.0088 km",
+  "pilot": 10000,
+  "validation": 2000,
+  "train_before_buffer": 8000,
+  "train_after_buffer": 6396,
+  "excluded_buffer": 1604,
+  "lost_fraction_of_candidate_train": 0.2005,
+  "retained_fraction_of_candidate_train": 0.7995,
+  "minimum_distance_before_buffer_km": 0.004656590059442914,
+  "minimum_distance_after_buffer_km": 1.0001780859888036,
+  "validation_nearest_retained_train_km": {
+    "0": 1.0001780859888036,
+    "25": 1.3858715717221497,
+    "50": 2.034415901205751,
+    "75": 3.2665505038679035,
+    "95": 7.680673908071241,
+    "100": 25.044787576360342
+  },
+  "per_region": {
+    "Andalusia": {
+      "pilot": 1409,
+      "validation": 282,
+      "train_before_buffer": 1127,
+      "train_after_buffer": 895,
+      "excluded_buffer": 232
+    },
+    "Aragon": {
+      "pilot": 573,
+      "validation": 115,
+      "train_before_buffer": 458,
+      "train_after_buffer": 396,
+      "excluded_buffer": 62
+    },
+    "Asturias": {
+      "pilot": 289,
+      "validation": 58,
+      "train_before_buffer": 231,
+      "train_after_buffer": 195,
+      "excluded_buffer": 36
+    },
+    "Basque Country": {
+      "pilot": 349,
+      "validation": 70,
+      "train_before_buffer": 279,
+      "train_after_buffer": 220,
+      "excluded_buffer": 59
+    },
+    "Cantabria": {
+      "pilot": 285,
+      "validation": 57,
+      "train_before_buffer": 228,
+      "train_after_buffer": 196,
+      "excluded_buffer": 32
+    },
+    "Castille and Leon": {
+      "pilot": 2111,
+      "validation": 422,
+      "train_before_buffer": 1689,
+      "train_after_buffer": 1347,
+      "excluded_buffer": 342
+    },
+    "Castille-La Mancha": {
+      "pilot": 442,
+      "validation": 88,
+      "train_before_buffer": 354,
+      "train_after_buffer": 272,
+      "excluded_buffer": 82
+    },
+    "Catalonia": {
+      "pilot": 1474,
+      "validation": 295,
+      "train_before_buffer": 1179,
+      "train_after_buffer": 979,
+      "excluded_buffer": 200
+    },
+    "Extremadura": {
+      "pilot": 736,
+      "validation": 147,
+      "train_before_buffer": 589,
+      "train_after_buffer": 410,
+      "excluded_buffer": 179
+    },
+    "Galicia": {
+      "pilot": 863,
+      "validation": 173,
+      "train_before_buffer": 690,
+      "train_after_buffer": 538,
+      "excluded_buffer": 152
+    },
+    "La Rioja": {
+      "pilot": 126,
+      "validation": 25,
+      "train_before_buffer": 101,
+      "train_after_buffer": 95,
+      "excluded_buffer": 6
+    },
+    "Madrid": {
+      "pilot": 347,
+      "validation": 69,
+      "train_before_buffer": 278,
+      "train_after_buffer": 222,
+      "excluded_buffer": 56
+    },
+    "Murcia": {
+      "pilot": 125,
+      "validation": 25,
+      "train_before_buffer": 100,
+      "train_after_buffer": 67,
+      "excluded_buffer": 33
+    },
+    "Navarre": {
+      "pilot": 279,
+      "validation": 56,
+      "train_before_buffer": 223,
+      "train_after_buffer": 182,
+      "excluded_buffer": 41
+    },
+    "Valencia": {
+      "pilot": 592,
+      "validation": 118,
+      "train_before_buffer": 474,
+      "train_after_buffer": 382,
+      "excluded_buffer": 92
+    }
+  },
+  "split_id": "split_v1",
+  "adopted_utc": "2026-12-11T10:06:59.012755+00:00",
+  "authorization": "User requested freezing this measured split before running the three baselines.",
+  "source_trial_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+  "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+  "nearest_separation_recomputed": "BallTree haversine; independent implementation agrees with saved pairwise calculation"
+}

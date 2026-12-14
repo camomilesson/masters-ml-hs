@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "models": [
+    "original_hard",
+    "expanded_hard",
+    "expanded_soft"
+  ],
+  "validation_images": 2000,
+  "completed_utc": "2026-12-11T14:54:23.608896+00:00",
+  "check": "all three frozen pipelines reproduce all original validation coordinates before holdout inference"
+}

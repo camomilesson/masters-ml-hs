@@ -1,0 +1,54 @@
+{
+  "model": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "representation": "unnormalized projected image_embeds from CLIPVisionModelWithProjection; cosine retrieval handles L2 normalization internally; ridge uses train-only StandardScaler",
+    "dtype": "float32",
+    "expected_dimensions": 768,
+    "preprocessing": "pinned official CLIPImageProcessor (RGB, bicubic resize336, center crop336, CLIP normalization)",
+    "benchmark_batch_sizes": [
+      4,
+      8,
+      16
+    ],
+    "benchmark_images": 64,
+    "benchmark_warmup_batches": 1,
+    "extraction_rows": "all 10000 pilot images in frozen manifest order; no training/fine-tuning",
+    "trust_remote_code": false
+  },
+  "device": "mps",
+  "parameters": 304293888,
+  "model_and_processor_load_seconds": 47.727604624815285,
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0",
+    "transformers": "5.27.0"
+  },
+  "timing": "JPEG decode, pinned official preprocessing, loading, forward pass, CPU feature copy and MPS synchronization; excludes model load and one warmup batch",
+  "manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+  "results": [
+    {
+      "batch_size": 4,
+      "images": 64,
+      "seconds": 5.133527250029147,
+      "images_per_second": 12.46706151206982,
+      "projected_10000_seconds": 802.1136328170542
+    },
+    {
+      "batch_size": 8,
+      "images": 64,
+      "seconds": 5.015140709001571,
+      "images_per_second": 12.761356802039021,
+      "projected_10000_seconds": 783.6157357814955
+    },
+    {
+      "batch_size": 16,
+      "images": 64,
+      "seconds": 4.980482708662748,
+      "images_per_second": 12.850160063538079,
+      "projected_10000_seconds": 778.2004232285544
+    }
+  ],
+  "selected_batch_size": 16,
+  "batch_consistency_max_abs_difference": 8.58306884765625e-06
+}

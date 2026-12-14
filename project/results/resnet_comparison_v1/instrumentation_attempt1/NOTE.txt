@@ -1,0 +1,1 @@
+Aborted preliminary execution: per-epoch timer variable was shadowed by a batch index. Gradients and predictions were unaffected, but epoch timings were invalid. Corrected code reruns the same predeclared settings; these preliminary outputs are not selected results. The separate full-image benchmark and deterministic prefix cache were unaffected.

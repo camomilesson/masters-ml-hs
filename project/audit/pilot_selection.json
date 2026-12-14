@@ -1,0 +1,27 @@
+{
+  "seed": 20261211,
+  "selection": "round-robin across occupied 0.25-degree latitude/longitude cells, globally unique capture sequences",
+  "images": 10000,
+  "unique_sequences": 10000,
+  "occupied_cells": 756,
+  "available_cells": 764,
+  "regions": {
+    "Andalusia": 1409,
+    "Aragon": 573,
+    "Asturias": 289,
+    "Basque Country": 349,
+    "Cantabria": 285,
+    "Castille and Leon": 2111,
+    "Castille-La Mancha": 442,
+    "Catalonia": 1474,
+    "Extremadura": 736,
+    "Galicia": 863,
+    "La Rioja": 126,
+    "Madrid": 347,
+    "Murcia": 125,
+    "Navarre": 279,
+    "Valencia": 592
+  },
+  "jpeg_bytes": 425151813,
+  "archives": 98
+}

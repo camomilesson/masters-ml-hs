@@ -1,0 +1,26 @@
+{
+  "declared_utc": "2026-12-11T14:42:24.870209+00:00",
+  "config": {
+    "lambdas": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "score": "cosine_similarity + lambda * log(max(P(training_area | query), 1e-12))",
+    "probability_floor": 1e-12,
+    "k": 5,
+    "aggregation": "same inverse ORIGINAL cosine-distance weighted geographic medoid; soft score changes neighbour ranking only",
+    "classifier": "reuse saved expanded K60 StandardScaler+LogisticRegression C1; no refit or calibration",
+    "training_images": 26396,
+    "validation_images": 2000,
+    "selection": "lowest development validation median km, first lambda wins exact ties; compare selected soft candidate against unchanged hard gate",
+    "control": "lambda0 is unrestricted k5 weighted medoid; also reproduce existing hard top3 k5 baseline",
+    "evaluation": "original development validation only; fresh holdout and official test not scored",
+    "model_sha256": "4187276a26e529d044f9a020f9b410728489b55fbd51cdb1bac79451d958470e",
+    "expansion_protocol_sha256": "8745ed230dfc87070c3bb85efa3a5f5301e98c106d75aafebf8481637bb3ba90"
+  }
+}

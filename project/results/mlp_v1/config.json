@@ -1,0 +1,23 @@
+{
+  "seed": 20261211,
+  "architecture": [
+    512,
+    256,
+    64,
+    2
+  ],
+  "activation": "ReLU",
+  "dropout": 0.1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "max_epochs": 200,
+  "early_stopping_patience": 25,
+  "selection": "lowest validation median geographic error; first epoch wins ties",
+  "feature_scaling": "StandardScaler fitted on retained training only",
+  "target_scaling": "subtract training coordinate mean, divide both axes by one training RMS coordinate standard deviation; preserves isotropic squared-distance loss",
+  "loss": "MSE on scaled metric coordinate outputs",
+  "torch_cpu_threads": 6,
+  "runs": 1
+}

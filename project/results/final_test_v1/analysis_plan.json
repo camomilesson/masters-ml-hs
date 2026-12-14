@@ -1,0 +1,16 @@
+{
+  "declared_utc": "2026-12-11T13:22:53.459446+00:00",
+  "protocol_sha256": "790bad308e76961a40011b5df7761ef9fe5da18abe5acd84ee46a0d8c3485471",
+  "confidence_intervals": "approximate percentile 95% intervals from capture-sequence-group bootstrap; sample complete sequence groups with replacement, preserve every image within a sampled group",
+  "bootstrap_repetitions": 1000,
+  "seed": 20261211,
+  "metrics": [
+    "median_km",
+    "mean_km",
+    "within_25_km",
+    "within_50_km",
+    "within_100_km"
+  ],
+  "comparison": "paired bootstrap differences: locked hybrid minus each predeclared reference; no model selection from test scores",
+  "caution": "Sequences address one known dependence source; spatial dependence between sequences and fixed geographic sampling remain."
+}

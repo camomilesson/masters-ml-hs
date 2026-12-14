@@ -1,0 +1,83 @@
+{
+  "locked_utc": "2026-12-11T14:51:21.378115+00:00",
+  "status": "fixed comparison before fresh-holdout scoring; no candidate selection from scores",
+  "holdout_manifest_sha256": "3995d7fc8f554b3aeccf3b863bd6fc3dbfdbaeb72bcf39a9f98448938b701a7f",
+  "reservation_protocol_sha256": "8745ed230dfc87070c3bb85efa3a5f5301e98c106d75aafebf8481637bb3ba90",
+  "models": {
+    "original_hard": {
+      "path": "data/models/hybrid_geolocation_v1.joblib",
+      "sha256": "058450684f511c65965b95b229bfe8bf748db195e378533c555331878aa5106d",
+      "training_images": 6396,
+      "areas": 60,
+      "k": 5,
+      "rule": "top3 hard gate",
+      "aggregation": "geographic medoid weighted by inverse ORIGINAL cosine distance"
+    },
+    "expanded_hard": {
+      "path": "data/models/expansion_v2_26396.joblib",
+      "sha256": "4187276a26e529d044f9a020f9b410728489b55fbd51cdb1bac79451d958470e",
+      "training_images": 26396,
+      "areas": 60,
+      "k": 5,
+      "rule": "top3 hard gate",
+      "aggregation": "geographic medoid weighted by inverse ORIGINAL cosine distance"
+    },
+    "expanded_soft": {
+      "path": "data/models/soft_weighting_v1.joblib",
+      "sha256": "524aa983b1a67b0e352d8bcb6168dd236bab449e8addf2fe32fcf2a7cdd7a4f6",
+      "training_images": 26396,
+      "areas": 60,
+      "k": 5,
+      "rule": "cosine_similarity + 0.005*log(max(area_probability,1e-12)); all areas eligible",
+      "aggregation": "geographic medoid weighted by inverse ORIGINAL cosine distance"
+    }
+  },
+  "selected_candidate": "expanded_soft",
+  "selection_source": "earlier seven-lambda development-validation sweep; lambda fixed0.005",
+  "encoder_configuration": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "preprocessing": "same pinned official CLIPImageProcessor RGB/resize336/centercrop336/CLIP normalization",
+    "dtype": "float32",
+    "attention": "sdpa",
+    "batch_size": 16
+  },
+  "feature_sources": {
+    "pilot": {
+      "path": "data/embeddings/pilot_streetclip.npy",
+      "sha256": "de60378fdae7c602c96dff1351a575e841c07dd0cf62634d00e4acd1a5046932"
+    },
+    "additional": {
+      "path": "data/embeddings/expansion_v2_streetclip.npy",
+      "sha256": "1bf835f4c8f158df25952f8c1e3474a212b26b6abc01a5944f28ab03a6a7b8fa"
+    }
+  },
+  "analysis": {
+    "primary": "paired expanded_soft minus expanded_hard median error km; no winner selection or retuning from holdout",
+    "secondary": "expanded_hard minus original_hard; all three mean/median/p90 and within25/50/100",
+    "bootstrap_repetitions": 2000,
+    "seed": 20261211,
+    "metrics": [
+      "median_km",
+      "mean_km",
+      "p90_km",
+      "within_25_km",
+      "within_50_km",
+      "within_100_km"
+    ],
+    "resampling": "paired capture-sequence bootstrap; each of1000 sequences has one selected image, so equivalent to paired image bootstrap",
+    "intervals": "approximate95% percentile; same resamples for all models; do not capture all spatial or photographer dependence"
+  },
+  "safeguards": [
+    "Reproduce original2000 development predictions for all three models before fresh scoring.",
+    "No refit; no change to classifier, references, lambda, k or medoid weighting.",
+    "Keep1000 holdout images, identical order for all three models.",
+    "No official-test rescoring."
+  ],
+  "limitations": [
+    "Holdout has uneven geography: Murcia2, Castilla-La Mancha4, Catalonia235; results describe selected sample, not population-representative Spain.",
+    "Sequence separation and1km buffer do not ensure full visual/spatial/photographer independence.",
+    "Unknown overlap with external StreetCLIP pretraining.",
+    "After this check the holdout is exposed; future reuse must be described accordingly."
+  ]
+}

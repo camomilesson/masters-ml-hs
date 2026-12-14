@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "model/protocol locked and analysis declared before official scoring",
+    "locked package/protocol/test manifest/feature/prediction hashes preserved",
+    "all 1816 official-test images remain, same order for all three predeclared methods",
+    "zero training/test ID or capture-sequence overlaps; every test photo >=1km from fitted references",
+    "all prior 2000 validation predictions reproduced before test scoring",
+    "saved test metrics recompute and independent haversine samples agree",
+    "every reported prediction is an actual retained-training reference coordinate",
+    "all test JPEG downloads passed CRC/size checks; feature extraction completed",
+    "no model choice or reference-set refit made from test results"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "train": {
+    "spain": 96508,
+    "mainland": 89665,
+    "regions": {
+      "Andalusia": 12370,
+      "Aragon": 4212,
+      "Asturias": 2560,
+      "Basque Country": 4043,
+      "Cantabria": 2941,
+      "Castille and Leon": 14684,
+      "Castille-La Mancha": 2527,
+      "Catalonia": 14955,
+      "Extremadura": 3938,
+      "Galicia": 8620,
+      "La Rioja": 893,
+      "Madrid": 7105,
+      "Murcia": 1270,
+      "Navarre": 2167,
+      "Valencia": 7380
+    },
+    "excluded_regions": {
+      "Canary Islands": 4582,
+      "Ceuta": 165,
+      "Melilla": 119,
+      "Balearic Islands": 1977
+    },
+    "unique_ids": 89665,
+    "unique_sequences": 19556,
+    "top_creators": [
+      [
+        "mikelo",
+        6303
+      ],
+      [
+        "sanchi",
+        5631
+      ],
+      [
+        "sanjorgepinho",
+        4727
+      ],
+      [
+        "egofer",
+        4277
+      ],
+      [
+        "normanm",
+        3813
+      ]
+    ],
+    "archive_matches": 89665,
+    "missing_images": 0,
+    "archives_needed": 98,
+    "compressed_image_bytes": 3826482224,
+    "image_bytes": 3826482224,
+    "index_transfer_bytes": 457953720,
+    "whole_archive_bytes": 246374331101,
+    "half_degree_cells": 244
+  },
+  "test": {
+    "spain": 2470,
+    "mainland": 1816,
+    "regions": {
+      "Andalusia": 366,
+      "Aragon": 83,
+      "Asturias": 51,
+      "Basque Country": 31,
+      "Cantabria": 38,
+      "Castille and Leon": 245,
+      "Castille-La Mancha": 214,
+      "Catalonia": 202,
+      "Extremadura": 40,
+      "Galicia": 227,
+      "La Rioja": 12,
+      "Madrid": 36,
+      "Murcia": 64,
+      "Navarre": 19,
+      "Valencia": 188
+    },
+    "excluded_regions": {
+      "Canary Islands": 386,
+      "Balearic Islands": 265,
+      "Andalusia": 1,
+      "Ceuta": 2
+    },
+    "unique_ids": 1816,
+    "unique_sequences": 1141,
+    "top_creators": [
+      [
+        "rainerup",
+        168
+      ],
+      [
+        "msevilla00",
+        109
+      ],
+      [
+        "egofer",
+        100
+      ],
+      [
+        "sanchi",
+        82
+      ],
+      [
+        "iago",
+        79
+      ]
+    ],
+    "archive_matches": 1816,
+    "missing_images": 0,
+    "archives_needed": 5,
+    "compressed_image_bytes": 70687519,
+    "image_bytes": 70687519,
+    "index_transfer_bytes": 19710998,
+    "whole_archive_bytes": 9427017531,
+    "half_degree_cells": 201
+  },
+  "overlap": {
+    "id": 0,
+    "sequence": 0,
+    "creator_username": 134
+  }
+}

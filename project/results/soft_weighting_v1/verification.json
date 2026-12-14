@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "predeclared_protocol": true,
+  "all_candidate_scores_recomputed": true,
+  "hard_gate_predictions_reproduced": true,
+  "sampled_ranking_and_medoid_checks": 70,
+  "unchanged_area_model_hash": true,
+  "fresh_holdout_scored": false,
+  "official_test_rescored": false,
+  "selected_queries_with_any_neighbor_outside_hard_gate": 0.173,
+  "protocol_sha256": "f9f5cb3e749b4ccba3324de1d5d536dcc06f9542f2d5be455513656c0716a4fe"
+}

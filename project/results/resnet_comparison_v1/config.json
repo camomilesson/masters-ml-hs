@@ -1,0 +1,22 @@
+{
+  "seed": 20261211,
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "head": "fixed train-only embedding standardization followed by Linear(512,2)",
+  "target": "same AEQD kilometers; subtract training mean and divide both axes by one training RMS coordinate standard deviation",
+  "loss": "MSE on scaled metric targets",
+  "optimizer": "AdamW",
+  "warmup_epochs": 5,
+  "warmup_head_lr": 0.001,
+  "head_lr": 0.0001,
+  "layer4_lr": 1e-05,
+  "weight_decay": 0.0001,
+  "max_comparison_epochs": 20,
+  "early_stopping_patience": 5,
+  "selection": "lowest validation median distance, including common warmup endpoint as epoch 0; first wins ties",
+  "batchnorm": "all running statistics AND affine parameters frozen",
+  "augmentation": "none; official resize256/center crop224/ImageNet normalization unchanged",
+  "batch_policy": "choose 32 or 64 by short full-image partial-training benchmark throughput; same batch size for both arms",
+  "cache_policy": "float32 outputs of frozen layer3 prefix may be reused exactly; frozen arm uses equivalent existing pooled embeddings",
+  "device": "MPS if available, else CPU",
+  "single_seed_runs": 1
+}

@@ -1,0 +1,85 @@
+{
+  "test": {
+    "global_rows": 210122,
+    "spain_rows": 2470,
+    "mainland_rows": 2059,
+    "regions": {
+      "Balearic Islands": 243,
+      "Catalonia": 202,
+      "Andalusia": 366,
+      "Castille and Leon": 245,
+      "Valencia": 188,
+      "Castille-La Mancha": 214,
+      "Galicia": 227,
+      "Murcia": 64,
+      "Extremadura": 40,
+      "La Rioja": 12,
+      "Madrid": 36,
+      "Cantabria": 38,
+      "Aragon": 83,
+      "Basque Country": 31,
+      "Asturias": 51,
+      "Navarre": 19
+    },
+    "excluded_regions": {
+      "Canary Islands": 386,
+      "Balearic Islands": 22,
+      "Andalusia": 1,
+      "Ceuta": 2
+    },
+    "bounds": {
+      "latitude": [
+        36.146005848776,
+        43.762204504155
+      ],
+      "longitude": [
+        -9.2193054887513,
+        3.3945231060921
+      ]
+    },
+    "unique_ids": 2059,
+    "unique_sequences": 1226,
+    "creators": [
+      [
+        "rainerup",
+        168
+      ],
+      [
+        "msevilla00",
+        109
+      ],
+      [
+        "canadarunner",
+        100
+      ],
+      [
+        "egofer",
+        100
+      ],
+      [
+        "sanchi",
+        82
+      ],
+      [
+        "iago",
+        79
+      ],
+      [
+        "polkillas",
+        70
+      ],
+      [
+        "yopaseopor",
+        62
+      ],
+      [
+        "xevi",
+        58
+      ],
+      [
+        "toaoa",
+        57
+      ]
+    ]
+  }
+}

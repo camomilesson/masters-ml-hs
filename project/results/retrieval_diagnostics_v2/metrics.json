@@ -1,0 +1,128 @@
+{
+  "validation_images": 2000,
+  "training_images": 6396,
+  "split_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+  "purpose": "Diagnostic oracle: uses validation truth to measure candidate quality; not achievable prediction scores or a model selection sweep.",
+  "nearest_geographic_reference": {
+    "images": 2000,
+    "median_km": 2.034415901205751,
+    "mean_km": 2.909697278080811,
+    "p90_km": 5.473563880277934,
+    "within_25_km": 0.9995,
+    "within_50_km": 1.0,
+    "within_100_km": 1.0
+  },
+  "retrieval": {
+    "unrestricted": {
+      "1": {
+        "images": 2000,
+        "median_km": 89.9086940777774,
+        "mean_km": 195.30903159101914,
+        "p90_km": 550.675793439402,
+        "within_25_km": 0.3165,
+        "within_50_km": 0.418,
+        "within_100_km": 0.515
+      },
+      "5": {
+        "images": 2000,
+        "median_km": 19.463658258025703,
+        "mean_km": 61.50908720637936,
+        "p90_km": 181.42631537918916,
+        "within_25_km": 0.5435,
+        "within_50_km": 0.679,
+        "within_100_km": 0.7995
+      },
+      "20": {
+        "images": 2000,
+        "median_km": 8.954121073846562,
+        "mean_km": 24.84483222745436,
+        "p90_km": 70.29784865940285,
+        "within_25_km": 0.7305,
+        "within_50_km": 0.8535,
+        "within_100_km": 0.9475
+      },
+      "50": {
+        "images": 2000,
+        "median_km": 6.077124810553073,
+        "mean_km": 14.17091658300277,
+        "p90_km": 36.69347590481796,
+        "within_25_km": 0.8445,
+        "within_50_km": 0.942,
+        "within_100_km": 0.9875
+      },
+      "100": {
+        "images": 2000,
+        "median_km": 4.609358034511843,
+        "mean_km": 10.091822739726076,
+        "p90_km": 24.401373589849495,
+        "within_25_km": 0.9035,
+        "within_50_km": 0.9745,
+        "within_100_km": 0.996
+      }
+    },
+    "top3_area_gate": {
+      "1": {
+        "images": 2000,
+        "median_km": 59.893414766883076,
+        "mean_km": 154.51833678468603,
+        "p90_km": 456.24698045784316,
+        "within_25_km": 0.3365,
+        "within_50_km": 0.47,
+        "within_100_km": 0.5895
+      },
+      "5": {
+        "images": 2000,
+        "median_km": 19.747949875720444,
+        "mean_km": 77.42165791092393,
+        "p90_km": 249.50208192515052,
+        "within_25_km": 0.5375,
+        "within_50_km": 0.661,
+        "within_100_km": 0.7705
+      },
+      "20": {
+        "images": 2000,
+        "median_km": 9.181826202462606,
+        "mean_km": 56.93093542879941,
+        "p90_km": 182.00791111363307,
+        "within_25_km": 0.656,
+        "within_50_km": 0.7345,
+        "within_100_km": 0.822
+      },
+      "50": {
+        "images": 2000,
+        "median_km": 6.128339445689464,
+        "mean_km": 51.932929864360396,
+        "p90_km": 171.3289536151416,
+        "within_25_km": 0.6875,
+        "within_50_km": 0.759,
+        "within_100_km": 0.8325
+      },
+      "100": {
+        "images": 2000,
+        "median_km": 4.7719637658665555,
+        "mean_km": 49.57763227319802,
+        "p90_km": 166.18224491836074,
+        "within_25_km": 0.698,
+        "within_50_km": 0.765,
+        "within_100_km": 0.8395
+      }
+    }
+  },
+  "gate": {
+    "within_25_km": {
+      "reference_available_fraction": 0.9995,
+      "gate_keeps_any_fraction": 0.7055,
+      "all_close_references_removed_fraction_among_available": 0.2941470735367684
+    },
+    "within_50_km": {
+      "reference_available_fraction": 1.0,
+      "gate_keeps_any_fraction": 0.7755,
+      "all_close_references_removed_fraction_among_available": 0.2245
+    },
+    "within_100_km": {
+      "reference_available_fraction": 1.0,
+      "gate_keeps_any_fraction": 0.846,
+      "all_close_references_removed_fraction_among_available": 0.154
+    }
+  }
+}

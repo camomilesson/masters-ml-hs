@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "split_id": "split_v1",
+    "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+    "pilot_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+    "embedding_sha256": "2d2ed56d2f57b9716b18c7e120bf7481d3b6cc459a65aaad98a12635c8e0676d",
+    "projection": "+proj=aeqd +lat_0=40 +lon_0=-3 +datum=WGS84 +units=m +no_defs"
+  },
+  "shape": [
+    8396,
+    256,
+    14,
+    14
+  ],
+  "dtype": "float32",
+  "array_bytes": 1685110784,
+  "array_sha256": "3ca9fb8f2f9ded0dd28984c57ab923f0d5d5c7c585568141be952557b7c4a4e0",
+  "seconds": 27.30807429132983,
+  "images_per_second": 307.4548542101222,
+  "maximum_pooled_feature_abs_difference_from_original_cache": 0.0,
+  "batch_size": 64,
+  "device": "mps",
+  "method": "cache frozen prefix through layer3; evaluate fixed layer4 to check agreement with original embeddings; no augmentation, all BN fixed; float32 without quantization",
+  "timing": "decode/preprocess, prefix, pooled-equivalence check, CPU copy and array flush; excludes model load and final checksum"
+}

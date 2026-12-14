@@ -1,0 +1,36 @@
+{
+  "frozen_utc": "2026-12-11T13:36:47.304131+00:00",
+  "seed": 20261212,
+  "status": "fresh holdout reserved; do not score before development selection is frozen",
+  "old_split_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+  "additional_training": 20000,
+  "fresh_holdout": 1000,
+  "training_sizes": [
+    6396,
+    16396,
+    26396
+  ],
+  "development_validation": 2000,
+  "corpus_sizes_including_original_pilot": [
+    10000,
+    20000,
+    30000
+  ],
+  "selection": "0.25 degree spatial round robin; prefer unseen sequences, max4 training images per sequence including existing references",
+  "fresh_holdout_selection": "1000 unique new sequences, spatial round robin, >=1 km from every original pilot image; all their sequences excluded from training",
+  "training_buffer": "at least1km from both original validation and fresh holdout",
+  "minimum_training_to_any_heldout_km": 1.0000165827410454,
+  "maximum_training_images_per_sequence": 4,
+  "training_unique_sequences": 12580,
+  "eligible_additional_images": 49494,
+  "download_manifest_sha256": "6bf84950d1bb9d7683a8ca81da95c6b865c2c46e95f0ca395bb8fe7f51cd9850",
+  "fresh_holdout_sha256": "3995d7fc8f554b3aeccf3b863bd6fc3dbfdbaeb72bcf39a9f98448938b701a7f",
+  "additional_training_sha256": "4628da126a03368dd68bc3ffbe877e75a406419e720a064be603b420ae65ea02",
+  "jpeg_bytes_to_download": 917894977,
+  "experiment": "same frozen StreetCLIP; fixed K60/top3/k5 weighted medoid retrained at each nested size, plus unrestricted1NN and k10medoid; compare only on original development validation",
+  "primary_comparison": "development median km, mean and within25/50/100 secondary; no official test rescoring",
+  "limitations": [
+    "Fresh holdout comes from same source, not a new independent collection; external encoder overlap unknown.",
+    "Larger pools include repeated sequences, unlike the original pilot; size and within-sequence diversity effects are not separated."
+  ]
+}

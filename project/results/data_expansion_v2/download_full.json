@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-12-11T13:37:00.167293+00:00",
+  "workers": 12,
+  "requested": 21000,
+  "elapsed_seconds": 526.1010216251016,
+  "counts": {
+    "downloaded": 21000,
+    "cached": 0,
+    "failed": 0
+  },
+  "downloaded_jpeg_bytes": 917894977,
+  "wire_bytes": 940496275,
+  "requests": 21098,
+  "retries": 0,
+  "images_per_second": 39.91628819714506,
+  "jpeg_MB_per_second": 1.7447124017449445,
+  "failures": []
+}

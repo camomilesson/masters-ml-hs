@@ -1,0 +1,25 @@
+{
+  "model_id": "geolocal/StreetCLIP",
+  "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+  "last_modified": "2023-09-13T00:03:57.000Z",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "config.json",
+    "merges.txt",
+    "nagasaki.jpg",
+    "preprocessor_config.json",
+    "pytorch_model.bin",
+    "sanfrancisco.jpeg",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ],
+  "model_card": "https://huggingface.co/geolocal/StreetCLIP",
+  "pretraining": "1.1 million street-level geotagged images, unreleased according to model card; overlap with our data cannot be independently ruled out",
+  "license": "cc-by-nc-4.0",
+  "checkpoint_bytes": 1711981793,
+  "checkpoint_sha256": "cf6dc3802a8bf9301560b1aa0cd1fa983b4139f96a1befc43802e387401fe6c0",
+  "loaded_component": "vision_model plus visual_projection only; unused text-model weights reported as unexpected during loading"
+}

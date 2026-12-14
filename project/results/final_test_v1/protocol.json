@@ -1,0 +1,71 @@
+{
+  "locked_utc": "2026-12-11T13:21:01.440969+00:00",
+  "status": "locked before official-test predictions/scoring",
+  "selection_rule": "existing declared development-validation median-distance criterion; no test-driven choice",
+  "selected_candidate": {
+    "name": "clusters60_top3_k5_inverse_distance_geographic_medoid",
+    "clusters": 60,
+    "top_areas": 3,
+    "k": 5,
+    "aggregation": "inverse_distance_geographic_medoid",
+    "queries_with_effective_k_reduced": 0,
+    "images": 2000,
+    "median_km": 58.88569955942155,
+    "mean_km": 147.71492408425325,
+    "p90_km": 434.9397929604085,
+    "within_25_km": 0.3215,
+    "within_50_km": 0.4645,
+    "within_100_km": 0.5995
+  },
+  "reference_training_rows": 6396,
+  "refitting": "none; use existing fitted classifier, clusters and same 6396 retained-training reference images",
+  "model_path": "data/models/final_geolocation_v1.joblib",
+  "model_sha256": "580362e8a9de85ffa5493a3b4745b4eacfd377c3e848f689966954018480f377",
+  "provenance": {
+    "split_id": "split_v1",
+    "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+    "pilot_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+    "embedding_sha256": "de60378fdae7c602c96dff1351a575e841c07dd0cf62634d00e4acd1a5046932",
+    "projection": "+proj=aeqd +lat_0=40 +lon_0=-3 +datum=WGS84 +units=m +no_defs",
+    "encoder": "geolocal/StreetCLIP",
+    "encoder_revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea"
+  },
+  "encoder_configuration": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "representation": "unnormalized projected image_embeds from CLIPVisionModelWithProjection; cosine retrieval handles L2 normalization internally; ridge uses train-only StandardScaler",
+    "dtype": "float32",
+    "expected_dimensions": 768,
+    "preprocessing": "pinned official CLIPImageProcessor (RGB, bicubic resize336, center crop336, CLIP normalization)",
+    "benchmark_batch_sizes": [
+      4,
+      8,
+      16
+    ],
+    "benchmark_images": 64,
+    "benchmark_warmup_batches": 1,
+    "extraction_rows": "all 10000 pilot images in frozen manifest order; no training/fine-tuning",
+    "trust_remote_code": false
+  },
+  "dataset_revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+  "test_count": 1816,
+  "test_manifest_sha256": "6005b99a628a9f7183582e1fcf7d087fe4f64223964b551d601259820b0c4045",
+  "test_source_metadata_sha256": "68cc61124a2b9dd1ffa842d35ce0ba4490b40336c3c121dc8676135d51551607",
+  "test_selection": "pre-existing mainland filter from data audit; official test split, country ES, exclude islands/Ceuta/Melilla, bounds 35.9..43.85 lat and -9.6..3.4 lon; no score-based filtering",
+  "geometry_policy": "report all 1816 official-subset images as primary; audit separation before scoring; if any are under 1 km from fitted training, additionally report predeclared >=1 km subset without retraining or changing the primary selection",
+  "fixed_references": [
+    {
+      "name": "streetclip_1nn",
+      "k": 1,
+      "aggregation": "retrieved training GPS"
+    },
+    {
+      "name": "streetclip_k10_medoid",
+      "k": 10,
+      "aggregation": "inverse-distance geographic medoid, unrestricted"
+    }
+  ],
+  "evaluation": "spherical haversine radius6371.0088km; median/mean, within25/50/100km, p90; same test images for every method",
+  "post_test_policy": "do not use scores to change selection, reference set, hyperparameters or filter; subsequent changes would require new independent evaluation",
+  "pretraining_caveat": "StreetCLIP training images are unreleased; overlap cannot be ruled out even with a dataset-held-out test."
+}

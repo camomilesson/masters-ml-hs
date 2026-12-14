@@ -1,0 +1,70 @@
+{
+  "measured_utc": "2026-12-11T11:34:27.515341+00:00",
+  "device": "mps",
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2"
+  },
+  "provenance": {
+    "split_id": "split_v1",
+    "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+    "pilot_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+    "embedding_sha256": "2d2ed56d2f57b9716b18c7e120bf7481d3b6cc459a65aaad98a12635c8e0676d",
+    "projection": "+proj=aeqd +lat_0=40 +lon_0=-3 +datum=WGS84 +units=m +no_defs"
+  },
+  "timing": "JPEG decoding, official preprocessing, loading, forward, MSE backward, AdamW update and MPS synchronization; excludes model load, two warmup steps and validation; zero loader subprocesses",
+  "results": [
+    {
+      "mode": "frozen",
+      "batch_size": 32,
+      "warmup_steps": 2,
+      "measured_images": 448,
+      "seconds": 1.414964540861547,
+      "images_per_second": 316.61570807083314,
+      "projected_train_pass_seconds": 20.20114554319298,
+      "trainable_parameters": 1026,
+      "loss_finite": true,
+      "mps_driver_allocated_bytes": 1158381568
+    },
+    {
+      "mode": "frozen",
+      "batch_size": 64,
+      "warmup_steps": 2,
+      "measured_images": 384,
+      "seconds": 1.1881664590910077,
+      "images_per_second": 323.18703920810435,
+      "projected_train_pass_seconds": 19.790397584234597,
+      "trainable_parameters": 1026,
+      "loss_finite": true,
+      "mps_driver_allocated_bytes": 1158381568
+    },
+    {
+      "mode": "partial",
+      "batch_size": 32,
+      "warmup_steps": 2,
+      "measured_images": 448,
+      "seconds": 1.5116208330728114,
+      "images_per_second": 296.37061768281467,
+      "projected_train_pass_seconds": 21.581086715030583,
+      "trainable_parameters": 8389634,
+      "loss_finite": true,
+      "mps_driver_allocated_bytes": 1328316416
+    },
+    {
+      "mode": "partial",
+      "batch_size": 64,
+      "warmup_steps": 2,
+      "measured_images": 384,
+      "seconds": 1.2316718748770654,
+      "images_per_second": 311.77134741209176,
+      "projected_train_pass_seconds": 20.51503466592112,
+      "trainable_parameters": 8389634,
+      "loss_finite": true,
+      "mps_driver_allocated_bytes": 1328316416
+    }
+  ],
+  "selected_batch_size": 64,
+  "weights_discarded": true,
+  "note": "Benchmarked weights are discarded; actual arms start from the same separately warmed-up head. Epoch projections are estimates and exclude validation and setup."
+}

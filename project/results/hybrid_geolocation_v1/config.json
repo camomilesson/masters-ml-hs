@@ -1,0 +1,31 @@
+{
+  "seed": 20261211,
+  "clusters": [
+    30,
+    60
+  ],
+  "clustering": "KMeans on retained-training AEQD coordinates only; n_init=10",
+  "classifier": "train-only StandardScaler + multinomial LogisticRegression, C=1, lbfgs, max_iter=1000, tol=1e-4; no classifier hyperparameter sweep",
+  "top_areas": [
+    1,
+    3
+  ],
+  "neighbors": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "aggregations": [
+    "uniform_projected_mean",
+    "inverse_distance_projected_mean",
+    "inverse_distance_geographic_medoid"
+  ],
+  "gating": "union of top predicted areas; no probability reranking within union",
+  "distance": "cosine on original projected StreetCLIP embeddings",
+  "small_pools": "effective k=min(requested k, eligible candidates); no outside-area fallback",
+  "primary_selection": "minimum validation median km, first grid candidate wins exact ties",
+  "secondary_summary": "also report lowest validation mean km",
+  "threads": 6
+}

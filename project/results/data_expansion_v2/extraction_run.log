@@ -1,0 +1,110 @@
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 33833.38it/s]
+[transformers] [1mCLIPVisionModelWithProjection LOAD REPORT[0m from: geolocal/StreetCLIP
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+256/20000 embeddings; 19.5s
+512/20000 embeddings; 39.2s
+768/20000 embeddings; 59.0s
+1024/20000 embeddings; 78.8s
+1280/20000 embeddings; 98.7s
+1536/20000 embeddings; 118.8s
+1792/20000 embeddings; 139.3s
+2048/20000 embeddings; 159.6s
+2304/20000 embeddings; 179.9s
+2560/20000 embeddings; 200.6s
+2816/20000 embeddings; 221.2s
+3072/20000 embeddings; 241.8s
+3328/20000 embeddings; 262.5s
+3584/20000 embeddings; 283.5s
+3840/20000 embeddings; 304.8s
+4096/20000 embeddings; 327.0s
+4352/20000 embeddings; 348.6s
+4608/20000 embeddings; 370.1s
+4864/20000 embeddings; 391.5s
+5120/20000 embeddings; 412.7s
+5376/20000 embeddings; 434.2s
+5632/20000 embeddings; 455.7s
+5888/20000 embeddings; 477.1s
+6144/20000 embeddings; 497.9s
+6400/20000 embeddings; 518.8s
+6656/20000 embeddings; 539.5s
+6912/20000 embeddings; 560.4s
+7168/20000 embeddings; 581.2s
+7424/20000 embeddings; 602.4s
+7680/20000 embeddings; 623.6s
+7936/20000 embeddings; 644.7s
+8192/20000 embeddings; 665.8s
+8448/20000 embeddings; 686.9s
+8704/20000 embeddings; 708.0s
+8960/20000 embeddings; 729.6s
+9216/20000 embeddings; 751.2s
+9472/20000 embeddings; 772.4s
+9728/20000 embeddings; 793.7s
+9984/20000 embeddings; 814.7s
+10240/20000 embeddings; 836.1s
+10496/20000 embeddings; 857.4s
+10752/20000 embeddings; 878.8s
+11008/20000 embeddings; 900.2s
+11264/20000 embeddings; 921.5s
+11520/20000 embeddings; 942.9s
+11776/20000 embeddings; 964.6s
+12032/20000 embeddings; 985.8s
+12288/20000 embeddings; 1007.3s
+12544/20000 embeddings; 1028.8s
+12800/20000 embeddings; 1050.1s
+13056/20000 embeddings; 1071.2s
+13312/20000 embeddings; 1093.4s
+13568/20000 embeddings; 1114.4s
+13824/20000 embeddings; 1135.1s
+14080/20000 embeddings; 1155.6s
+14336/20000 embeddings; 1176.2s
+14592/20000 embeddings; 1196.5s
+14848/20000 embeddings; 1216.7s
+15104/20000 embeddings; 1236.9s
+15360/20000 embeddings; 1257.1s
+15616/20000 embeddings; 1277.2s
+15872/20000 embeddings; 1297.4s
+16128/20000 embeddings; 1317.7s
+16384/20000 embeddings; 1338.1s
+16640/20000 embeddings; 1358.3s
+16896/20000 embeddings; 1378.5s
+17152/20000 embeddings; 1398.7s
+17408/20000 embeddings; 1418.9s
+17664/20000 embeddings; 1439.1s
+17920/20000 embeddings; 1459.4s
+18176/20000 embeddings; 1479.8s
+18432/20000 embeddings; 1500.0s
+18688/20000 embeddings; 1520.3s
+18944/20000 embeddings; 1540.7s
+19200/20000 embeddings; 1561.0s
+19456/20000 embeddings; 1581.2s
+19712/20000 embeddings; 1601.4s
+19968/20000 embeddings; 1621.6s
+20000/20000 embeddings; 1624.2s
+{"images": 20000, "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea", "manifest_sha256": "4628da126a03368dd68bc3ffbe877e75a406419e720a064be603b420ae65ea02", "embedding_sha256": "1bf835f4c8f158df25952f8c1e3474a212b26b6abc01a5944f28ab03a6a7b8fa", "shape": [20000, 768], "dtype": "float32", "device": "mps", "batch_size": 16, "elapsed_seconds": 1624.217559624929, "preprocessing": "same pinned official CLIPImageProcessor as pilot", "holdout": "not encoded or scored"}

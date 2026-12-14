@@ -1,0 +1,111 @@
+{
+  "protocol_sha256": "8745ed230dfc87070c3bb85efa3a5f5301e98c106d75aafebf8481637bb3ba90",
+  "scores": [
+    {
+      "training_images": 6396,
+      "method": "hybrid",
+      "images": 2000,
+      "median_km": 58.88569955942155,
+      "mean_km": 147.71492408425325,
+      "p90_km": 434.9397929604085,
+      "within_25_km": 0.3215,
+      "within_50_km": 0.4645,
+      "within_100_km": 0.5995
+    },
+    {
+      "training_images": 6396,
+      "method": "streetclip_1nn",
+      "images": 2000,
+      "median_km": 89.9086940777774,
+      "mean_km": 195.30903159101914,
+      "p90_km": 550.675793439402,
+      "within_25_km": 0.3165,
+      "within_50_km": 0.418,
+      "within_100_km": 0.515
+    },
+    {
+      "training_images": 6396,
+      "method": "streetclip_k10_medoid",
+      "images": 2000,
+      "median_km": 101.6279716576355,
+      "mean_km": 163.6325189542384,
+      "p90_km": 423.38513366354056,
+      "within_25_km": 0.253,
+      "within_50_km": 0.362,
+      "within_100_km": 0.4975
+    },
+    {
+      "training_images": 16396,
+      "method": "hybrid",
+      "images": 2000,
+      "median_km": 49.187842589974345,
+      "mean_km": 139.95722722079364,
+      "p90_km": 428.4545611445073,
+      "within_25_km": 0.364,
+      "within_50_km": 0.504,
+      "within_100_km": 0.634
+    },
+    {
+      "training_images": 16396,
+      "method": "streetclip_1nn",
+      "images": 2000,
+      "median_km": 64.71464806920258,
+      "mean_km": 175.57512332209083,
+      "p90_km": 517.0170866134284,
+      "within_25_km": 0.356,
+      "within_50_km": 0.464,
+      "within_100_km": 0.56
+    },
+    {
+      "training_images": 16396,
+      "method": "streetclip_k10_medoid",
+      "images": 2000,
+      "median_km": 70.93578470620449,
+      "mean_km": 151.99833918164822,
+      "p90_km": 427.2127886059648,
+      "within_25_km": 0.3325,
+      "within_50_km": 0.441,
+      "within_100_km": 0.561
+    },
+    {
+      "training_images": 26396,
+      "method": "hybrid",
+      "images": 2000,
+      "median_km": 44.1053326115274,
+      "mean_km": 135.6399171372812,
+      "p90_km": 423.3829256632813,
+      "within_25_km": 0.396,
+      "within_50_km": 0.5255,
+      "within_100_km": 0.642
+    },
+    {
+      "training_images": 26396,
+      "method": "streetclip_1nn",
+      "images": 2000,
+      "median_km": 56.286953736039266,
+      "mean_km": 167.5694277437289,
+      "p90_km": 502.9226012948145,
+      "within_25_km": 0.3745,
+      "within_50_km": 0.483,
+      "within_100_km": 0.587
+    },
+    {
+      "training_images": 26396,
+      "method": "streetclip_k10_medoid",
+      "images": 2000,
+      "median_km": 59.94517774811739,
+      "mean_km": 147.4012435529788,
+      "p90_km": 428.07336435429227,
+      "within_25_km": 0.351,
+      "within_50_km": 0.469,
+      "within_100_km": 0.589
+    }
+  ],
+  "elapsed_seconds": 12.502605707850307,
+  "evaluation": "original 2000-image development validation only; fresh1000 holdout and official test not scored",
+  "baseline_reproduction_passed": true,
+  "caveats": [
+    "Fresh holdout comes from same source, not a new independent collection; external encoder overlap unknown.",
+    "Larger pools include repeated sequences, unlike the original pilot; size and within-sequence diversity effects are not separated."
+  ]
+}

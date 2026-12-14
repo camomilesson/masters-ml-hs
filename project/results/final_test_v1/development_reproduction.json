@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "validation_images": 2000,
+  "methods": [
+    "locked_hybrid",
+    "streetclip_1nn",
+    "streetclip_k10_medoid"
+  ],
+  "check": "locked inference reproduces all prior validation coordinates before official-test scoring"
+}

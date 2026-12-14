@@ -1,0 +1,29 @@
+{
+  "python": "3.11.15",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "mps_available": true,
+  "mps_built": true,
+  "model": "resnet18",
+  "weights": "IMAGENET1K_V1",
+  "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "torch_cpu_threads": 6,
+  "model_load_seconds": 0.13563095778226852,
+  "result": {
+    "device": "mps",
+    "batch_size": 64,
+    "loader_workers": 0,
+    "images": 10000,
+    "elapsed_seconds": 29.400229000020772,
+    "images_per_second": 340.133405083101,
+    "forward_and_transfer_seconds": 9.06110104965046,
+    "warmup_batches": 3,
+    "timing": "JPEG decode, official preprocessing, loading, forward, CPU transfer; model/weights load and warmup excluded",
+    "cache_write_seconds": 0.016595375258475542,
+    "cache_bytes": 20480000,
+    "shape": [
+      10000,
+      512
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "development_progress": [
+    [
+      "Constant training location",
+      314.7614127935317
+    ],
+    [
+      "ResNet18 \u00b7 1-NN",
+      305.20028254240196
+    ],
+    [
+      "ResNet18 \u00b7 tuned ridge",
+      277.4012295584238
+    ],
+    [
+      "ResNet18 \u00b7 small MLP",
+      251.13814766501608
+    ],
+    [
+      "ResNet18 \u00b7 partial fine-tuning",
+      255.40021855194294
+    ],
+    [
+      "StreetCLIP \u00b7 1-NN",
+      89.9086940777774
+    ],
+    [
+      "StreetCLIP \u00b7 hard area gate",
+      58.88569955942155
+    ],
+    [
+      "More data \u00b7 same hard gate",
+      44.1053326115274
+    ],
+    [
+      "More data \u00b7 soft area weighting",
+      37.447025123037555
+    ]
+  ],
+  "holdout_metrics_source": "results/holdout_comparison_v1/metrics.json",
+  "diagnostic_source": "results/retrieval_diagnostics_v2/metrics.json",
+  "qualitative_selection": "fixed zero-based sorted error ranks100,500,900; model expanded_soft",
+  "product_mockup": "planned UI concept; no app exists yet",
+  "created_from_saved_artifacts_only": true
+}

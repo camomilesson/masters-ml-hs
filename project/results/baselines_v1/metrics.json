@@ -1,0 +1,511 @@
+{
+  "run_utc": "2026-12-11T10:07:55.235320+00:00",
+  "split_id": "split_v1",
+  "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+  "pilot_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+  "embedding_sha256": "2d2ed56d2f57b9716b18c7e120bf7481d3b6cc459a65aaad98a12635c8e0676d",
+  "configuration": {
+    "constant_mean": {
+      "prediction": "mean of retained training projected coordinates"
+    },
+    "nearest_neighbor": {
+      "neighbors": 1,
+      "metric": "cosine",
+      "algorithm": "brute"
+    },
+    "ridge": {
+      "alpha": 1.0,
+      "fit_intercept": true,
+      "solver": "cholesky",
+      "feature_preprocessing": "StandardScaler fitted on retained training only"
+    }
+  },
+  "projection": "+proj=aeqd +lat_0=40 +lon_0=-3 +datum=WGS84 +units=m +no_defs",
+  "regression_units": "kilometers east/north in fixed AEQD projection; inverse-transformed for metrics",
+  "evaluation": "spherical haversine, Earth radius 6371.0088 km; same 2,000 validation images for every model",
+  "tuning": "none; fixed hyperparameters declared before evaluation",
+  "counts": {
+    "train": 6396,
+    "validation": 2000
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "pyproj": "3.7.2"
+  },
+  "timing": "wall time with BLAS threads limited to 6; fit excludes feature loading/projection; prediction includes inverse projection for regressors; no embedding extraction or metrics time",
+  "models": {
+    "constant_mean": {
+      "images": 2000,
+      "median_km": 314.7614127935317,
+      "mean_km": 316.2738252702742,
+      "p90_km": 485.0362901083925,
+      "within_25_km": 0.0015,
+      "within_50_km": 0.0195,
+      "within_100_km": 0.0545,
+      "fit_seconds": 8.537480607628822e-05,
+      "predict_2000_seconds": 0.00043912511318922043
+    },
+    "nearest_neighbor": {
+      "images": 2000,
+      "median_km": 305.20028254240196,
+      "mean_km": 328.18599431925867,
+      "p90_km": 700.5516005787941,
+      "within_25_km": 0.151,
+      "within_50_km": 0.201,
+      "within_100_km": 0.273,
+      "fit_seconds": 0.007776082959026098,
+      "predict_2000_seconds": 0.09188800025731325
+    },
+    "ridge": {
+      "images": 2000,
+      "median_km": 281.6976110274429,
+      "mean_km": 297.50132172146397,
+      "p90_km": 502.3838419762824,
+      "within_25_km": 0.0035,
+      "within_50_km": 0.0175,
+      "within_100_km": 0.0795,
+      "fit_seconds": 0.029755875002592802,
+      "predict_2000_seconds": 0.0027273339219391346
+    }
+  },
+  "regional_metrics": {
+    "constant_mean": {
+      "Andalusia": {
+        "images": 282,
+        "median_km": 460.96050262025244,
+        "mean_km": 453.680068383057,
+        "p90_km": 540.567822003144,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Aragon": {
+        "images": 115,
+        "median_km": 263.29355460606126,
+        "mean_km": 249.63505347405774,
+        "p90_km": 332.1636743409741,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Asturias": {
+        "images": 58,
+        "median_km": 334.89580033634365,
+        "mean_km": 335.00747852620964,
+        "p90_km": 364.5675679204551,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Basque Country": {
+        "images": 70,
+        "median_km": 266.08781018893103,
+        "mean_km": 259.4442189222301,
+        "p90_km": 283.9066989532737,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Cantabria": {
+        "images": 57,
+        "median_km": 276.3337145664293,
+        "mean_km": 269.39388558872565,
+        "p90_km": 286.5470718627272,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Castille and Leon": {
+        "images": 422,
+        "median_km": 195.6938223814312,
+        "mean_km": 196.35441837836035,
+        "p90_km": 289.0167367547175,
+        "within_25_km": 0.0,
+        "within_50_km": 0.011848341232227487,
+        "within_100_km": 0.07109004739336493
+      },
+      "Castille-La Mancha": {
+        "images": 88,
+        "median_km": 177.29612554468355,
+        "mean_km": 175.55098077772683,
+        "p90_km": 272.4205670517013,
+        "within_25_km": 0.011363636363636364,
+        "within_50_km": 0.056818181818181816,
+        "within_100_km": 0.13636363636363635
+      },
+      "Catalonia": {
+        "images": 295,
+        "median_km": 427.9555542249653,
+        "mean_km": 432.5478410244957,
+        "p90_km": 538.2847039145887,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Extremadura": {
+        "images": 147,
+        "median_km": 315.58012627141215,
+        "mean_km": 316.59791683419274,
+        "p90_km": 385.05671165920387,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Galicia": {
+        "images": 173,
+        "median_km": 468.3619931085542,
+        "mean_km": 457.02474788681,
+        "p90_km": 505.5997442646059,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "La Rioja": {
+        "images": 25,
+        "median_km": 180.7810902890047,
+        "mean_km": 176.56879861394162,
+        "p90_km": 191.29474266015566,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Madrid": {
+        "images": 69,
+        "median_km": 56.39080628106899,
+        "mean_km": 58.49941661160634,
+        "p90_km": 93.95751312949983,
+        "within_25_km": 0.028985507246376812,
+        "within_50_km": 0.42028985507246375,
+        "within_100_km": 0.9710144927536232
+      },
+      "Murcia": {
+        "images": 25,
+        "median_km": 406.5109603327845,
+        "mean_km": 394.0330860317273,
+        "p90_km": 419.67167524423974,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Navarre": {
+        "images": 56,
+        "median_km": 253.73922839155915,
+        "mean_km": 252.62945881357012,
+        "p90_km": 295.6887480581125,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Valencia": {
+        "images": 118,
+        "median_km": 316.1596689327247,
+        "mean_km": 330.4174904075827,
+        "p90_km": 388.2545964872657,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      }
+    },
+    "nearest_neighbor": {
+      "Andalusia": {
+        "images": 282,
+        "median_km": 524.636348295457,
+        "mean_km": 470.53512304949373,
+        "p90_km": 789.2146747732025,
+        "within_25_km": 0.07092198581560284,
+        "within_50_km": 0.10283687943262411,
+        "within_100_km": 0.1276595744680851
+      },
+      "Aragon": {
+        "images": 115,
+        "median_km": 271.86678187007124,
+        "mean_km": 309.8397750848099,
+        "p90_km": 644.630607306182,
+        "within_25_km": 0.11304347826086956,
+        "within_50_km": 0.16521739130434782,
+        "within_100_km": 0.22608695652173913
+      },
+      "Asturias": {
+        "images": 58,
+        "median_km": 308.2960147467818,
+        "mean_km": 353.87426238923547,
+        "p90_km": 681.2937471266673,
+        "within_25_km": 0.06896551724137931,
+        "within_50_km": 0.08620689655172414,
+        "within_100_km": 0.1724137931034483
+      },
+      "Basque Country": {
+        "images": 70,
+        "median_km": 222.3862090535456,
+        "mean_km": 291.48329426274057,
+        "p90_km": 670.0814929596754,
+        "within_25_km": 0.11428571428571428,
+        "within_50_km": 0.18571428571428572,
+        "within_100_km": 0.3142857142857143
+      },
+      "Cantabria": {
+        "images": 57,
+        "median_km": 310.92433622460743,
+        "mean_km": 317.5107713178389,
+        "p90_km": 649.7272017810882,
+        "within_25_km": 0.12280701754385964,
+        "within_50_km": 0.17543859649122806,
+        "within_100_km": 0.22807017543859648
+      },
+      "Castille and Leon": {
+        "images": 422,
+        "median_km": 170.62287703910044,
+        "mean_km": 229.5802646804872,
+        "p90_km": 530.8275019812957,
+        "within_25_km": 0.2109004739336493,
+        "within_50_km": 0.2796208530805687,
+        "within_100_km": 0.3767772511848341
+      },
+      "Castille-La Mancha": {
+        "images": 88,
+        "median_km": 249.02056554329363,
+        "mean_km": 254.48229339961642,
+        "p90_km": 515.1403774173726,
+        "within_25_km": 0.1590909090909091,
+        "within_50_km": 0.22727272727272727,
+        "within_100_km": 0.29545454545454547
+      },
+      "Catalonia": {
+        "images": 295,
+        "median_km": 384.63559976113095,
+        "mean_km": 382.72457329839455,
+        "p90_km": 817.3878627142653,
+        "within_25_km": 0.14576271186440679,
+        "within_50_km": 0.18305084745762712,
+        "within_100_km": 0.29491525423728815
+      },
+      "Extremadura": {
+        "images": 147,
+        "median_km": 255.40372358698335,
+        "mean_km": 256.25731680089035,
+        "p90_km": 567.7626869090408,
+        "within_25_km": 0.2585034013605442,
+        "within_50_km": 0.3129251700680272,
+        "within_100_km": 0.4013605442176871
+      },
+      "Galicia": {
+        "images": 173,
+        "median_km": 337.27027588113674,
+        "mean_km": 386.49260626220337,
+        "p90_km": 807.1263142723698,
+        "within_25_km": 0.14450867052023122,
+        "within_50_km": 0.1791907514450867,
+        "within_100_km": 0.23699421965317918
+      },
+      "La Rioja": {
+        "images": 25,
+        "median_km": 340.4157079576274,
+        "mean_km": 318.7444532395299,
+        "p90_km": 519.3188291528228,
+        "within_25_km": 0.04,
+        "within_50_km": 0.16,
+        "within_100_km": 0.16
+      },
+      "Madrid": {
+        "images": 69,
+        "median_km": 239.62413446717605,
+        "mean_km": 246.0575358044555,
+        "p90_km": 491.82622646870476,
+        "within_25_km": 0.18840579710144928,
+        "within_50_km": 0.2608695652173913,
+        "within_100_km": 0.30434782608695654
+      },
+      "Murcia": {
+        "images": 25,
+        "median_km": 508.7842030615668,
+        "mean_km": 465.49137242997915,
+        "p90_km": 669.6628288415903,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.04
+      },
+      "Navarre": {
+        "images": 56,
+        "median_km": 251.68954721383318,
+        "mean_km": 267.8597684940115,
+        "p90_km": 610.0916243236638,
+        "within_25_km": 0.26785714285714285,
+        "within_50_km": 0.30357142857142855,
+        "within_100_km": 0.375
+      },
+      "Valencia": {
+        "images": 118,
+        "median_km": 344.148177829925,
+        "mean_km": 345.1248837573102,
+        "p90_km": 601.4308649303304,
+        "within_25_km": 0.1016949152542373,
+        "within_50_km": 0.15254237288135594,
+        "within_100_km": 0.1694915254237288
+      }
+    },
+    "ridge": {
+      "Andalusia": {
+        "images": 282,
+        "median_km": 406.57077578378346,
+        "mean_km": 400.892396121464,
+        "p90_km": 538.7282912908046,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0070921985815602835
+      },
+      "Aragon": {
+        "images": 115,
+        "median_km": 257.2534425372024,
+        "mean_km": 266.07558655981813,
+        "p90_km": 440.6504342731026,
+        "within_25_km": 0.017391304347826087,
+        "within_50_km": 0.034782608695652174,
+        "within_100_km": 0.0782608695652174
+      },
+      "Asturias": {
+        "images": 58,
+        "median_km": 301.31673040387403,
+        "mean_km": 307.58503486703967,
+        "p90_km": 464.655310052782,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.034482758620689655
+      },
+      "Basque Country": {
+        "images": 70,
+        "median_km": 189.4537960482638,
+        "mean_km": 214.47915756415972,
+        "p90_km": 397.71456516494663,
+        "within_25_km": 0.014285714285714285,
+        "within_50_km": 0.02857142857142857,
+        "within_100_km": 0.18571428571428572
+      },
+      "Cantabria": {
+        "images": 57,
+        "median_km": 203.85858278033663,
+        "mean_km": 224.25925219759822,
+        "p90_km": 342.3629328993245,
+        "within_25_km": 0.0,
+        "within_50_km": 0.017543859649122806,
+        "within_100_km": 0.05263157894736842
+      },
+      "Castille and Leon": {
+        "images": 422,
+        "median_km": 190.05390993035212,
+        "mean_km": 206.90943251713682,
+        "p90_km": 360.25019599420807,
+        "within_25_km": 0.0071090047393364926,
+        "within_50_km": 0.035545023696682464,
+        "within_100_km": 0.16350710900473933
+      },
+      "Castille-La Mancha": {
+        "images": 88,
+        "median_km": 162.062122517575,
+        "mean_km": 175.93147863130937,
+        "p90_km": 269.2571741216482,
+        "within_25_km": 0.0,
+        "within_50_km": 0.011363636363636364,
+        "within_100_km": 0.19318181818181818
+      },
+      "Catalonia": {
+        "images": 295,
+        "median_km": 408.5997560993197,
+        "mean_km": 402.78311683587833,
+        "p90_km": 589.7925465800862,
+        "within_25_km": 0.0,
+        "within_50_km": 0.003389830508474576,
+        "within_100_km": 0.030508474576271188
+      },
+      "Extremadura": {
+        "images": 147,
+        "median_km": 274.8750817186648,
+        "mean_km": 283.07717518006405,
+        "p90_km": 421.55860351402634,
+        "within_25_km": 0.0,
+        "within_50_km": 0.02040816326530612,
+        "within_100_km": 0.04081632653061224
+      },
+      "Galicia": {
+        "images": 173,
+        "median_km": 397.4646545092727,
+        "mean_km": 407.59168670061626,
+        "p90_km": 555.8274955424507,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "La Rioja": {
+        "images": 25,
+        "median_km": 212.54405564712116,
+        "mean_km": 211.00269179338093,
+        "p90_km": 292.8665230432221,
+        "within_25_km": 0.0,
+        "within_50_km": 0.08,
+        "within_100_km": 0.08
+      },
+      "Madrid": {
+        "images": 69,
+        "median_km": 151.84090263423988,
+        "mean_km": 161.4015595518782,
+        "p90_km": 259.47274370955006,
+        "within_25_km": 0.0,
+        "within_50_km": 0.043478260869565216,
+        "within_100_km": 0.17391304347826086
+      },
+      "Murcia": {
+        "images": 25,
+        "median_km": 374.05058806601727,
+        "mean_km": 366.12596677028915,
+        "p90_km": 496.94205567436677,
+        "within_25_km": 0.0,
+        "within_50_km": 0.0,
+        "within_100_km": 0.0
+      },
+      "Navarre": {
+        "images": 56,
+        "median_km": 226.79759384575658,
+        "mean_km": 228.2322323294388,
+        "p90_km": 363.98850729406206,
+        "within_25_km": 0.017857142857142856,
+        "within_50_km": 0.03571428571428571,
+        "within_100_km": 0.125
+      },
+      "Valencia": {
+        "images": 118,
+        "median_km": 283.15848305914875,
+        "mean_km": 284.96304332700356,
+        "p90_km": 436.19082754318157,
+        "within_25_km": 0.0,
+        "within_50_km": 0.00847457627118644,
+        "within_100_km": 0.06779661016949153
+      }
+    }
+  },
+  "predictions_sha256": "faa64d526b041971a6b463ee1ed61a501f256a8248354cf560c0b63f75a72dd6",
+  "reference_geometry_diagnostic": {
+    "description": "nearest retained training photo by TRUE GPS; diagnostic only, never a predictor",
+    "median_distance_km": 2.034415901
+  },
+  "retrieval_examples": [
+    {
+      "rank": 0,
+      "validation_id": "2964486607207754",
+      "retrieved_training_id": "1107225553096811",
+      "error_km": 1.0238453421401295
+    },
+    {
+      "rank": 1000,
+      "validation_id": "215776143363920",
+      "retrieved_training_id": "312057750448324",
+      "error_km": 305.26244673413424
+    },
+    {
+      "rank": 1999,
+      "validation_id": "170438951634623",
+      "retrieved_training_id": "1177123099397469",
+      "error_km": 1007.8944954590736
+    }
+  ]
+}

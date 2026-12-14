@@ -1,0 +1,245 @@
+{
+  "run_utc": "2026-12-11T10:50:06.361361+00:00",
+  "configuration": {
+    "alphas": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "selection": "lowest validation median geographic error; first (smaller alpha) wins exact ties",
+    "feature_scaling": "train-only StandardScaler",
+    "target": "fixed WGS84 AEQD east/north kilometers",
+    "solver": "cholesky",
+    "fit_intercept": true,
+    "threads": 6
+  },
+  "provenance": {
+    "split_id": "split_v1",
+    "split_csv_sha256": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+    "pilot_manifest_sha256": "63876e1f169a188b87ebd6c841d97d71f6759e436757b2a1aa1d405ef6053638",
+    "embedding_sha256": "2d2ed56d2f57b9716b18c7e120bf7481d3b6cc459a65aaad98a12635c8e0676d",
+    "projection": "+proj=aeqd +lat_0=40 +lon_0=-3 +datum=WGS84 +units=m +no_defs"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1"
+  },
+  "grid_results": [
+    {
+      "alpha": 0.01,
+      "train": {
+        "images": 6396,
+        "median_km": 253.92093247110398,
+        "mean_km": 265.5313403910985,
+        "p90_km": 448.99847602978593,
+        "within_25_km": 0.007191994996873046,
+        "within_50_km": 0.02626641651031895,
+        "within_100_km": 0.1022514071294559
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 281.91418247164336,
+        "mean_km": 297.5375585866435,
+        "p90_km": 502.51490875281775,
+        "within_25_km": 0.0035,
+        "within_50_km": 0.0175,
+        "within_100_km": 0.08
+      },
+      "fit_seconds": 0.03042437508702278,
+      "predict_train_and_val_seconds": 0.008145999629050493
+    },
+    {
+      "alpha": 0.1,
+      "train": {
+        "images": 6396,
+        "median_km": 253.91645614970128,
+        "mean_km": 265.5317865463781,
+        "p90_km": 448.990311535772,
+        "within_25_km": 0.007191994996873046,
+        "within_50_km": 0.02626641651031895,
+        "within_100_km": 0.1022514071294559
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 281.8944214370492,
+        "mean_km": 297.53425049647655,
+        "p90_km": 502.4998981548603,
+        "within_25_km": 0.0035,
+        "within_50_km": 0.0175,
+        "within_100_km": 0.08
+      },
+      "fit_seconds": 0.019153417088091373,
+      "predict_train_and_val_seconds": 0.00865658326074481
+    },
+    {
+      "alpha": 1.0,
+      "train": {
+        "images": 6396,
+        "median_km": 253.93600110446786,
+        "mean_km": 265.5362846776472,
+        "p90_km": 448.9439890533092,
+        "within_25_km": 0.0068792995622263915,
+        "within_50_km": 0.02626641651031895,
+        "within_100_km": 0.10209505941213258
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 281.6976110274429,
+        "mean_km": 297.50132172146397,
+        "p90_km": 502.3838419762824,
+        "within_25_km": 0.0035,
+        "within_50_km": 0.0175,
+        "within_100_km": 0.0795
+      },
+      "fit_seconds": 0.020276333205401897,
+      "predict_train_and_val_seconds": 0.008926041889935732
+    },
+    {
+      "alpha": 10.0,
+      "train": {
+        "images": 6396,
+        "median_km": 253.87180296763256,
+        "mean_km": 265.5846219624165,
+        "p90_km": 448.8004057466035,
+        "within_25_km": 0.007191994996873046,
+        "within_50_km": 0.02611006879299562,
+        "within_100_km": 0.10115697310819262
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 281.1449318297659,
+        "mean_km": 297.1864576295794,
+        "p90_km": 502.07721998706813,
+        "within_25_km": 0.0035,
+        "within_50_km": 0.0165,
+        "within_100_km": 0.0805
+      },
+      "fit_seconds": 0.0203706668689847,
+      "predict_train_and_val_seconds": 0.008757667150348425
+    },
+    {
+      "alpha": 100.0,
+      "train": {
+        "images": 6396,
+        "median_km": 255.09752578157847,
+        "mean_km": 266.23593684090014,
+        "p90_km": 448.88989556407705,
+        "within_25_km": 0.006097560975609756,
+        "within_50_km": 0.024859287054409006,
+        "within_100_km": 0.09912445278298937
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 280.21367724685,
+        "mean_km": 294.99328298685106,
+        "p90_km": 498.7742329680729,
+        "within_25_km": 0.004,
+        "within_50_km": 0.0175,
+        "within_100_km": 0.0795
+      },
+      "fit_seconds": 0.020531416404992342,
+      "predict_train_and_val_seconds": 0.008403999730944633
+    },
+    {
+      "alpha": 1000.0,
+      "train": {
+        "images": 6396,
+        "median_km": 263.4171699550767,
+        "mean_km": 271.8218199318246,
+        "p90_km": 453.28632761854936,
+        "within_25_km": 0.006566604127579738,
+        "within_50_km": 0.021888680425265792,
+        "within_100_km": 0.09427767354596622
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 277.4012295584238,
+        "mean_km": 290.9641406970559,
+        "p90_km": 486.12029004741277,
+        "within_25_km": 0.0055,
+        "within_50_km": 0.021,
+        "within_100_km": 0.0805
+      },
+      "fit_seconds": 0.01950012519955635,
+      "predict_train_and_val_seconds": 0.008722958154976368
+    },
+    {
+      "alpha": 10000.0,
+      "train": {
+        "images": 6396,
+        "median_km": 281.8620786295146,
+        "mean_km": 285.841300133042,
+        "p90_km": 466.24041376069255,
+        "within_25_km": 0.005315822388993121,
+        "within_50_km": 0.021732332707942465,
+        "within_100_km": 0.07739212007504691
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 287.6152542655732,
+        "mean_km": 295.20889713011917,
+        "p90_km": 478.62088481805813,
+        "within_25_km": 0.0025,
+        "within_50_km": 0.02,
+        "within_100_km": 0.072
+      },
+      "fit_seconds": 0.02015741728246212,
+      "predict_train_and_val_seconds": 0.009000041987746954
+    },
+    {
+      "alpha": 100000.0,
+      "train": {
+        "images": 6396,
+        "median_km": 297.1963584623313,
+        "mean_km": 302.39780613272103,
+        "p90_km": 473.87756525481154,
+        "within_25_km": 0.00375234521575985,
+        "within_50_km": 0.017041901188242652,
+        "within_100_km": 0.07207629768605378
+      },
+      "validation": {
+        "images": 2000,
+        "median_km": 304.3594664973841,
+        "mean_km": 307.61532150397636,
+        "p90_km": 484.1146924394284,
+        "within_25_km": 0.004,
+        "within_50_km": 0.02,
+        "within_100_km": 0.063
+      },
+      "fit_seconds": 0.02086333278566599,
+      "predict_train_and_val_seconds": 0.007974832784384489
+    }
+  ],
+  "selected": {
+    "alpha": 1000.0,
+    "train": {
+      "images": 6396,
+      "median_km": 263.4171699550767,
+      "mean_km": 271.8218199318246,
+      "p90_km": 453.28632761854936,
+      "within_25_km": 0.006566604127579738,
+      "within_50_km": 0.021888680425265792,
+      "within_100_km": 0.09427767354596622
+    },
+    "validation": {
+      "images": 2000,
+      "median_km": 277.4012295584238,
+      "mean_km": 290.9641406970559,
+      "p90_km": 486.12029004741277,
+      "within_25_km": 0.0055,
+      "within_50_km": 0.021,
+      "within_100_km": 0.0805
+    },
+    "fit_seconds": 0.01950012519955635,
+    "predict_train_and_val_seconds": 0.008722958154976368
+  },
+  "elapsed_seconds": 0.26068183267489076,
+  "predictions_sha256": "01d1853fc0a2bf1f7249d262a5540458aed0b82c591d595bd1b0db396cc8d6e1",
+  "caveat": "Selected on this development validation set; score is a validation-tuned estimate, not final test performance."
+}

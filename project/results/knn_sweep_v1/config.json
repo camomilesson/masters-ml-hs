@@ -1,0 +1,22 @@
+{
+  "neighbors": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "metric": "cosine",
+  "features": "original frozen ResNet18 embeddings, no StandardScaler",
+  "aggregations": [
+    "uniform_projected_mean",
+    "inverse_distance_projected_mean",
+    "inverse_distance_geographic_medoid"
+  ],
+  "weights": "inverse cosine distance; if exact zero-distance matches exist, distribute weight only among them",
+  "primary_selection": "minimum validation median km, first grid candidate wins ties",
+  "secondary_summary": "also report minimum validation mean km without replacing the primary criterion",
+  "coordinate_means": "AEQD projected kilometers, then inverse transform",
+  "medoid": "choose an actual retrieved training point minimizing inverse-cosine-distance-weighted sum of haversine distances to the k retrieved points",
+  "threads": 6
+}

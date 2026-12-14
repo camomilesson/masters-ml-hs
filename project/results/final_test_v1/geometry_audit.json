@@ -1,0 +1,13 @@
+{
+  "model_sha256": "580362e8a9de85ffa5493a3b4745b4eacfd377c3e848f689966954018480f377",
+  "test_manifest_sha256": "6005b99a628a9f7183582e1fcf7d087fe4f64223964b551d601259820b0c4045",
+  "images": 1816,
+  "shared_image_ids": 0,
+  "shared_sequences": 0,
+  "minimum_training_distance_km": 1.0023629559422391,
+  "median_training_distance_km": 3.7356838945297346,
+  "under_1km_count": 0,
+  "at_least_1km_count": 1816,
+  "distance": "BallTree haversine, mean Earth radius6371.0088km",
+  "policy": "report all 1816 official-subset images as primary; audit separation before scoring; if any are under 1 km from fitted training, additionally report predeclared >=1 km subset without retraining or changing the primary selection"
+}
