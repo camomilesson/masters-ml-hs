@@ -16,7 +16,7 @@ Presentation companion: https://donde-game.vercel.app/how-it-works . Host: `/hos
 - 3:25–4:20: show the experiment progression and the three evaluation cards. Say clearly which model owns each result.
 - 4:20–5:00: summarize the failure tail and limitations; take one question or play another round if time permits.
 
-Five rounds are drawn randomly without replacement from all 1,816 mainland official-test photos. The model is frozen and these photos are excluded from its training references. You do not have to finish all five: after any reveal, “End demo here” shows final totals over the rounds actually played. The live game is an illustration, not a new benchmark.
+Three rounds are drawn randomly without replacement from all 1,816 mainland official-test photos. The model is frozen and these photos are excluded from its training references. You do not have to finish all three: after any reveal, “End demo here” shows final totals over the rounds actually played. The live game is an illustration, not a new benchmark.
 
 ## Understand training versus inference
 

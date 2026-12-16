@@ -65,13 +65,13 @@ The [notebook](main.ipynb) documents constant-location, ResNet nearest-neighbour
 
 ## Classroom game
 
-Each game draws **five random official-test photos**, without repetition and avoiding the preceding game's photos. Students join through a QR code, enter names, enlarge the photo if needed, place map pins and submit. The host starts and reveals rounds on the projector. Reveals show ranked errors, player/model/true-location pins, and the model's five retrieved reference photos and locations. The host can finish early after any reveal.
+Each game draws **three random official-test photos**, without repetition and avoiding the preceding game's photos. Students join through a QR code, enter names, enlarge the photo if needed, place map pins and submit. The host starts and reveals rounds on the projector. Reveals show ranked errors, player/model/true-location pins, and the model's five retrieved reference photos and locations. The host can finish early after any reveal.
 
 - **Vercel:** Next.js player interface, host view and authenticated game API.
 - **Supabase:** shared game state and private retrieved-reference previews.
 - **Laptop:** an outbound Python worker runs the frozen model live, using an available GPU or CPU.
 
-The game is a demonstration of model behaviour and human guesses. Five rounds do not replace the full evaluation. [Game setup, deployment and controls](game/README.md).
+The game is a demonstration of model behaviour and human guesses. Three rounds do not replace the full evaluation. [Game setup, deployment and controls](game/README.md).
 
 ## Run locally
 

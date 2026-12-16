@@ -46,7 +46,7 @@ test('ending early scores only revealed rounds actually played',()=>{
  const s=snapshot(g,'host');assert.ok('players'in s);assert.equal(s.phase,'finished');assert.equal(s.roundCount,2);assert.equal(s.playedRoundCount,1);assert.equal(s.players![0].completed,1);assert.equal(s.players![0].totalKm,0);
 });
 
- test('live game draws five distinct official-test photos and avoids the preceding game',async()=>{
+ test('live game draws three distinct official-test photos and avoids the preceding game',async()=>{
  const {catalog}=await import('../lib/catalog');
  const {roundPhotos}=await import('../lib/demo');
  const {readFileSync}=await import('node:fs');
@@ -56,7 +56,7 @@ test('ending early scores only revealed rounds actually played',()=>{
  assert.equal(new Set(catalog.map(p=>p.sourceId)).size,1816);
  for(const photo of catalog){assert.ok(ids.has(photo.sourceId));assert.match(photo.path,/^\/photos\/[a-f0-9]{20}\.jpg$/);}
  const first=roundPhotos(),next=roundPhotos(first.map(p=>p.key));
- assert.equal(first.length,5);assert.equal(new Set(first.map(p=>p.key)).size,5);
- assert.equal(next.length,5);assert.equal(new Set(next.map(p=>p.key)).size,5);
+ assert.equal(first.length,3);assert.equal(new Set(first.map(p=>p.key)).size,3);
+ assert.equal(next.length,3);assert.equal(new Set(next.map(p=>p.key)).size,3);
  assert.ok(next.every(p=>!first.some(q=>p.key===q.key)));
  });

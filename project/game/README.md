@@ -18,11 +18,11 @@ Open `/host` and sign in using `HOST_PASSWORD` from the private `game/.env.produ
 
 1. Open `/host`; the lobby and QR appear immediately. QR always opens `/play`.
 2. Students enter a display name. Start enables once at least one player has joined and the live worker is ready. Joining closes at Start; existing browser identities may reconnect.
-3. Five photos are drawn without replacement from the 1,816-photo mainland official-test set. The model runs live on each photo while players guess.
+3. Three photos are drawn without replacement from the 1,816-photo mainland official-test set. The model runs live on each photo while players guess.
 4. Players tap the photo to open a full-screen viewer. Pinch or use +/− to zoom, drag to pan, and close to return to the same draft map pin. Escape also closes the viewer. Changing rounds dismisses the viewer.
 5. Each player places a map pin and submits once. Host sees thinking/submitted statuses, including the model. Guesses and truth stay hidden until Reveal.
 6. Reveal shows named pins (tap/hover), highlights selected names and sorts geographic errors. Next photo advances. Final ranking uses total distance; missed-round counts stay visible and incomplete players follow complete players.
-7. **Reset demo** asks for confirmation, clears participants and guesses, draws five new photos avoiding the previous set, and reopens joining. Students re-enter names; the worker stays connected.
+7. **Reset demo** asks for confirmation, clears participants and guesses, draws three new photos avoiding the previous set, and reopens joining. Students re-enter names; the worker stays connected.
 
 A fresh internal session ID is created on reset. Cookies are tied to that session, and all actions and worker jobs identify their session/round, so old tabs or delayed predictions cannot submit into a fresh demo. Internal IDs are not room codes and are never part of the joining URL. Previously deployed room-query links now open the same active demo.
 
@@ -57,7 +57,7 @@ The browser polls the API every 1.2 seconds. The laptop worker polls about once 
 
 ## Photos and maps
 
-The pool contains all 1,816 photos in the existing mainland official-test manifest. Selection does not use prediction errors. Each new demo draws five randomly at runtime and avoids its predecessor's photos. The model is frozen and test photos are excluded from its training reference set. These five demonstration rounds are not a population-level accuracy estimate.
+The pool contains all 1,816 photos in the existing mainland official-test manifest. Selection does not use prediction errors. Each new demo draws three randomly at runtime and avoids its predecessor's photos. The model is frozen and test photos are excluded from its training reference set. These three demonstration rounds are not a population-level accuracy estimate.
 
 `gallery.server.json` retains coordinates, regions and OSV-5M/OpenStreetView source IDs server-side. Public JPEGs have opaque names, preserve original decoded RGB pixels without recompression, and strip metadata. Older PNGs remain available for sessions opened before this change. To rebuild the same pool from local images:
 
@@ -81,7 +81,7 @@ Browser rehearsal with a local server running:
 PLAYWRIGHT_BROWSERS_PATH="$PWD/project/.cache/playwright" npm run test:e2e --prefix project/game
 ```
 
-Use `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` to test the hosted app. This resets the active demo: run when no real game is in progress. The test plays five rounds with two independent phones and the real GPU worker; verifies photo enlargement, pinch zoom and preserved draft pins; checks access controls, hidden guesses, reconnects and reset isolation; and saves screenshots under ignored `test-results/`. No holdout/test performance is rescored.
+Use `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` to test the hosted app. This resets the active demo: run when no real game is in progress. The test plays three rounds with two independent phones and the real GPU worker; verifies photo enlargement, pinch zoom and preserved draft pins; checks access controls, hidden guesses, reconnects and reset isolation; and saves screenshots under ignored `test-results/`. No holdout/test performance is rescored.
 
 ## Retrieved references — host only, after Reveal
 
@@ -91,9 +91,9 @@ The worker sends metadata-free JPEG thumbnails (320 px maximum edge) and larger 
 
 `/api/reference` requires a host cookie, the current session/round, and a revealed phase. Player and pre-reveal requests are rejected. Old-session URLs stop working after Reset, and stored images are removed on Reset. Full previews load only when opened; thumbnail bytes do not travel in every polling response. If preview storage fails, the coordinate prediction is still submitted without references. Past rounds predicted by an older worker do not retroactively get reference images.
 
-## Presentation mode — five rounds and research explanation
+## Presentation mode — three rounds and research explanation
 
-New demos now contain **five** randomly drawn query photos. Reset once after upgrading to replace a previously saved three-round demo. After any Reveal, **End demo here** can finish early with confirmation; final completion counts and totals cover the rounds actually played.
+New demos now contain **three** randomly drawn query photos. Reset once after upgrading to replace a previously saved five-round demo. After any Reveal, **End demo here** can finish early with confirmation; final completion counts and totals cover the rounds actually played.
 
 The host reveal map includes four numbered hollow reference markers and a combined GeoGuessr AI/selected-reference marker. **Show reference locations** toggles them; selecting a reference card highlights its map marker, and map selection highlights the corresponding card. Reference metadata remains host-only and reveal-only.
 

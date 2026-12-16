@@ -4,7 +4,7 @@ import { create,read } from './store';
 import { GameError,newGame,samplePhotos } from './game';
 // One permanent storage row. Session/round IDs change on Reset; never shown as room codes.
 export const ACTIVE_DEMO='DEMO22';
-export const roundPhotos=(previous:string[]=[])=>samplePhotos(catalog,5,previous,randomInt);
+export const roundPhotos=(previous:string[]=[])=>samplePhotos(catalog,3,previous,randomInt);
 export async function activeDemo(){
   try{return (await read(ACTIVE_DEMO)).state;}
   catch(error){
