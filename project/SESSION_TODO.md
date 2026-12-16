@@ -2,9 +2,9 @@
 
 ## Single-demo update — 16 December 2026
 
-User requested and approved: no visible rooms/codes; one fixed `/play` QR; host opens `/host` directly; confirmed Reset clears players/guesses and reopens joining; player photos enlarge full-screen with pinch/pan; draw 3 random photos without replacement from a geographically spread 30-photo development gallery, avoiding the previous set. Implemented and passed the local real-GPU three-round rehearsal plus 11 tests. Reset rotates internal session/round IDs and invalidates prior player cookies, guesses and worker results. No Supabase migration or environment changes needed.
+User requested and approved: no visible rooms/codes; one fixed `/play` QR; host opens `/host` directly; confirmed Reset clears players/guesses and reopens joining; player photos enlarge full-screen with pinch/pan; draw 3 random photos without replacement from a geographically spread 30-photo development gallery, avoiding the previous set. Implemented and passed local and hosted real-GPU three-round rehearsals plus 11 tests. Reset rotates internal session/round IDs and invalidates prior player cookies, guesses and worker results. No Supabase migration or environment changes needed.
 
-Worker command now omits room codes: `project/.venv/bin/python -u project/scripts/game_worker.py --env-file project/game/.env.worker.production.local --device mps`. Old `--room` commands are obsolete. Current launch/docs: `game/README.md`. Hosted verification is the next step after this deployment checkpoint; see `results/game_v1/single_demo_verification.json`. Earlier room-based instructions below are historical.
+Worker command now omits room codes: `project/.venv/bin/python -u project/scripts/game_worker.py --env-file project/game/.env.worker.production.local --device mps`. Old `--room` commands are obsolete. Current launch/docs: `game/README.md`. The update is live at https://donde-game.vercel.app and the hosted three-round rehearsal passed in 39.1 seconds with two phones, real pinch/pan, preserved draft pins, reset isolation and three live MPS predictions. See `results/game_v1/single_demo_verification.json`. Earlier room-based instructions below are historical.
 
 ## Hosted game verified — 16 December 2026
 

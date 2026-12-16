@@ -18,5 +18,8 @@
   "without_replacement": true,
   "avoids_previous_demo_photos": true,
   "unit_tests_passed": 11,
-  "hosted_rehearsal": "pending deployment"
+  "hosted_rehearsal": "passed against https://donde-game.vercel.app",
+  "hosted_rehearsal_seconds": 39.1,
+  "real_touch_pan": true,
+  "production_build_passed": true
 }
