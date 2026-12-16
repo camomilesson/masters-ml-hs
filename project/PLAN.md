@@ -4,7 +4,7 @@ Last updated: 16 December 2026.
 
 ## Resume here
 
-**Presentation version — 16 December:** notebook rewritten up front as a measured experiment progression with cohort/model identities separated; original computation cells preserved and executed. Five-round game includes reference-map pins and early finish. `/how-it-works` and PRESENTATION_GUIDE.md explain the model, saved evidence, game architecture and questions. Local checks passed; hosted recheck follows deployment.
+**Presentation version — 16 December:** notebook rewritten up front as a measured experiment progression with cohort/model identities separated; original computation cells preserved and executed. Five-round game includes reference-map pins and early finish. `/how-it-works` and PRESENTATION_GUIDE.md explain the model, saved evidence, game architecture and questions. Local and hosted five-round live-GPU and explanation-page checks passed; deployed for the presentation.
 
 **Retrieved-reference explanation deployed — 16 December:** optional host-only **Why this guess?** panel after Reveal shows five exact predictor reference photos, cosine scores and selected-location highlight; all images enlarge. Updated worker uploads metadata-free JPEG previews to private Supabase storage, outside polled game state. Local/hosted live rehearsals and 14 tests passed, including reveal gating, player denial and Reset isolation. No model change.
 

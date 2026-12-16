@@ -15,5 +15,8 @@
   "unit_tests_passed": 15,
   "production_build_passed": true,
   "presenter_guide": "project/PRESENTATION_GUIDE.md",
-  "hosted_verification": "pending deployment"
+  "hosted_verification": "passed on https://donde-game.vercel.app",
+  "hosted_rounds": 5,
+  "hosted_real_mps_predictions": 5,
+  "hosted_explainer_checks_passed": true
 }

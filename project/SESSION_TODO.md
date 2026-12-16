@@ -8,7 +8,7 @@ Notebook opening now separates evaluation identities and shows the development p
 
 `game/components/HowItWorks.tsx` uses `game/research.generated.json` and `game/public/research/`, exported from saved artifacts by `scripts/prepare_presentation.py`. Includes real charts, actual notebook excerpts, an illustrative λ sandbox, a cached median-error example outside the game gallery, evaluation caveats, architecture and questions. `PRESENTATION_GUIDE.md` gives a five-minute script, exact training/inference steps and likely questions. The final encoder is a frozen StreetCLIP ViT-L/14, not ResNet; the scaler/KMeans/logistic classifier are fitted by us.
 
-Local five-round live-GPU rehearsal, explanation-page browser checks, 15 rule/storage tests and production build passed. Hosted verification follows deployment; see `results/game_v1/presentation_verification.json`. Reset once after upgrading to replace a saved three-round demo with five. User understanding rehearsal is still to be done together; an asynchronous question asks which part they want to practise. Earlier dated sections below are historical.
+Local five-round live-GPU rehearsal, explanation-page browser checks, 15 rule/storage tests and production build passed. The presentation version is deployed and the hosted five-round real-MPS rehearsal and explanation-page checks passed. See `results/game_v1/presentation_verification.json`. Reset once after upgrading to replace a saved three-round demo with five. User chose a walkthrough of the whole model. Presenter guide covers training versus inference, scoring, medoid selection, game architecture and likely questions; rehearse together next. Earlier dated sections below are historical.
 
 ## Retrieved-reference panel — 16 December 2026
 
