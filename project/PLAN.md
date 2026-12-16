@@ -4,6 +4,8 @@ Last updated: 16 December 2026.
 
 ## Resume here
 
+**Single-demo UX update — 16 December:** rooms/codes removed from joining and worker pairing. Fixed `/play` link; confirmed Reset rotates internal session IDs, clears guesses/players and draws 3 photos from a geographically spread 30-photo development pool without repeats or reuse of the previous set. Full-screen phone photo viewer supports pinch/pan and preserves draft map pins. Local live-GPU rehearsal and 11 tests passed; hosted recheck follows deployment.
+
 **Hosted game verified — 16 December:** https://donde-game.vercel.app/ is live on Vercel with real Supabase state. Hosted browser rehearsal passed: two independent phones, three rounds and three live laptop MPS predictions, plus authorization/reconnect/hidden-guess checks. Use the private production worker env file; see `results/game_v1/hosted_verification.json` and SESSION_TODO.md. Next: public-flow review, classroom rehearsal and report/presentation.
 
 **Supabase verified — 16 December:** production configuration and separate laptop-worker secret are saved privately in ignored environment files. Real Supabase REST read/write and conditional-version checks passed; temporary test row removed. Next: Vercel import (`project/game`), production environment import, deployment and hosted rehearsal.

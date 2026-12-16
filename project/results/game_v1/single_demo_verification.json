@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "version": "single-demo-photo-viewer-v2",
+  "local_three_round_live_rehearsal": true,
+  "live_mps_predictions": 3,
+  "independent_phone_sessions": 2,
+  "photo_modal_open_close": true,
+  "real_touch_pinch_zoom": true,
+  "draft_pin_position_preserved": true,
+  "focus_restored": true,
+  "single_stable_play_url": true,
+  "reset_clears_roster_and_rotates_session": true,
+  "stale_join_and_prediction_rejected": true,
+  "worker_preserved_across_reset": true,
+  "gallery_photos": 30,
+  "pool_per_mainland_community": 2,
+  "rounds_per_demo": 3,
+  "without_replacement": true,
+  "avoids_previous_demo_photos": true,
+  "unit_tests_passed": 11,
+  "hosted_rehearsal": "pending deployment"
+}

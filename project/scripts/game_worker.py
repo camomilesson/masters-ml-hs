@@ -1,6 +1,6 @@
 """Outbound-only live model worker for the Dónde classroom game.
 
-Run: project/.venv/bin/python project/scripts/game_worker.py --room ABC234
+Run: project/.venv/bin/python project/scripts/game_worker.py
 Secrets are read from environment or the ignored game/.env.local, never argv.
 """
 import argparse
@@ -28,14 +28,11 @@ def load_env(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--room',required=True)
     parser.add_argument('--url',default=None)
     parser.add_argument('--env-file',type=Path,default=ROOT/'game/.env.local')
     parser.add_argument('--device',default='auto',choices=['auto','mps','cuda','cpu'])
     parser.add_argument('--model',default='full_expansion_v1',choices=['full_expansion_v1','soft_weighting_v1'])
     args=parser.parse_args();load_env(args.env_file)
-    room=args.room.upper()
-    if not re.fullmatch('[A-Z2-9]{6}',room):parser.error('Use the six-character room code on the host screen.')
     url=(args.url or os.environ.get('GAME_URL','http://localhost:3000')).rstrip('/')
     parsed=urlparse(url)
     if parsed.scheme!='https' and not (parsed.scheme=='http' and parsed.hostname in ['localhost','127.0.0.1','::1']):parser.error('Use HTTPS for hosted games, or HTTP on localhost.')
@@ -44,7 +41,7 @@ def main():
     stop=threading.Event();identity=str(uuid.uuid4());ready=threading.Event()
     client=httpx.Client(base_url=url,headers={'Authorization':f'Bearer {key}'},timeout=20)
     def post(action,**payload):
-        response=client.post('/api/worker',json={'action':action,'code':room,'workerId':identity,'ready':ready.is_set(),**payload})
+        response=client.post('/api/worker',json={'action':action,'workerId':identity,'ready':ready.is_set(),**payload})
         response.raise_for_status();return response.json()
     def heartbeat():
         while not stop.is_set():
@@ -55,7 +52,7 @@ def main():
     signal.signal(signal.SIGINT,shutdown);signal.signal(signal.SIGTERM,shutdown)
     thread=threading.Thread(target=heartbeat,daemon=True);thread.start()
     try:
-        print(f'Connecting live worker to room {room}. Loading {args.model}…',flush=True)
+        print(f'Connecting to the active demo. Loading {args.model}…',flush=True)
         predictor=GeoPredictor(args.model,device=args.device);predictor.warmup();ready.set()
         print(f'Model ready on {predictor.device}. Waiting for rounds.',flush=True)
         while not stop.is_set():
@@ -67,7 +64,7 @@ def main():
                 if len(image.content)>10*1024*1024:raise ValueError('Photo exceeds 10 MB')
                 print(f"Predicting {job['roundId']} from the round photo…",flush=True)
                 result=predictor.predict(io.BytesIO(image.content))
-                payload={'roundId':job['roundId'],'lease':job['lease'],'prediction':{'latitude':result['latitude'],'longitude':result['longitude']},'model':result['model']+':'+result['model_sha256']}
+                payload={'sessionId':job['sessionId'],'roundId':job['roundId'],'lease':job['lease'],'prediction':{'latitude':result['latitude'],'longitude':result['longitude']},'model':result['model']+':'+result['model_sha256']}
                 for attempt in range(5):
                     try:post('result',**payload);print(f"Submitted live prediction ({result['elapsed_seconds']:.2f}s).",flush=True);break
                     except httpx.HTTPStatusError as error:
@@ -87,7 +84,7 @@ def main():
             except (ValueError,OSError,RuntimeError) as error:
                 print(f'Photo prediction failed ({type(error).__name__}).',flush=True)
                 if 'job' in locals() and job:
-                    try:post('result',roundId=job['roundId'],lease=job['lease'],error='Prediction unavailable')
+                    try:post('result',sessionId=job['sessionId'],roundId=job['roundId'],lease=job['lease'],error='Prediction unavailable')
                     except httpx.HTTPError:pass
                 stop.wait(1)
     finally:

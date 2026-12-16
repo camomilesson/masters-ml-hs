@@ -1,5 +1,11 @@
 # Next-session handoff — 15 December 2026
 
+## Single-demo update — 16 December 2026
+
+User requested and approved: no visible rooms/codes; one fixed `/play` QR; host opens `/host` directly; confirmed Reset clears players/guesses and reopens joining; player photos enlarge full-screen with pinch/pan; draw 3 random photos without replacement from a geographically spread 30-photo development gallery, avoiding the previous set. Implemented and passed the local real-GPU three-round rehearsal plus 11 tests. Reset rotates internal session/round IDs and invalidates prior player cookies, guesses and worker results. No Supabase migration or environment changes needed.
+
+Worker command now omits room codes: `project/.venv/bin/python -u project/scripts/game_worker.py --env-file project/game/.env.worker.production.local --device mps`. Old `--room` commands are obsolete. Current launch/docs: `game/README.md`. Hosted verification is the next step after this deployment checkpoint; see `results/game_v1/single_demo_verification.json`. Earlier room-based instructions below are historical.
+
 ## Hosted game verified — 16 December 2026
 
 Live URL: https://donde-game.vercel.app/ (host: `/host`). Vercel deployment is connected to real Supabase. Hosted browser rehearsal passed with two independent phones, three rounds and three real laptop MPS predictions; auth, reconnects, hidden guesses, pins and rankings passed. See `results/game_v1/hosted_verification.json`. Code through the initial deployment checkpoint is pushed as `e71368d`; inspect Git for subsequent verification commits.

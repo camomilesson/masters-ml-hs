@@ -15,3 +15,19 @@ test('worker claims are exclusive, heartbeat extends lease, stale results reject
 test('a worker can reclaim a job after the old connection and lease expire',()=>{const g=room();hostAction(g,'start',10);workerPoll(g,'w',true,'old',11);const next=workerPoll(g,'new',true,'new',70000)!;assert.equal(next.lease,'new');assert.throws(()=>workerResult(g,'w',{roundId:next.roundId,lease:'old',prediction:{latitude:40,longitude:-3}},70001));});
 test('final ranking puts complete players ahead of missed rounds',()=>{const g=room();hostAction(g,'start');submit(g,'a',g.rounds[0].id,photos[0]);submit(g,'b',g.rounds[0].id,photos[0]);hostAction(g,'reveal');hostAction(g,'next');submit(g,'a',g.rounds[1].id,{latitude:35,longitude:-9});hostAction(g,'reveal');hostAction(g,'next');const s=snapshot(g,'host');assert.ok('players'in s);assert.equal(s.phase,'finished');assert.equal(s.players![0].id,'a');});
 test('reserved/duplicate names and invalid coordinates are rejected',()=>{const g=room();assert.throws(()=>join(g,'c',' alice '));assert.throws(()=>join(g,'d','StreetCLIP'));hostAction(g,'start');assert.throws(()=>submit(g,'a',g.rounds[0].id,{latitude:NaN,longitude:1}));assert.throws(()=>submit(g,'a',g.rounds[0].id,{latitude:'40',longitude:1}));assert.ok(distance({latitude:40,longitude:-3},{latitude:40,longitude:-3})===0);});
+
+test('reset rotates session and round identities, clears guesses and preserves live worker',async()=>{
+ const {resetGame}=await import('../lib/game');const g=room();hostAction(g,'start',10);submit(g,'a',g.rounds[0].id,{latitude:40,longitude:-3},11);
+ const job=workerPoll(g,'worker',true,'token',12)!,oldSession=g.sessionId,oldRound=g.rounds[0].id;
+ resetGame(g,[...photos].reverse(),13);
+ assert.notEqual(g.sessionId,oldSession);assert.notEqual(g.rounds[0].id,oldRound);assert.equal(g.players.length,0);assert.equal(g.phase,'lobby');assert.deepEqual(g.rounds[0].guesses,{});assert.equal(g.worker?.id,'worker');
+ join(g,'new','New player',14);hostAction(g,'start',15);
+ assert.throws(()=>submit(g,'new',oldRound,{latitude:40,longitude:-3},16));
+ assert.throws(()=>workerResult(g,'worker',{sessionId:oldSession,roundId:job.roundId,lease:job.lease,prediction:{latitude:40,longitude:-3}},16));
+});
+test('random rounds have no repeats and avoid the previous demo gallery',async()=>{
+ const {samplePhotos}=await import('../lib/game');const pool=Array.from({length:12},(_,i)=>({...photos[0],key:String(i)}));
+ const first=samplePhotos(pool,3,[],()=>0),second=samplePhotos(pool,3,first.map(p=>p.key),()=>0);
+ assert.equal(new Set(first.map(p=>p.key)).size,3);assert.equal(new Set(second.map(p=>p.key)).size,3);assert.ok(second.every(p=>!first.some(q=>p.key===q.key)));
+ assert.equal(pool.length,12);assert.throws(()=>samplePhotos(pool,13,[],()=>0));
+});

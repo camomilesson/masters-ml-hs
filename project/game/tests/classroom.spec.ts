@@ -9,34 +9,56 @@ test('projector + two phones + live laptop model, three complete rounds',async({
  const errors:string[]=[];for(const p of [projector,alice,bob])p.on('pageerror',e=>errors.push(e.message));
  let worker:ReturnType<typeof spawn>|undefined,workerLog='';
  try{
- await projector.goto('/host');await projector.getByLabel('HOST PASSWORD').fill(env.HOST_PASSWORD);await projector.getByRole('button',{name:'Open host desk'}).click();await projector.getByRole('button',{name:'Create a room'}).click();
- await expect(projector.getByRole('button',{name:'Start game'})).toBeVisible();const room=new URL(projector.url()).searchParams.get('room')!;expect(room).toMatch(/^[A-Z2-9]{6}$/);
- for(const [page,name] of [[alice,'Alice'],[bob,'Bob']] as const){await page.goto(`/play?room=${room}`);await page.getByLabel('WHAT SHOULD WE CALL YOU?').fill(name);await page.getByRole('button',{name:'Join the game'}).click();await expect(page.getByText('Watch the projector.')).toBeVisible();}
+ await projector.goto('/host');await projector.getByLabel('HOST PASSWORD').fill(env.HOST_PASSWORD);await projector.getByRole('button',{name:'Open host desk'}).click();await expect(projector.getByRole('button',{name:'Reset demo',exact:true}).first()).toBeVisible();await projector.getByRole('button',{name:'Reset demo',exact:true}).first().click();await projector.getByRole('button',{name:'Reset and reopen'}).click();
+ await expect(projector.getByRole('button',{name:'Start game'})).toBeVisible();expect(new URL(projector.url()).search).toBe('');const initial=await (await host.request.get('/api/game')).json();const sessionId=initial.sessionId;expect(initial.players).toHaveLength(1);
+ for(const [page,name] of [[alice,'Alice'],[bob,'Bob']] as const){await page.goto('/play');await page.getByLabel('WHAT SHOULD WE CALL YOU?').fill(name);await page.getByRole('button',{name:'Join the game'}).click();await expect(page.getByText('Watch the projector.')).toBeVisible();}
  await expect(projector.getByText('2 joined')).toBeVisible();
- expect((await phoneA.request.post('/api/game',{data:{action:'reveal',code:room}})).status()).toBe(401);
- expect((await host.request.post('/api/worker',{data:{action:'poll',code:room,workerId:'intruder'}})).status()).toBe(401);
- expect((await host.request.post('/api/game',{headers:{Origin:'https://unrelated.invalid'},data:{action:'start',code:room}})).status()).toBe(403);
- worker=spawn(resolve('../.venv/bin/python'),['-u',resolve('../scripts/game_worker.py'),'--room',room,'--url',baseURL!,'--device','mps'],{cwd:resolve('../..'),env:{...process.env,WORKER_SECRET:env.WORKER_SECRET}});
+ expect((await phoneA.request.post('/api/game',{data:{action:'reveal',sessionId}})).status()).toBe(401);
+ expect((await host.request.post('/api/worker',{data:{action:'poll',sessionId,workerId:'intruder'}})).status()).toBe(401);
+ expect((await host.request.post('/api/game',{headers:{Origin:'https://unrelated.invalid'},data:{action:'start',sessionId}})).status()).toBe(403);
+ worker=spawn(resolve('../.venv/bin/python'),['-u',resolve('../scripts/game_worker.py'),'--url',baseURL!,'--device','mps'],{cwd:resolve('../..'),env:{...process.env,WORKER_SECRET:env.WORKER_SECRET}});
  worker.stdout?.on('data',d=>workerLog+=d.toString());worker.stderr?.on('data',d=>workerLog+=d.toString());
  await expect(projector.getByText('Live model is ready',{exact:false})).toBeVisible({timeout:45000});
  mkdirSync('test-results/screenshots',{recursive:true});await projector.screenshot({path:'test-results/screenshots/host-lobby.png',fullPage:true});
  await projector.getByRole('button',{name:'Start game'}).click();
  // A new browser may not join once Start has closed the lobby.
- const late=await browser.newContext();const latePage=await late.newPage();await latePage.goto(`/play?room=${room}`);await expect(latePage.getByText('Joining is closed.',{exact:false})).toBeVisible();await late.close();
+ const late=await browser.newContext();const latePage=await late.newPage();await latePage.goto('/play');await expect(latePage.getByText('Joining is closed.',{exact:false})).toBeVisible();await late.close();
  for(let round=1;round<=3;round++){
    await expect(alice.getByRole('heading',{name:'Where are we?'})).toBeVisible();
-   for(const [page,x] of [[alice,155],[bob,240]] as const){const button=page.getByRole('button',{name:'Submit my guess'});await expect(button).toBeDisabled();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);await page.locator('.game-map').click({position:{x,y:145}});await expect(button).toBeEnabled();await button.click();await expect(page.getByText('Your guess is submitted')).toBeVisible();}
+   for(const [page,x] of [[alice,155],[bob,240]] as const){const button=page.getByRole('button',{name:'Submit my guess'});await expect(button).toBeDisabled();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);await page.locator('.game-map').click({position:{x,y:145}});await expect(button).toBeEnabled();
+     if(round===1&&page===alice){
+       const pinBefore=await page.locator('.map-pin').boundingBox();
+       await page.getByRole('button',{name:'Enlarge photo'}).click();const modal=page.getByRole('dialog',{name:'Full-screen photo'});await expect(modal).toBeVisible();
+       await expect(page.getByRole('button',{name:'Reset photo zoom'})).toHaveText('100%');await modal.getByRole('button',{name:'Zoom in',exact:true}).click();await expect(page.getByRole('button',{name:'Reset photo zoom'})).toHaveText('150%');
+       await page.getByRole('button',{name:'Reset photo zoom'}).click();
+       const cdp=await phoneA.newCDPSession(page);const box=(await page.locator('.photo-viewport').boundingBox())!;const cx=box.x+box.width/2,cy=box.y+box.height/2;
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx-30,y:cy,id:0},{x:cx+30,y:cy,id:1}]});
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx-65,y:cy,id:0},{x:cx+65,y:cy,id:1}]});
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+       await expect(page.getByRole('button',{name:'Reset photo zoom'})).not.toHaveText('100%');
+       const imageTransform=await modal.locator('.photo-viewport img').getAttribute('style');
+       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx,y:cy,id:0}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx+35,y:cy+20,id:0}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+       await expect(modal.locator('.photo-viewport img')).not.toHaveAttribute('style',imageTransform!);
+       await page.screenshot({path:'test-results/screenshots/phone-enlarged.png'});
+       await page.getByRole('button',{name:'Close photo'}).click();await expect(modal).not.toBeVisible();await expect(page.getByRole('button',{name:'Enlarge photo'})).toBeFocused();
+       const pinAfter=await page.locator('.map-pin').boundingBox();expect(pinAfter?.x).toBeCloseTo(pinBefore!.x,0);expect(pinAfter?.y).toBeCloseTo(pinBefore!.y,0);await expect(button).toBeEnabled();
+     }
+     await button.click();await expect(page.getByText('Your guess is submitted')).toBeVisible();}
    await expect(projector.locator('.status-submitted')).toHaveCount(3,{timeout:30000});
-   const before=await (await host.request.get(`/api/game?room=${room}`)).json();expect(before.truth).toBeNull();expect(before.players.every((p:{guess:unknown})=>p.guess===null)).toBe(true);expect(JSON.stringify(before)).not.toContain('sourceId');
+   const before=await (await host.request.get('/api/game')).json();expect(before.sessionId).toBe(sessionId);expect(before.truth).toBeNull();expect(before.players.every((p:{guess:unknown})=>p.guess===null)).toBe(true);expect(JSON.stringify(before)).not.toContain('sourceId');
    expect(await projector.locator('.map-pin').count()).toBe(0);
-   expect((await phoneA.request.post('/api/game',{data:{action:'submit',code:room,roundId:before.roundId,guess:{latitude:0,longitude:0}}})).status()).toBe(409);
+   expect((await phoneA.request.post('/api/game',{data:{action:'submit',sessionId,roundId:before.roundId,guess:{latitude:0,longitude:0}}})).status()).toBe(409);
    if(round===1){await alice.reload();await expect(alice.getByText('Your guess is submitted')).toBeVisible();await projector.screenshot({path:'test-results/screenshots/host-guessing.png',fullPage:true});expect(await bob.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);await bob.screenshot({path:'test-results/screenshots/phone-submitted.png',fullPage:true});}
    await projector.getByRole('button',{name:'Reveal locations'}).click();await expect(projector.locator('.truth-pin')).toHaveCount(1);await expect(projector.locator('.map-pin')).toHaveCount(4);
-   const after=await (await host.request.get(`/api/game?room=${room}`)).json();expect(after.truth).toBeTruthy();expect(after.players.every((p:{errorKm:unknown})=>typeof p.errorKm==='number')).toBe(true);expect(after.players.map((p:{errorKm:number})=>p.errorKm)).toEqual(after.players.map((p:{errorKm:number})=>p.errorKm).sort((a:number,b:number)=>a-b));
+   const after=await (await host.request.get('/api/game')).json();expect(after.truth).toBeTruthy();expect(after.players.every((p:{errorKm:unknown})=>typeof p.errorKm==='number')).toBe(true);expect(after.players.map((p:{errorKm:number})=>p.errorKm)).toEqual(after.players.map((p:{errorKm:number})=>p.errorKm).sort((a:number,b:number)=>a-b));
    if(round===1){await expect.poll(()=>projector.locator('.leaflet-tile-loaded').count(),{timeout:10000}).toBeGreaterThan(1);await projector.screenshot({path:'test-results/screenshots/host-reveal.png',fullPage:true});await alice.screenshot({path:'test-results/screenshots/phone-reveal.png',fullPage:true});}
    await projector.getByRole('button',{name:round===3?'Final leaderboard':'Next photo'}).click();
  }
  await expect(projector.getByRole('heading',{name:'Humans. Model. Moment of truth.'})).toBeVisible();await expect(projector.getByText('3/3 rounds')).toHaveCount(3);await projector.screenshot({path:'test-results/screenshots/host-final.png',fullPage:true});
- expect(workerLog.match(/Submitted live prediction/g)?.length).toBe(3);expect(errors).toEqual([]);
+ expect(workerLog.match(/Submitted live prediction/g)?.length).toBe(3);
+ const oldSession=sessionId;await projector.getByRole('button',{name:'Reset demo',exact:true}).first().click();await projector.getByRole('button',{name:'Reset and reopen'}).click();
+ await expect(alice.getByLabel('WHAT SHOULD WE CALL YOU?')).toBeVisible();const fresh=await (await host.request.get('/api/game')).json();expect(fresh.sessionId).not.toBe(oldSession);expect(fresh.players).toHaveLength(1);
+ expect((await phoneA.request.post('/api/game',{data:{action:'join',sessionId:oldSession,name:'Stale'}})).status()).toBe(409);
+ await expect(projector.getByText('Live model is ready',{exact:false})).toBeVisible();expect(errors).toEqual([]);
  } finally {worker?.kill('SIGTERM');writeFileSync('test-results/worker.log',workerLog);await host.close();await phoneA.close();await phoneB.close();}
 });

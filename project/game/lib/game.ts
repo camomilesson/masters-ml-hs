@@ -3,7 +3,7 @@ export type Photo = Point & { key: string; path: string; sourceId: string };
 export type Guess = Point & { at: number };
 export type Player = { id: string; name: string; joinedAt: number };
 export type Round = { id: string; photo: Photo; guesses: Record<string, Guess>; model?: Guess; modelName?: string; modelError?: string; lease?: { worker: string; token: string; until: number }; startedAt?: number };
-export type Game = { code: string; phase: 'lobby'|'guessing'|'reveal'|'finished'; index: number; players: Player[]; rounds: Round[]; worker?: { id: string; at: number; ready: boolean }; createdAt: number };
+export type Game = { code: string; sessionId: string; phase: 'lobby'|'guessing'|'reveal'|'finished'; index: number; players: Player[]; rounds: Round[]; worker?: { id: string; at: number; ready: boolean }; createdAt: number };
 export class GameError extends Error { constructor(message: string, public status = 400) { super(message); } }
 export function point(value: unknown): Point {
   const p = value as Point;
@@ -17,7 +17,8 @@ export function distance(a: Point, b: Point) {
 }
 export function newGame(code: string, photos: Photo[], now=Date.now()): Game {
   if (photos.length<1) throw new GameError('No round photos configured.',503);
-  return {code,phase:'lobby',index:-1,players:[],rounds:photos.map((photo,i)=>({id:`${code}-${i+1}`,photo,guesses:{}})),createdAt:now};
+  const sessionId=crypto.randomUUID();
+  return {code,sessionId,phase:'lobby',index:-1,players:[],rounds:photos.map((photo,i)=>({id:`${sessionId}-${i+1}`,photo,guesses:{}})),createdAt:now};
 }
 export function join(game: Game, id: string, rawName: string, now=Date.now()) {
   if (game.players.some(p=>p.id===id)) return; // reconnecting is allowed after Start
@@ -25,7 +26,7 @@ export function join(game: Game, id: string, rawName: string, now=Date.now()) {
   const name=rawName.trim().replace(/\s+/g,' ');
   if (!name || name.length>24 || /[\u0000-\u001f\u007f]/.test(name)) throw new GameError('Use a name between 1 and 24 characters.');
   if (['model','streetclip','actual location'].includes(name.toLowerCase())) throw new GameError('That name is reserved.');
-  if (game.players.length>=80) throw new GameError('This room is full.',409);
+  if (game.players.length>=80) throw new GameError('This demo is full.',409);
   if (game.players.some(p=>p.name.toLowerCase()===name.toLowerCase())) throw new GameError('That name is taken. Add an initial.',409);
   game.players.push({id,name,joinedAt:now});
 }
@@ -44,7 +45,7 @@ export function hostAction(game: Game, action: string, now=Date.now()) {
 }
 export function submit(game: Game, id: string, roundId: string, value: unknown, now=Date.now()) {
   const round=game.rounds[game.index];
-  if (!game.players.some(p=>p.id===id)) throw new GameError('Join this room first.',403);
+  if (!game.players.some(p=>p.id===id)) throw new GameError('Join the demo first.',403);
   if (game.phase!=='guessing' || round?.id!==roundId) throw new GameError('This round is closed.',409);
   const guess=point(value);
   if (round.guesses[id]) {
@@ -54,7 +55,7 @@ export function submit(game: Game, id: string, roundId: string, value: unknown, 
   round.guesses[id]={...guess,at:now};
 }
 export function workerPoll(game: Game, worker: string, ready: boolean, token: string, now=Date.now()) {
-  // One paired worker controls the room until its heartbeat expires.
+  // One paired worker controls the demo until its heartbeat expires.
   if (game.worker && game.worker.id!==worker && now-game.worker.at<20000) throw new GameError('Another model worker is connected.',409);
   game.worker={id:worker,at:now,ready};
   const round=game.rounds[game.index];
@@ -62,11 +63,11 @@ export function workerPoll(game: Game, worker: string, ready: boolean, token: st
   if (!ready || game.phase!=='guessing' || !round || round.model || round.modelError) return null;
   if (round.lease && round.lease.worker!==worker && round.lease.until>now) return null;
   if (!round.lease || round.lease.until<=now) round.lease={worker,token,until:now+60000};
-  return {roundId:round.id,photoKey:round.photo.key,imagePath:round.photo.path,lease:round.lease.token};
+  return {sessionId:game.sessionId,roundId:round.id,photoKey:round.photo.key,imagePath:round.photo.path,lease:round.lease.token};
 }
-export function workerResult(game: Game, worker: string, payload: {roundId:string;lease:string;prediction?:unknown;model?:string;error?:string},now=Date.now()) {
+export function workerResult(game: Game, worker: string, payload: {sessionId?:string;roundId:string;lease:string;prediction?:unknown;model?:string;error?:string},now=Date.now()) {
   const round=game.rounds[game.index];
-  if (game.phase!=='guessing' || round?.id!==payload.roundId) throw new GameError('Round closed; result discarded.',409);
+  if ((payload.sessionId && payload.sessionId!==game.sessionId) || game.phase!=='guessing' || round?.id!==payload.roundId) throw new GameError('Round closed; result discarded.',409);
   if (round.lease?.worker!==worker || round.lease.token!==payload.lease || round.lease.until<now) throw new GameError('Prediction lease expired.',409);
   if (round.model || round.modelError) return; // retry after a lost response
   if (payload.error) round.modelError='Prediction unavailable';
@@ -74,7 +75,7 @@ export function workerResult(game: Game, worker: string, payload: {roundId:strin
   game.worker={id:worker,at:now,ready:true};
 }
 export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: string, now=Date.now()) {
-  if (role==='guest') return {role,code:game.code,phase:game.phase,joinable:game.phase==='lobby',roundCount:game.rounds.length};
+  if (role==='guest') return {role,sessionId:game.sessionId,phase:game.phase,joinable:game.phase==='lobby',roundCount:game.rounds.length};
   const round=game.rounds[game.index];
   const revealed=game.phase==='reveal'||game.phase==='finished';
   const online=!!game.worker && now-game.worker.at<20000;
@@ -89,10 +90,25 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   });
   if(revealed) players.sort((a,b)=>game.phase==='finished'?(b.completed-a.completed)||(a.totalKm-b.totalKm)||a.name.localeCompare(b.name):(a.errorKm??Infinity)-(b.errorKm??Infinity)||a.name.localeCompare(b.name));
   const own=playerId?round?.guesses[playerId]:undefined;
-  return {role,code:game.code,phase:game.phase,roundNumber:game.index+1,roundCount:game.rounds.length,roundId:round?.id??null,
+  return {role,sessionId:game.sessionId,phase:game.phase,roundNumber:game.index+1,roundCount:game.rounds.length,roundId:round?.id??null,
     photo:round?{key:round.photo.key,path:round.photo.path}:null,
     truth:revealed&&round?{latitude:round.photo.latitude,longitude:round.photo.longitude}:null,
     players,playerId:playerId??null,ownGuess:own?{latitude:own.latitude,longitude:own.longitude}:null,
     submitted:players.filter(p=>p.status==='submitted'&&!p.model).length,workerOnline:online,workerReady:online&&!!game.worker?.ready};
 }
 export type Snapshot = ReturnType<typeof snapshot>;
+
+export function resetGame(game:Game,photos:Photo[],now=Date.now()){
+  const worker=game.worker;
+  Object.assign(game,newGame(game.code,photos,now));
+  delete game.worker;
+  if(worker && now-worker.at<20000) game.worker={...worker};
+}
+export function samplePhotos(pool:Photo[],count:number,previous:string[],index:(max:number)=>number){
+  const unique=[...new Map(pool.map(p=>[p.key,p])).values()];
+  const fresh=unique.filter(p=>!previous.includes(p.key));
+  const available=[...(fresh.length>=count?fresh:unique)];
+  if(available.length<count)throw new GameError('Not enough photos for the demo.',503);
+  for(let i=available.length-1;i>0;i--){const j=index(i+1);[available[i],available[j]]=[available[j],available[i]];}
+  return available.slice(0,count);
+}
