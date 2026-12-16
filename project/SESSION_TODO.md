@@ -1,5 +1,13 @@
 # Next-session handoff — 15 December 2026
 
+## Hosted game verified — 16 December 2026
+
+Live URL: https://donde-game.vercel.app/ (host: `/host`). Vercel deployment is connected to real Supabase. Hosted browser rehearsal passed with two independent phones, three rounds and three real laptop MPS predictions; auth, reconnects, hidden guesses, pins and rankings passed. See `results/game_v1/hosted_verification.json`. Code through the initial deployment checkpoint is pushed as `e71368d`; inspect Git for subsequent verification commits.
+
+For the live laptop worker use `project/.venv/bin/python -u project/scripts/game_worker.py --room CODE --env-file project/game/.env.worker.production.local --device mps`. The ignored worker env file contains the matching production worker secret and GAME_URL. Host password is HOST_PASSWORD in ignored `game/.env.production.local`, not the local rehearsal password. Workers stop if their process/session ends; start one for the room used in class.
+
+Next: user review of the public phone/QR flow, rehearsal on classroom internet, and the course report/presentation. Supabase/Vercel setup is complete. Earlier setup instructions below are historical.
+
 ## Deployment progress — 16 December 2026
 
 Supabase project is configured in ignored `game/.env.production.local`. Real REST checks passed for read/insert/conditional update/stale-version rejection; temporary probe row removed. Production HOST_PASSWORD, SESSION_SECRET and WORKER_SECRET were generated privately. Laptop-only worker secret is saved in ignored `game/.env.worker.production.local`. Do not print or commit either file. Next: import the pushed repository into Vercel with Root Directory `project/game`, then import production environment values and deploy. Public hosted rehearsal remains pending. See `results/game_v1/supabase_verification.json`.

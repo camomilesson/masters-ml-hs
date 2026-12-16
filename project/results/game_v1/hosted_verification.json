@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "url": "https://donde-game.vercel.app",
+  "date": "2026-12-16",
+  "browser_rehearsal_seconds": 45.7,
+  "independent_phone_sessions": 2,
+  "rounds": 3,
+  "live_mps_predictions": 3,
+  "real_vercel_and_supabase": true,
+  "hidden_guesses_and_truth_verified": true,
+  "late_join_blocked": true,
+  "reconnect_retains_submission": true,
+  "host_worker_and_cross_origin_authorization_checked": true,
+  "locked_submissions_verified": true,
+  "pins_and_sorted_errors_verified": true,
+  "phone_overflow_checks_passed": true,
+  "browser_errors": 0
+}

@@ -74,3 +74,7 @@ PLAYWRIGHT_BROWSERS_PATH="$PWD/project/.cache/playwright" npm run test:e2e --pre
 ```
 
 The browser test opens a landscape projector and two independent phone sessions, starts the actual GPU worker, plays three rounds, tests reconnecting and rejected late joining, checks hidden coordinates, verifies visible pins and ordering, and captures screenshots under ignored `test-results/`. It needs GPU and local browser/network permissions. Supabase adapter concurrency is tested with a mocked REST transport; a real hosted Supabase/Vercel rehearsal is still required once those projects are configured.
+
+## Verified deployment — 16 December 2026
+
+Public game: https://donde-game.vercel.app/. Real Supabase storage and the complete hosted three-round game were verified with two phone sessions and the live MPS worker. See `../results/game_v1/hosted_verification.json`. Run the hosted browser check using `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` in addition to the Playwright browser-cache setting above; secrets are read privately. The laptop worker uses `--env-file project/game/.env.worker.production.local`, which contains the production GAME_URL and worker secret.

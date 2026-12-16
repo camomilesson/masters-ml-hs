@@ -4,6 +4,8 @@ Last updated: 16 December 2026.
 
 ## Resume here
 
+**Hosted game verified — 16 December:** https://donde-game.vercel.app/ is live on Vercel with real Supabase state. Hosted browser rehearsal passed: two independent phones, three rounds and three live laptop MPS predictions, plus authorization/reconnect/hidden-guess checks. Use the private production worker env file; see `results/game_v1/hosted_verification.json` and SESSION_TODO.md. Next: public-flow review, classroom rehearsal and report/presentation.
+
 **Supabase verified — 16 December:** production configuration and separate laptop-worker secret are saved privately in ignored environment files. Real Supabase REST read/write and conditional-version checks passed; temporary test row removed. Next: Vercel import (`project/game`), production environment import, deployment and hosted rehearsal.
 
 **Local game ready — 15 December:** `game/` contains the separate projector/phone views and `scripts/game_worker.py` runs the model live via outbound jobs. Local production-build rehearsal passed: two independent phones, three rounds and three real MPS predictions; 9 rule/concurrency tests passed. Supabase migration and storage adapter are prepared but hosted Supabase/Vercel are not configured. User requested local first. Resume with [SESSION_TODO.md](SESSION_TODO.md).
@@ -199,7 +201,8 @@ Optional robustness checks: a larger buffer, multiple spatial splits, whole-area
 - [x] Prepare [PRELIMINARY_PRESENTATION.md](PRELIMINARY_PRESENTATION.md) with implemented/planned pipeline diagrams, experimental evidence, actual examples and proposed roadmap; final submission still pending.
 - [ ] Prepare submission-ready course report: consolidate the completed experiment/test reports, method, comparisons, errors, limitations and compute costs.
 - [x] Build and rehearse the local multiplayer photo/map demo with live model inference.
-- [ ] Configure Supabase/Vercel and rehearse the hosted game on several devices.
+- [x] Configure Supabase/Vercel and pass a hosted browser rehearsal with two phones and live laptop predictions.
+- [ ] Rehearse on actual phones and classroom internet before presenting.
 
 #### Official-test outcome (locked model; no test-driven choice)
 

@@ -2,7 +2,7 @@ import { test,expect } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { readFileSync,mkdirSync,writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-const env=Object.fromEntries(readFileSync(resolve('.env.local'),'utf8').trim().split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)];}));
+const env=Object.fromEntries(readFileSync(resolve(process.env.GAME_TEST_ENV_FILE||'.env.local'),'utf8').trim().split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)];}));
 test('projector + two phones + live laptop model, three complete rounds',async({browser,baseURL})=>{
  const host=await browser.newContext({viewport:{width:1600,height:1000}}),phoneA=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),phoneB=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const projector=await host.newPage(),alice=await phoneA.newPage(),bob=await phoneB.newPage();
