@@ -48,7 +48,7 @@ Artifacts: [report](results/soft_weighting_v1/README.md), protocol, full metrics
 ix=next(i for i,c in enumerate(nb.cells) if c.cell_type=='markdown' and c.source.startswith('## 7.'));nb.cells[ix:ix]=cells
 nb.cells[-1].source+='\n- [x] Sweep soft area weighting on expanded references; preserve all seven candidates, hard-gate control and verification. Fresh holdout remains unscored.\n'
 nbformat.validate(nb);nbformat.write(nb,path)
-p=ROOT/'PLAN.md';s=p.read_text();start=s.index('**Current position:**');end=s.index('\n\n',start)
+p=ROOT/'docs/PLAN.md';s=p.read_text();start=s.index('**Current position:**');end=s.index('\n\n',start)
 s=s[:start]+f'''**Current position:** soft geographic weighting on 26,396 training references improves development median/mean to **{best['median_km']:.1f}/{best['mean_km']:.1f} km** (λ={best['lambda']}, selected from seven), versus {hard['median_km']:.1f}/{hard['mean_km']:.1f} km with the hard top-three-area filter. Same 2,000-image validation, classifier, embeddings and k=5 cosine-weighted geographic medoid. Fresh 1,000-sequence holdout remains unscored. Earlier locked 6,396-reference model and official-test scores remain unchanged: 99.7/169.0 km.'''+s[end:]
 start=s.index('**Next step:**');end=s.index('\n\n',start)
 s=s[:start]+'''**Next step:** freeze the selected soft candidate and a fresh-holdout comparison protocol, then compare with the fixed hard gate on the reserved 1,000-image holdout before further tuning. Its geography is uneven; interpret it as this selected sample, not a population-representative Spain estimate. Do not reuse the official test for new model selection.'''+s[end:]

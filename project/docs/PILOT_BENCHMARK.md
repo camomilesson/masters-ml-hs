@@ -12,7 +12,7 @@ Measured on 11 December 2026.
 - JPEG payload: 425,151,813 bytes (425.2 MB decimal).
 - Official test images were not added to the pilot.
 
-![Coverage](audit/pilot_coverage.png)
+![Coverage](../audit/pilot_coverage.png)
 
 ## Download speed
 

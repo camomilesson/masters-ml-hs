@@ -41,7 +41,7 @@ These cohorts differ in geography and sampling. Their absolute scores are not in
 
 Read the experimental progression below, the detailed experiments in sections 5–6, and the final inference explanation in section 7. This notebook reads saved artifacts; Run All does not download data, fit models or score new images. Experiments preserve their historical state at the time they were run; later sections record subsequent milestones.
 
-[Live explanation page](https://donde-game.vercel.app/how-it-works) · [Presenter guide](PRESENTATION_GUIDE.md) · [Plan](PLAN.md) · [Predictor interface](PREDICTOR.md) · [Game setup](game/README.md)
+[Live explanation page](https://donde-game.vercel.app/how-it-works) · [Presenter guide](docs/PRESENTATION_GUIDE.md) · [Plan](docs/PLAN.md) · [Predictor interface](docs/PREDICTOR.md) · [Game setup](game/README.md)
 '''
 heading='## Experimental progression — what changed and what we learned'
 story=heading+'\n\nAll rows below use the **same 2,000 development queries**. Hyperparameters and checkpoints were selected on this reused set, so this is a development history, not an unbiased leaderboard. Later reference counts differ. StreetCLIP changes architecture, resolution and pretraining together.\n\n'+progress+'\n\n**Research finding:** representation quality mattered most in these experiments; geographic reasoning and initial data expansion helped further, while the final expansion showed diminishing returns. Partial ResNet fine-tuning helped its matched control but did not solve close localization.\n\nThe later fixed 1,000-image holdout comparison supported both expansion and soft weighting for the 26,396-reference models. Its paired soft-minus-expanded-hard median difference was −6.7 km (approximate 95% interval −9.9 to −3.5 km). This does not evaluate the 58,491-reference model.\n\n**Scope actually completed:** constant/ridge/kNN/MLP models, one controlled ResNet partial fine-tuning comparison, StreetCLIP retrieval, geographic gating, soft ranking and data-size comparisons. Planned raw-pixel/PCA and from-scratch CNN baselines were not run. Optuna was not used.\n'
@@ -82,7 +82,7 @@ final='''## 7. Final predictor and classroom game
 
 **Game:** five rounds, one photo each, sampled randomly without replacement from all 1,816 mainland official-test photos. Phones and the projected host view use Vercel; Supabase stores shared state. An outbound laptop worker receives the photo, runs the model live, and returns a prediction and five reference previews. Truth remains in server scoring and never enters prediction. Reveal shows player/model/true pins and optional numbered reference pins. The model stays frozen and test photos are excluded from training references; five demonstration rounds are not a population-level accuracy estimate.
 
-[How it works](https://donde-game.vercel.app/how-it-works) · [Presenter guide and questions](PRESENTATION_GUIDE.md) · [Game setup](game/README.md)
+[How it works](https://donde-game.vercel.app/how-it-works) · [Presenter guide and questions](docs/PRESENTATION_GUIDE.md) · [Game setup](game/README.md)
 '''
 nb.cells=[c for c in nb.cells if not(c.cell_type=='markdown' and (c.source.startswith('## Classroom game —') or c.source.startswith('## 7. Final predictor')))]
 repro=next(i for i,c in enumerate(nb.cells) if c.cell_type=='markdown' and c.source.startswith('## 8. Reproduction'));nb.cells.insert(repro,nbformat.v4.new_markdown_cell(final))

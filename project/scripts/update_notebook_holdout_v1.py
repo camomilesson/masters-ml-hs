@@ -69,7 +69,7 @@ table(["Holdout region", "n", "Soft median km", "Soft mean km", "Within25km", "S
 ])''')]
 ix=next(i for i,c in enumerate(nb.cells) if c.cell_type=='markdown' and c.source.startswith('## 7.'));nb.cells[ix:ix]=cells
 nb.cells[-1].source+='\n- [x] Freeze and evaluate three models on the reserved 1,000-image holdout; record paired uncertainty, coverage limits and unchanged model hashes. Holdout now exposed.\n';nbformat.validate(nb);nbformat.write(nb,path)
-p=ROOT/'PLAN.md';s=p.read_text();start=s.index('**Current position:**');end=s.index('\n\n',start)
+p=ROOT/'docs/PLAN.md';s=p.read_text();start=s.index('**Current position:**');end=s.index('\n\n',start)
 s=s[:start]+f'''**Current position:** completed the fixed three-model comparison on the previously reserved 1,000-image holdout. Median/mean: original hard **{orig['median_km']:.1f}/{orig['mean_km']:.1f} km**, expanded hard **{hard['median_km']:.1f}/{hard['mean_km']:.1f} km**, expanded soft λ=0.005 **{soft['median_km']:.1f}/{soft['mean_km']:.1f} km**. Soft is {soft['within_25_km']:.1%} within 25 km and {soft['within_100_km']:.1%} within 100 km. No model refit, retuning or selection from outcomes. Holdout is now exposed; uneven geography limits generalization. Development soft score remains 37.4/124.1 km. Earlier original-model official test remains 99.7/169.0 km; not rescored.'''+s[end:]
 start=s.index('**Next step:**');end=s.index('\n\n',start)
 s=s[:start]+'''**Next step:** build the small map demo and prepare the course report using the fixed expanded soft model. Preserve development, reserved-holdout and earlier official-test results as separate evaluations with their model/reference identities. No automatic tuning from the holdout; future reuse must be acknowledged.'''+s[end:]

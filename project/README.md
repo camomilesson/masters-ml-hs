@@ -2,7 +2,7 @@
 
 Predict a street photo's WGS84 coordinates from its pixels, then let a classroom compete against the model in a live map-pin game. The project follows experiments from ResNet baselines and coordinate regression to StreetCLIP retrieval with geographic weighting.
 
-**[Live game](https://donde-game.vercel.app/)** · **[How it works](https://donde-game.vercel.app/how-it-works)** · **[Research notebook](main.ipynb)** · **[Presentation guide](PRESENTATION_GUIDE.md)**
+**[Live game](https://donde-game.vercel.app/)** · **[How it works](https://donde-game.vercel.app/how-it-works)** · **[Research notebook](main.ipynb)** · **[Presentation guide](docs/PRESENTATION_GUIDE.md)**
 
 ## Final results
 
@@ -50,7 +50,7 @@ cosine_similarity + 0.005 × log(max(P(reference_area | query), 1e-12))
 
 All references remain eligible. The five highest-ranked references are weighted by their original inverse cosine distances. The geographic medoid selects the reference location with the smallest weighted sum of distances to those five locations. The prediction is an actual training-reference location, not an average of coordinates or necessarily the first match.
 
-Only query pixels enter prediction. Query GPS metadata, the true location and human guesses are not model inputs. [Predictor interface and implementation checks](PREDICTOR.md).
+Only query pixels enter prediction. Query GPS metadata, the true location and human guesses are not model inputs. [Predictor interface and implementation checks](docs/PREDICTOR.md).
 
 ## Experiment history and limitations
 
@@ -98,7 +98,7 @@ For the default predictor, restore the original artifact layout under `project/`
 - Reference JPEGs under `data/images/train/`
 - The pinned StreetCLIP checkpoint under `.cache/huggingface/hub/`
 
-Keep the tracked protocols, manifests and encoder provenance files in place: the predictor checks hashes and row alignment. For reconstruction rather than restoring an existing artifact set, consult the [data audit](DATA_AUDIT.md), [experiment plan](PLAN.md) and [full-expansion report](results/full_expansion_v1/README.md); the scripts document the staged download, extraction and fitting process. Installing dependencies alone does not recreate these artifacts.
+Keep the tracked protocols, manifests and encoder provenance files in place: the predictor checks hashes and row alignment. For reconstruction rather than restoring an existing artifact set, consult the [data audit](docs/DATA_AUDIT.md), [experiment plan](docs/PLAN.md) and [full-expansion report](results/full_expansion_v1/README.md); the scripts document the staged download, extraction and fitting process. Installing dependencies alone does not recreate these artifacts.
 
 With artifacts available:
 
@@ -149,12 +149,13 @@ The first command checks predictor equivalence against saved development outputs
 | Path | Contents |
 |---|---|
 | [main.ipynb](main.ipynb) | Research narrative, experiment progression and saved outputs |
-| [predictor.py](predictor.py), [PREDICTOR.md](PREDICTOR.md) | Final inference implementation and interface |
+| [predictor.py](predictor.py), [PREDICTOR.md](docs/PREDICTOR.md) | Final inference implementation and interface |
 | [results/](results/) | Versioned experiment reports, metrics, predictions and protocols |
 | [audit/](audit/) | Data selection, split manifests and separation audits |
+| [docs/](docs/README.md) | Supporting guides, data audit and historical planning notes |
 | [scripts/](scripts/) | Data preparation, training, evaluation, verification and reporting |
 | [game/](game/) | Next.js game, Supabase migration and presentation companion |
-| [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) | Model explanation, presentation flow and likely questions |
+| [PRESENTATION_GUIDE.md](docs/PRESENTATION_GUIDE.md) | Model explanation, presentation flow and likely questions |
 | [requirements-lock.txt](requirements-lock.txt) | Pinned Python environment |
 
 Data source: [OSV-5M](https://huggingface.co/datasets/osv5m/osv5m). Visual encoder: [StreetCLIP](https://huggingface.co/geolocal/StreetCLIP). Maps: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Consult the respective providers for data/model usage terms.

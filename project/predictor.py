@@ -1,7 +1,7 @@
 """Photo-to-coordinate inference for the saved mainland-Spain soft models.
 
 No fitting, downloads, evaluation labels or coordinate-bearing image metadata
-are used during prediction. See PREDICTOR.md for the public interface.
+are used during prediction. See docs/PREDICTOR.md for the public interface.
 """
 from __future__ import annotations
 

@@ -22,14 +22,14 @@ Last updated: 16 December 2026.
 
 **Predictor ready — 15 December:** `predictor.py` exposes photo/Pillow-image inference, batches, cached embeddings and a JSON CLI. Default: 58,491-reference `full_expansion_v1`; previous soft model supported. All 4,000 saved development predictions and five-neighbour IDs reproduced exactly; 16 raw-photo checks passed. No refit or new evaluation. See [predictor interface](PREDICTOR.md) and `results/predictor_v1/verification.json`. Next: implement the demo using the user’s requested interaction design.
 
-**Latest milestone — 14 December:** fixed all-eligible expansion completed with 58,491 training references. Development median/mean 36.5/120.0 km versus 37.4/124.1 km for the fixed 26,396-reference soft model. No tuning; held-out sequences and >=1 km buffers preserved against all three evaluation sets. Reserved holdout and official test not rescored. See [full expansion report](results/full_expansion_v1/README.md).
+**Latest milestone — 14 December:** fixed all-eligible expansion completed with 58,491 training references. Development median/mean 36.5/120.0 km versus 37.4/124.1 km for the fixed 26,396-reference soft model. No tuning; held-out sequences and >=1 km buffers preserved against all three evaluation sets. Reserved holdout and official test not rescored. See [full expansion report](../results/full_expansion_v1/README.md).
 
 
 **Previous evaluation milestone (11 December):** completed the fixed three-model comparison on the previously reserved 1,000-image holdout. Median/mean: original hard **52.1/152.1 km**, expanded hard **27.8/115.4 km**, expanded soft λ=0.005 **21.2/103.7 km**. Soft is 53.5% within 25 km and 74.7% within 100 km. No model refit, retuning or selection from outcomes. Holdout is now exposed; uneven geography limits generalization. Development soft score remains 37.4/124.1 km. Earlier original-model official test remains 99.7/169.0 km; not rescored.
 
 **Next step:** review the local game, then configure Supabase/Vercel and rehearse the hosted version; prepare the course report. The latest candidate is `data/models/full_expansion_v1.joblib`; the previous 26,396-reference soft model remains preserved. The latest candidate has development results only. Preserve development, reserved-holdout and earlier official-test results as separate evaluations with their model/reference identities. No automatic tuning from the holdout; future reuse must be acknowledged.
 
-Read this file for current decisions and outstanding work, [VISION.md](VISION.md) for the initial scope, and [main.ipynb](main.ipynb) for results and analysis. Refer to saved artifacts before repeating work. Existing embeddings can be indexed by the split; re-extraction is unnecessary.
+Read this file for current decisions and outstanding work, [VISION.md](VISION.md) for the initial scope, and [main.ipynb](../main.ipynb) for results and analysis. Refer to saved artifacts before repeating work. Existing embeddings can be indexed by the split; re-extraction is unnecessary.
 
 ## Agreed direction
 
@@ -99,7 +99,7 @@ Ridge uses train-only StandardScaler and alpha=1, with projected coordinate targ
 
 **Interpretation:** ridge reduces aggregate error modestly but rarely localizes closely. Retrieval has substantially more close matches and a much larger failure tail; its mean is worse than the constant baseline. First inspected maps and smallest/median/largest-error retrieval pairs are in the notebook. These are one-split development results, not final test scores.
 
-Evidence: [baseline report](results/baselines_v1/README.md), `results/baselines_v1/metrics.json`, `validation_predictions.csv`, error maps/CDF and retrieval examples. Script: `scripts/run_baselines.py`; fitted models: `data/models/baselines_v1.joblib`.
+Evidence: [baseline report](../results/baselines_v1/README.md), `results/baselines_v1/metrics.json`, `validation_predictions.csv`, error maps/CDF and retrieval examples. Script: `scripts/run_baselines.py`; fitted models: `data/models/baselines_v1.joblib`.
 
 
 ### 4. Extend the experiments — in progress
@@ -132,7 +132,7 @@ MLP: 512→256→64→2, ReLU/dropout 0.1; AdamW lr=0.001, weight decay=0.0001, 
 
 **Finding:** nonlinear prediction improves validation median error but fits training much more strongly. The 45.4 km training versus 251.1 km validation median indicates substantial overfitting in this setup. Representation quality, data size, regularization and ambiguity remain possible contributors; these runs do not isolate one cause. Original retrieval remains stronger on close-match rates. These are validation-selected development results, not final test estimates.
 
-Evidence: [embedding-model comparison](results/embedding_comparison_v1/README.md), `results/ridge_sweep_v1/metrics.json`, `results/mlp_v1/metrics.json`, aligned train/validation prediction CSVs, saved models and `results/embedding_comparison_v1/verification.json`. Original baseline artifacts remain unchanged.
+Evidence: [embedding-model comparison](../results/embedding_comparison_v1/README.md), `results/ridge_sweep_v1/metrics.json`, `results/mlp_v1/metrics.json`, aligned train/validation prediction CSVs, saved models and `results/embedding_comparison_v1/verification.json`. Original baseline artifacts remain unchanged.
 
 #### Completed comparison: frozen versus partial ResNet18
 
@@ -151,7 +151,7 @@ Exact caching of the deterministic prefix through layer3 reduces repeated comput
 
 Checks confirm identical initialization and validation rows, fixed prefix/BN buffers, changes restricted to declared trainable weights, metric recomputation and raw-image prediction agreement with cache-based checkpoint outputs. A preliminary timer-instrumentation attempt was stopped and archived; the selected comparison was rerun with corrected timers and unchanged settings.
 
-Evidence: [ResNet comparison report](results/resnet_comparison_v1/README.md), `training_benchmark.json`, `metrics.json`, `verification.json`, learning curves, aligned prediction CSVs and full-image-capable selected checkpoints. All earlier baseline/MLP artifacts remain preserved.
+Evidence: [ResNet comparison report](../results/resnet_comparison_v1/README.md), `training_benchmark.json`, `metrics.json`, `verification.json`, learning curves, aligned prediction CSVs and full-image-capable selected checkpoints. All earlier baseline/MLP artifacts remain preserved.
 
 #### Completed retrieval sweep
 
@@ -165,7 +165,7 @@ Predeclared 5 k values × 3 aggregation methods, using original frozen ResNet18 
 
 **Finding:** choosing more neighbors helps mean/median error. Weighted medoid reduces retrieval mean about 15.7% while retaining 9% within 25 km; coordinate averaging loses more close matches. Mean-best retrieval is only marginally lower mean than the previous neural models; localization is still weak. The MLP remains best median. These are validation-selected, small-grid results; k=20 being mean-best at the grid boundary does not establish a global optimum.
 
-Evidence: [kNN sweep](results/knn_sweep_v1/README.md), complete metrics/grid and all 30,000 validation predictions, verification, saved neighbor index and row/distance arrays. Script: `scripts/knn_sweep.py`. No new encoder or test evaluation.
+Evidence: [kNN sweep](../results/knn_sweep_v1/README.md), complete metrics/grid and all 30,000 validation predictions, verification, saved neighbor index and row/distance arrays. Script: `scripts/knn_sweep.py`. No new encoder or test evaluation.
 
 #### Completed representation comparison: StreetCLIP
 
@@ -181,7 +181,7 @@ Repeat the same eight ridge alphas and kNN k=1/3/5/10/20 with uniform mean, inve
 
 Median-selected StreetCLIP kNN changes median error by 65.5% lower versus median-selected ResNet18 kNN; matched-setting tables and error maps are in the notebook/report. This changes architecture, capacity, input resolution and pretraining together, so it is a representation-package comparison, not an architecture-only ablation. StreetCLIP's geotagged pretraining data are unreleased; overlap cannot be ruled out. All scores are validation-tuned development estimates; no official-test evaluation.
 
-Evidence: [StreetCLIP report](results/streetclip_v1/README.md), pinned model revision/checkpoint checksum, extraction timings/cache checksum, complete ridge/kNN grids and predictions, selected models and verification. Scripts: `extract_streetclip.py`, `evaluate_streetclip.py`, `report_streetclip.py`.
+Evidence: [StreetCLIP report](../results/streetclip_v1/README.md), pinned model revision/checkpoint checksum, extraction timings/cache checksum, complete ridge/kNN grids and predictions, selected models and verification. Scripts: `extract_streetclip.py`, `evaluate_streetclip.py`, `report_streetclip.py`.
 
 #### Completed hybrid: geographic classification → retrieval
 
@@ -198,7 +198,7 @@ Coordinates of validation images assign diagnostic labels only, not gates. Every
 
 These are selected results from 60 candidates on repeatedly used validation. The two selected hybrids differ by only 1.5 km median; that is not strong evidence of a stable ranking. Official-test evaluation remains necessary, and StreetCLIP pretraining overlap remains unknown.
 
-Evidence: [hybrid report](results/hybrid_geolocation_v1/README.md), complete metrics/grid, all 120,000 predictions in a compressed array, selected CSVs, saved models/neighbor gates and verification. Scripts: `hybrid_geolocation.py`, `report_hybrid_geolocation.py`. No new extraction or test evaluation.
+Evidence: [hybrid report](../results/hybrid_geolocation_v1/README.md), complete metrics/grid, all 120,000 predictions in a compressed array, selected CSVs, saved models/neighbor gates and verification. Scripts: `hybrid_geolocation.py`, `report_hybrid_geolocation.py`. No new extraction or test evaluation.
 
 Optional robustness checks: a larger buffer, multiple spatial splits, whole-area holdouts and creator effects. Optional representation comparison: CLIP or DINO. These are not requirements for the first complete result.
 
@@ -226,7 +226,7 @@ Validation-to-test gap is material: the same locked hybrid goes from 58.9/147.7 
 
 Before official scoring, the frozen inference code reproduced all 2,000 validation predictions for all three methods. Test preparation and score verification passed. Analysis plan preceded scoring: 1,000 capture-sequence-group bootstrap resamples over 1,141 sequences; approximate hybrid 95% intervals are 86.8–114.5 km median and 158.8–180.0 km mean. Spatial/creator dependence and external StreetCLIP pretraining overlap remain limitations.
 
-No refitting on all 10k data and no substitution of the 30-area candidate after testing. `results/final_test_v1/protocol.json` and `analysis_plan.json` preserve pre-scoring decisions; the selected model is `data/models/final_geolocation_v1.joblib`. [Official-test report](results/final_test_v1/README.md) and notebook contain all fixed-reference results, regional errors, intervals and maps.
+No refitting on all 10k data and no substitution of the 30-area candidate after testing. `results/final_test_v1/protocol.json` and `analysis_plan.json` preserve pre-scoring decisions; the selected model is `data/models/final_geolocation_v1.joblib`. [Official-test report](../results/final_test_v1/README.md) and notebook contain all fixed-reference results, regional errors, intervals and maps.
 
 ## Decisions and their evolution
 
@@ -315,7 +315,7 @@ Fresh holdout region counts are uneven (Murcia2, Castilla-La Mancha4, Catalonia2
 | 26,396 | streetclip_1nn | 56.3 | 167.6 | 58.7% |
 | 26,396 | streetclip_k10_medoid | 59.9 | 147.4 | 58.9% |
 
-Download: 526.1s, 917.9MB, no failures. Additional StreetCLIP extraction: 1624.2s. Verification passed; original-size hybrid score reproduced. Fresh holdout and official test were not scored. Report: [data expansion v2](results/data_expansion_v2/README.md).
+Download: 526.1s, 917.9MB, no failures. Additional StreetCLIP extraction: 1624.2s. Verification passed; original-size hybrid score reproduced. Fresh holdout and official test were not scored. Report: [data expansion v2](../results/data_expansion_v2/README.md).
 
 
 ## Soft geographic weighting v1 — complete (development only)
@@ -343,7 +343,7 @@ Selected λ=0.005: median improves 15.1%, mean improves 8.5% versus the hard gat
 
 Checks: all candidate metrics recomputed; 70 independent sampled ranking/medoid checks passed; hard predictions reproduced; saved area model hash unchanged. Fresh holdout remains unencoded/unscored; official test was not rescored. These are seven-way selection results on reused validation and need a fresh check. Reference sampling and external-pretraining limitations remain.
 
-Artifacts: [soft-weighting report](results/soft_weighting_v1/README.md), `results/soft_weighting_v1/`, `data/models/soft_weighting_v1.joblib`. Scripts: `soft_weighting_v1.py`, `report_soft_weighting_v1.py`, `update_notebook_soft_weighting_v1.py`.
+Artifacts: [soft-weighting report](../results/soft_weighting_v1/README.md), `results/soft_weighting_v1/`, `data/models/soft_weighting_v1.joblib`. Scripts: `soft_weighting_v1.py`, `report_soft_weighting_v1.py`, `update_notebook_soft_weighting_v1.py`.
 
 
 ## Reserved-holdout comparison v1 — complete
@@ -368,7 +368,7 @@ Holdout geography is uneven (Catalonia235, Murcia2, Castilla-La Mancha4); scores
 
 Extraction: 77.6s for1,000 images. All3,000 predictions and metrics verified; model hashes unchanged. Original official-test model and feature cache unchanged.
 
-Artifacts: [reserved-holdout report](results/holdout_comparison_v1/README.md), `results/holdout_comparison_v1/`, `data/embeddings/holdout_v1_streetclip.npy` and IDs. Scripts: `lock_holdout_v1.py`, `extract_holdout_v1.py`, `evaluate_holdout_v1.py`, `report_holdout_v1.py`, `update_notebook_holdout_v1.py`.
+Artifacts: [reserved-holdout report](../results/holdout_comparison_v1/README.md), `results/holdout_comparison_v1/`, `data/embeddings/holdout_v1_streetclip.npy` and IDs. Scripts: `lock_holdout_v1.py`, `extract_holdout_v1.py`, `evaluate_holdout_v1.py`, `report_holdout_v1.py`, `update_notebook_holdout_v1.py`.
 
 ## Topics saved for later discussion
 
@@ -382,4 +382,4 @@ Artifacts: [reserved-holdout report](results/holdout_comparison_v1/README.md), `
 | 26,396 references | 37.4 | 124.1 | 42.05% | 66.80% |
 | 58,491 references | 36.5 | 120.0 | 42.05% | 68.55% |
 
-Same fixed method, new clusters/classifier and larger reference pool. Development-only comparison; no new independent test estimate. See [report](results/full_expansion_v1/README.md), protocol and verification. Training references have no IDs/sequences in common with any evaluation cohort and >=1 km separation. Current and earlier packages are preserved; decide demo default explicitly.
+Same fixed method, new clusters/classifier and larger reference pool. Development-only comparison; no new independent test estimate. See [report](../results/full_expansion_v1/README.md), protocol and verification. Training references have no IDs/sequences in common with any evaluation cohort and >=1 km separation. Current and earlier packages are preserved; decide demo default explicitly.

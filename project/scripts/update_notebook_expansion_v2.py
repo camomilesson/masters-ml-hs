@@ -41,7 +41,7 @@ nb.cells[-1].source=nb.cells[-1].source.replace('- [ ] Choose the next experimen
 register = next(c for c in nb.cells if c.cell_type == 'markdown' and c.source.startswith('### Experiment register'))
 register.source = register.source.replace("\n\nFitted models:", f"\n| Retrieval diagnosis / data expansion | Complete, development only | 26,396 training references; fixed hybrid {large['median_km']:.1f}/{large['mean_km']:.1f} km median/mean; fresh holdout unscored |\n\nFitted models:")
 nbformat.validate(nb);nbformat.write(nb,path)
-p=root/'PLAN.md';s=p.read_text();start=s.index('**Next step');end=s.index('\n\n',start)
+p=root/'docs/PLAN.md';s=p.read_text();start=s.index('**Next step');end=s.index('\n\n',start)
 s=s[:start]+f'''**Next step:** use the completed retrieval diagnostics and data-size comparison to choose the next development experiment (soft geographic weighting or learned feature ranking). The fixed hybrid at26,396 references has development median/mean **{large['median_km']:.1f}/{large['mean_km']:.1f}km**. Fresh1,000-sequence holdout remains unscored; existing official-test evaluation is preserved.'''+s[end:]
 s=s.replace('## Data expansion v2 — in progress','## Data expansion v2 — complete (development comparison)')
 for phrase in ['Download21,000 additional/holdout images with checksums.','Extract20,000 additional training StreetCLIP features with pinned settings.','Compare6,396 /16,396 /26,396 training references on original2,000 validation images: fixed K60/top3/k5medoid and fixed1NN/k10medoid references.','Verify and add results to notebook.']:s=s.replace('- [ ] '+phrase,'- [x] '+phrase)

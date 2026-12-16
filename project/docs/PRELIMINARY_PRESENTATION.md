@@ -9,7 +9,7 @@ A measured ML study, with a planned human-versus-model map game.
 
 > Our current model reaches **37.4 km median error on development validation** and **21.2 km on a separate, geographically uneven 1,000-image holdout**. These are different samples—not interchangeable estimates of accuracy across Spain.
 
-**Reading this draft:** each numbered section is a presentation segment. Diagrams labelled *current* describe implemented experiments; diagrams labelled *planned* describe future work. Figures use local relative paths: keep `presentation_assets/`, `results/` and `audit/` beside this file when sharing the project. This is a preliminary narrative, not the finished course submission.
+**Reading this draft:** each numbered section is a presentation segment. Diagrams labelled *current* describe implemented experiments; diagrams labelled *planned* describe future work. Figures use local relative paths: keep the project’s `presentation_assets/`, `results/` and `audit/` directories alongside `docs/` when sharing the project. This is a preliminary narrative, not the finished course submission.
 
 ---
 
@@ -25,7 +25,7 @@ The model must infer location from visual clues: landscape, road appearance, arc
 
 When ready, a person will see a photo, guess its location on a map, then compare their error with the model's error.
 
-![Planned three-step game: see a photo, place a pin, reveal locations and errors](presentation_assets/planned_demo.png)
+![Planned three-step game: see a photo, place a pin, reveal locations and errors](../presentation_assets/planned_demo.png)
 
 *Planned UI concept, not a screenshot of a working app. The example uses an actual held-out prediction and an illustrative human guess.*
 
@@ -44,7 +44,7 @@ We audited [OpenStreetView-5M](https://osv5m.github.io/) and identified:
 
 All 15 mainland autonomous communities are represented, but coverage is uneven. Selection excludes the islands, Ceuta and Melilla using metadata labels and coordinate bounds; it is not an exact coastline-polygon filter.
 
-![Data acquisition: metadata filtering, spatial selection, archive offsets, byte-range downloads, local caching](presentation_assets/data_pipeline.png)
+![Data acquisition: metadata filtering, spatial selection, archive offsets, byte-range downloads, local caching](../presentation_assets/data_pipeline.png)
 
 Instead of downloading complete archives, we locate selected JPEGs inside ZIP files and fetch their byte ranges. Each image is checked against its recorded size and CRC.
 
@@ -71,7 +71,7 @@ The development corpus later grew to **30,000 images**:
 
 A further **1,000 images** were reserved separately for a later holdout comparison.
 
-![Spatial distribution of original training references, expanded training references and reserved holdout](results/data_expansion_v2/sampling_map.png)
+![Spatial distribution of original training references, expanded training references and reserved holdout](../results/data_expansion_v2/sampling_map.png)
 
 **Sampling tradeoff:** the full mainland training source contains only 19,556 capture sequences. We cannot obtain 30,000 unique-sequence images. The expansion prefers new sequences, then permits up to four training images per sequence. Held-out sequences remain entirely outside training.
 
@@ -85,7 +85,7 @@ Nearby photos can make geolocation deceptively easy. We separate capture sequenc
 
 For the original pilot, an 80/20 allocation initially produced 8,000 candidate training images and 2,000 validation images. Buffering removed **1,604 training images**, leaving **6,396**.
 
-![Original validation selection and one-kilometre training exclusion](audit/trial_80_20_1km.png)
+![Original validation selection and one-kilometre training exclusion](../audit/trial_80_20_1km.png)
 
 | Evaluation set | Purpose and history | Models evaluated |
 |---|---|---|
@@ -101,7 +101,7 @@ For the original pilot, an 80/20 allocation initially produced 8,000 candidate t
 
 ## 05 · How the system works now
 
-![Implemented inference pipeline and the training artifacts it uses](presentation_assets/current_pipeline.png)
+![Implemented inference pipeline and the training artifacts it uses](../presentation_assets/current_pipeline.png)
 
 1. **Represent the photo.** A frozen StreetCLIP image encoder produces a 768-dimensional vector—an embedding.
 2. **Estimate broad location.** A trained classifier gives probabilities over 60 geographic clusters learned from training coordinates.
@@ -117,7 +117,7 @@ For the original pilot, an 80/20 allocation initially produced 8,000 candidate t
 
 ## 06 · The experimental journey: representation mattered most
 
-![Development median errors from the constant baseline through the current soft model; reference-set sizes are labelled](presentation_assets/development_progress.png)
+![Development median errors from the constant baseline through the current soft model; reference-set sizes are labelled](../presentation_assets/development_progress.png)
 
 *Every bar uses the same 2,000 development-validation queries. The last two bars use more training references. Tuned settings were selected on this validation set; the chart is a development history, not an independent ranking of generalization performance.*
 
@@ -139,7 +139,7 @@ This changes architecture, model size, image resolution and pretraining together
 | Frozen encoder + controlled linear head | 277.9 km | Reference arm for the fine-tuning comparison |
 | Partially fine-tuned ResNet18 + same head | 255.4 km | About 8.1% lower median than the matched frozen arm; still weak local accuracy |
 
-![Controlled ResNet18 training and validation learning curves](results/resnet_comparison_v1/learning_curves.png)
+![Controlled ResNet18 training and validation learning curves](../results/resnet_comparison_v1/learning_curves.png)
 
 We benchmarked training speed before running the comparison and kept shared initialization, head design and training schedule controlled. Partial fine-tuning updated layer4 convolutions while keeping batch-normalization statistics and affine parameters fixed.
 
@@ -171,7 +171,7 @@ The first hybrid learned 30 or 60 geographic clusters from **training coordinate
 
 The selected configuration was **60 areas → top three → five-neighbour weighted medoid**. On the original 6,396 references, validation median improved from **89.9 to 58.9 km**.
 
-![Comparison of hard geographic gates across the tested area counts and retrieval configurations](results/hybrid_geolocation_v1/gate_comparison.png)
+![Comparison of hard geographic gates across the tested area counts and retrieval configurations](../results/hybrid_geolocation_v1/gate_comparison.png)
 
 These geographic clusters are intermediate labels. The final target is still coordinates; we did not switch to H3 or use the sampling grid as prediction labels.
 
@@ -181,7 +181,7 @@ These geographic clusters are intermediate labels. The final target is still coo
 
 ## 10 · Diagnostics: are useful matches missing, or are we choosing badly?
 
-![Candidate recall within 25 km, before and after the hard geographic gate](presentation_assets/retrieval_diagnostic.png)
+![Candidate recall within 25 km, before and after the hard geographic gate](../presentation_assets/retrieval_diagnostic.png)
 
 Using the original 6,396-reference model and development validation:
 
@@ -200,7 +200,7 @@ Using the original 6,396-reference model and development validation:
 
 We held the encoder, hybrid settings and validation queries fixed, then expanded the reference set.
 
-![Learning curves for fixed hybrid and unrestricted retrieval as training references increase](results/data_expansion_v2/learning_curve.png)
+![Learning curves for fixed hybrid and unrestricted retrieval as training references increase](../results/data_expansion_v2/learning_curve.png)
 
 | Training references | Hard-hybrid median | Mean | Within 25 km |
 |---:|---:|---:|---:|
@@ -227,7 +227,7 @@ All references remain eligible. The five highest-scoring references are aggregat
 
 A fixed sweep tested **λ = 0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2**; selection used validation median error.
 
-![Soft-weighting sweep against the unchanged hard-filter baseline](results/soft_weighting_v1/sweep.png)
+![Soft-weighting sweep against the unchanged hard-filter baseline](../results/soft_weighting_v1/sweep.png)
 
 | Expanded-reference approach | Validation median | Mean | Within 25 km |
 |---|---:|---:|---:|
@@ -258,7 +258,7 @@ All three methods worsened. Sample distribution, reference coverage and validati
 
 > The **99.7 km** official-test median belongs to the **original model**. We have not yet scored the expanded soft model on that benchmark. Its official-test result cannot be inferred from its development or later holdout score.
 
-[Locked official-test report](results/final_test_v1/README.md).
+[Locked official-test report](../results/final_test_v1/README.md).
 
 ---
 
@@ -266,7 +266,7 @@ All three methods worsened. Sample distribution, reference coverage and validati
 
 We reserved 1,000 new-sequence images before the expansion experiment, kept them out of training, then fixed three models and the analysis before scoring.
 
-![Fixed holdout comparison, with approximate 95-percent bootstrap intervals](presentation_assets/holdout_comparison.png)
+![Fixed holdout comparison, with approximate 95-percent bootstrap intervals](../presentation_assets/holdout_comparison.png)
 
 | Fixed model | Holdout median | Mean | Within 25 km | Within 100 km |
 |---|---:|---:|---:|---:|
@@ -280,13 +280,13 @@ The soft-model median interval is approximately **17.8–24.7 km**. Its 90th-per
 
 **Limits:** the holdout contains 235 Catalonia images, but only 2 Murcia and 4 Castilla-La Mancha images. It describes a selected, uneven sample—not population-representative Spain performance. Bootstrap intervals do not capture all spatial or photographer dependence. This set is now exposed, and no settings changed after scoring.
 
-[Full fixed-model holdout report](results/holdout_comparison_v1/README.md).
+[Full fixed-model holdout report](../results/holdout_comparison_v1/README.md).
 
 ---
 
 ## 15 · A strong median still leaves a long failure tail
 
-![Error distributions for all three models on the same holdout queries](results/holdout_comparison_v1/error_cdf.png)
+![Error distributions for all three models on the same holdout queries](../results/holdout_comparison_v1/error_cdf.png)
 
 For the current soft model on the reserved holdout:
 
@@ -295,9 +295,9 @@ For the current soft model on the reserved holdout:
 - Mean error remains **103.7 km**.
 - The 90th percentile is **384.5 km**: roughly one in ten predictions is farther off than this.
 
-![Actual query photographs, their selected reference photographs and true-versus-predicted maps](presentation_assets/qualitative_examples.png)
+![Actual query photographs, their selected reference photographs and true-versus-predicted maps](../presentation_assets/qualitative_examples.png)
 
-*Examples are selected deterministically near the 10th, 50th and 90th error percentiles, not hand-picked successes. Exact IDs, selected references and errors are recorded in [the example manifest](presentation_assets/qualitative_examples.json). Grey map dots show source image locations, not a coastline.*
+*Examples are selected deterministically near the 10th, 50th and 90th error percentiles, not hand-picked successes. Exact IDs, selected references and errors are recorded in [the example manifest](../presentation_assets/qualitative_examples.json). Grey map dots show source image locations, not a coastline.*
 
 **What remains to investigate:** which scenes produce confident-looking but distant matches, whether errors concentrate by geography or photographer, and whether better feature ranking can separate these hypotheses. Similar-looking examples alone are not evidence of a particular causal failure mechanism.
 
@@ -404,21 +404,21 @@ The presentation reads existing artifacts; generating it does not train models, 
 
 | Evidence | Location |
 |---|---|
-| Current results and saved notebook outputs | [main.ipynb](main.ipynb) |
+| Current results and saved notebook outputs | [main.ipynb](../main.ipynb) |
 | Durable decisions, experiment history and remaining work | [PLAN.md](PLAN.md) |
 | Initial scope | [VISION.md](VISION.md) |
 | Data availability and selective-download audit | [DATA_AUDIT.md](DATA_AUDIT.md) |
-| Initial baselines | [Baseline report](results/baselines_v1/README.md) |
-| Ridge/MLP comparisons | [Embedding-model report](results/embedding_comparison_v1/README.md) |
-| Controlled ResNet18 comparison | [Fine-tuning report](results/resnet_comparison_v1/README.md) |
-| Representation comparison | [StreetCLIP report](results/streetclip_v1/README.md) |
-| Geographic hard gating | [Hybrid report](results/hybrid_geolocation_v1/README.md) |
-| Data-size experiment | [Expansion report](results/data_expansion_v2/README.md) |
-| Soft-weighting sweep | [Soft-weighting report](results/soft_weighting_v1/README.md) |
-| Original locked official-test evaluation | [Official-test report](results/final_test_v1/README.md) |
-| Fixed reserved-holdout evaluation | [Holdout report](results/holdout_comparison_v1/README.md) |
-| New presentation-figure source records | [figure_sources.json](presentation_assets/figure_sources.json) |
+| Initial baselines | [Baseline report](../results/baselines_v1/README.md) |
+| Ridge/MLP comparisons | [Embedding-model report](../results/embedding_comparison_v1/README.md) |
+| Controlled ResNet18 comparison | [Fine-tuning report](../results/resnet_comparison_v1/README.md) |
+| Representation comparison | [StreetCLIP report](../results/streetclip_v1/README.md) |
+| Geographic hard gating | [Hybrid report](../results/hybrid_geolocation_v1/README.md) |
+| Data-size experiment | [Expansion report](../results/data_expansion_v2/README.md) |
+| Soft-weighting sweep | [Soft-weighting report](../results/soft_weighting_v1/README.md) |
+| Original locked official-test evaluation | [Official-test report](../results/final_test_v1/README.md) |
+| Fixed reserved-holdout evaluation | [Holdout report](../results/holdout_comparison_v1/README.md) |
+| New presentation-figure source records | [figure_sources.json](../presentation_assets/figure_sources.json) |
 
-New presentation figures are built by [build_preliminary_presentation_assets.py](scripts/build_preliminary_presentation_assets.py), using saved metrics and already-downloaded images. Query/reference photographs in the examples come from OSV-5M; source IDs and exact selections are retained. The demo storyboard is explicitly illustrative. Existing experiment figures remain in their original result folders.
+New presentation figures are built by [build_preliminary_presentation_assets.py](../scripts/build_preliminary_presentation_assets.py), using saved metrics and already-downloaded images. Query/reference photographs in the examples come from OSV-5M; source IDs and exact selections are retained. The demo storyboard is explicitly illustrative. Existing experiment figures remain in their original result folders.
 
 **Presentation checklist:** every number identifies its evaluation context; every planned feature is labelled; current model settings and reference count are explicit; large-error and coverage limitations remain visible.
