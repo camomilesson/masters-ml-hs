@@ -12,5 +12,8 @@
   "image_bytes_not_in_game_snapshots": true,
   "unit_tests_passed": 14,
   "production_build_passed": true,
-  "hosted_rehearsal": "pending deployment"
+  "hosted_rehearsal": "passed on https://donde-game.vercel.app",
+  "hosted_rehearsal_seconds": 55.4,
+  "real_supabase_image_uploads": true,
+  "old_reference_urls_rejected_after_reset": true
 }

@@ -2,7 +2,7 @@
 
 ## Retrieved-reference panel — 16 December 2026
 
-Reveal-only host **Why this guess?** panel implemented with five exact predictor references, selected-medoid highlight, visual cosine scores and enlarge/zoom controls. JPEG bytes are stored in private Supabase bucket `geo-references`, not polled game JSON. Bucket creation, authenticated roundtrip, public-download denial and cleanup passed. No SQL or env changes required. Updated laptop worker sends previews; restart it to use this feature. Local three-round live-GPU rehearsal passed with image-access controls; hosted verification follows deployment. Source: `game/lib/references.ts`, `game/app/api/reference/route.ts`, `game/components/ReferencesPanel.tsx`. See `game/README.md`.
+Reveal-only host **Why this guess?** panel implemented with five exact predictor references, selected-medoid highlight, visual cosine scores and enlarge/zoom controls. JPEG bytes are stored in private Supabase bucket `geo-references`, not polled game JSON. Bucket creation, authenticated roundtrip, public-download denial and cleanup passed. No SQL or env changes required. Updated laptop worker sends previews; restart it to use this feature. Local and hosted three-round live-GPU rehearsals passed with image-access controls. The hosted check took 55.4 seconds and verified real private-storage uploads, reference enlargement, selected coordinates and old-session rejection after Reset. The feature is deployed; refreshed host screens show **Why this guess?** after Reveal. Source: `game/lib/references.ts`, `game/app/api/reference/route.ts`, `game/components/ReferencesPanel.tsx`. See `game/README.md`.
 
 ## Single-demo update — 16 December 2026
 
