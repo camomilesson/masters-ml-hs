@@ -126,7 +126,7 @@
       "within_50_km": 0.5635,
       "within_100_km": 0.6855,
       "source": "full_expansion_v1",
-      "note": "Reused for development; no independent new test estimate."
+      "note": "Reused for development; final-model official-test results are reported separately."
     },
     {
       "cohort": "Reserved holdout",
@@ -157,8 +157,257 @@
       "within_100_km": 0.5005506607929515,
       "source": "final_test_v1",
       "note": "Earlier locked model only; not a score for either later soft model."
+    },
+    {
+      "cohort": "Official test \u00b7 final model",
+      "model": "Latest soft model",
+      "references": 58491,
+      "n": 1816,
+      "images": 1816,
+      "median_km": 44.728654943389216,
+      "mean_km": 116.81204113246795,
+      "p90_km": 333.5540171816365,
+      "within_25_km": 0.3623348017621145,
+      "within_50_km": 0.5258810572687225,
+      "within_100_km": 0.6613436123348018,
+      "source": "full_model_test_v1",
+      "note": "Frozen final model; same official-test photos as original model. Previously used test set, no retuning."
     }
   ],
+  "finalTest": {
+    "scored_utc": "2026-12-16T10:28:15.417915+00:00",
+    "model": "full_expansion_v1",
+    "model_sha256": "b9ce926d94990685172fb4f98475fcdff9b214e1d9b370885d07e6a5732d6ec1",
+    "protocol_sha256": "c48f79e250e3c7eea1b216850d4b808eca39e12c582df870578452a3e76be5bc",
+    "test_manifest_sha256": "6005b99a628a9f7183582e1fcf7d087fe4f64223964b551d601259820b0c4045",
+    "embedding_sha256": "1b9503b19283a5619d0ea8606c890d297b5475f1358046e90ce68fc5f20790a3",
+    "training_references": 58491,
+    "test_images": 1816,
+    "test_capture_sequences": 1141,
+    "scores": {
+      "images": 1816,
+      "median_km": 44.728654943389216,
+      "mean_km": 116.81204113246795,
+      "p90_km": 333.5540171816365,
+      "within_25_km": 0.3623348017621145,
+      "within_50_km": 0.5258810572687225,
+      "within_100_km": 0.6613436123348018
+    },
+    "original_hard_gate_scores": {
+      "images": 1816,
+      "median_km": 99.67482241569893,
+      "mean_km": 168.9767177900586,
+      "p90_km": 440.62675514533066,
+      "within_25_km": 0.20759911894273128,
+      "within_50_km": 0.3524229074889868,
+      "within_100_km": 0.5005506607929515
+    },
+    "sequence_group_bootstrap_95_percent_intervals": {
+      "median_km": [
+        38.28744573532992,
+        50.394279092082726
+      ],
+      "mean_km": [
+        108.15251852216235,
+        125.76380567941091
+      ],
+      "within_25_km": [
+        0.33368373764600184,
+        0.3913125584215446
+      ],
+      "within_50_km": [
+        0.49681069852700943,
+        0.5558156902583816
+      ],
+      "within_100_km": [
+        0.632366909667468,
+        0.6901386384064297
+      ]
+    },
+    "paired_latest_minus_original": {
+      "median_km": {
+        "latest_minus_original": -54.94616747230971,
+        "bootstrap_95_percent_interval": [
+          -68.66757463710351,
+          -43.49699552145711
+        ]
+      },
+      "mean_km": {
+        "latest_minus_original": -52.16467665759063,
+        "bootstrap_95_percent_interval": [
+          -60.45481095357446,
+          -43.687776204560514
+        ]
+      },
+      "within_25_km": {
+        "latest_minus_original": 0.15473568281938324,
+        "bootstrap_95_percent_interval": [
+          0.1293633684882304,
+          0.1805876261826615
+        ]
+      },
+      "within_50_km": {
+        "latest_minus_original": 0.17345814977973567,
+        "bootstrap_95_percent_interval": [
+          0.14688060445774231,
+          0.19947721179624667
+        ]
+      },
+      "within_100_km": {
+        "latest_minus_original": 0.16079295154185025,
+        "bootstrap_95_percent_interval": [
+          0.13466266360702217,
+          0.1868685991045816
+        ]
+      }
+    },
+    "regional_scores": {
+      "Andalusia": {
+        "images": 366,
+        "median_km": 47.08427779658577,
+        "mean_km": 125.47035160265145,
+        "p90_km": 378.0114590816738,
+        "within_25_km": 0.3442622950819672,
+        "within_50_km": 0.5136612021857924,
+        "within_100_km": 0.6912568306010929
+      },
+      "Aragon": {
+        "images": 83,
+        "median_km": 28.925470830003828,
+        "mean_km": 98.01269664646452,
+        "p90_km": 294.37557239438166,
+        "within_25_km": 0.46987951807228917,
+        "within_50_km": 0.5903614457831325,
+        "within_100_km": 0.6867469879518072
+      },
+      "Asturias": {
+        "images": 51,
+        "median_km": 63.69695001847283,
+        "mean_km": 103.81601752747203,
+        "p90_km": 207.15638882654963,
+        "within_25_km": 0.21568627450980393,
+        "within_50_km": 0.37254901960784315,
+        "within_100_km": 0.6862745098039216
+      },
+      "Basque Country": {
+        "images": 31,
+        "median_km": 35.69117488179085,
+        "mean_km": 92.23014198146652,
+        "p90_km": 238.09456491436367,
+        "within_25_km": 0.2903225806451613,
+        "within_50_km": 0.5806451612903226,
+        "within_100_km": 0.7419354838709677
+      },
+      "Cantabria": {
+        "images": 38,
+        "median_km": 31.23571606876599,
+        "mean_km": 75.94563664880802,
+        "p90_km": 185.86467976421247,
+        "within_25_km": 0.39473684210526316,
+        "within_50_km": 0.6842105263157895,
+        "within_100_km": 0.7105263157894737
+      },
+      "Castille and Leon": {
+        "images": 245,
+        "median_km": 32.493207581991534,
+        "mean_km": 66.70297203193508,
+        "p90_km": 202.05289934517043,
+        "within_25_km": 0.44081632653061226,
+        "within_50_km": 0.6857142857142857,
+        "within_100_km": 0.8040816326530612
+      },
+      "Castille-La Mancha": {
+        "images": 214,
+        "median_km": 135.51274067914298,
+        "mean_km": 152.00892019238003,
+        "p90_km": 340.83424650624505,
+        "within_25_km": 0.1822429906542056,
+        "within_50_km": 0.3130841121495327,
+        "within_100_km": 0.43457943925233644
+      },
+      "Catalonia": {
+        "images": 202,
+        "median_km": 25.677552683920684,
+        "mean_km": 113.34305963480995,
+        "p90_km": 338.9319457366414,
+        "within_25_km": 0.4801980198019802,
+        "within_50_km": 0.6336633663366337,
+        "within_100_km": 0.7227722772277227
+      },
+      "Extremadura": {
+        "images": 40,
+        "median_km": 23.822713621425773,
+        "mean_km": 131.16055430541695,
+        "p90_km": 368.7326793252592,
+        "within_25_km": 0.5,
+        "within_50_km": 0.6,
+        "within_100_km": 0.65
+      },
+      "Galicia": {
+        "images": 227,
+        "median_km": 52.51380407946938,
+        "mean_km": 104.54122695794312,
+        "p90_km": 272.0992950228416,
+        "within_25_km": 0.34801762114537443,
+        "within_50_km": 0.4845814977973568,
+        "within_100_km": 0.7180616740088106
+      },
+      "La Rioja": {
+        "images": 12,
+        "median_km": 31.92208702084173,
+        "mean_km": 35.88030395103996,
+        "p90_km": 65.56198534246062,
+        "within_25_km": 0.3333333333333333,
+        "within_50_km": 0.75,
+        "within_100_km": 1.0
+      },
+      "Madrid": {
+        "images": 36,
+        "median_km": 34.25805666205677,
+        "mean_km": 119.273431418117,
+        "p90_km": 306.08322034141963,
+        "within_25_km": 0.3611111111111111,
+        "within_50_km": 0.6111111111111112,
+        "within_100_km": 0.6388888888888888
+      },
+      "Murcia": {
+        "images": 64,
+        "median_km": 56.51025550569471,
+        "mean_km": 107.84501446854864,
+        "p90_km": 253.9007668424846,
+        "within_25_km": 0.296875,
+        "within_50_km": 0.453125,
+        "within_100_km": 0.640625
+      },
+      "Navarre": {
+        "images": 19,
+        "median_km": 113.15303133447544,
+        "mean_km": 160.72749022983658,
+        "p90_km": 366.538317790405,
+        "within_25_km": 0.42105263157894735,
+        "within_50_km": 0.42105263157894735,
+        "within_100_km": 0.47368421052631576
+      },
+      "Valencia": {
+        "images": 188,
+        "median_km": 82.26113671800297,
+        "mean_km": 168.13166209914934,
+        "p90_km": 409.83313525091893,
+        "within_25_km": 0.3776595744680851,
+        "within_50_km": 0.4787234042553192,
+        "within_100_km": 0.5106382978723404
+      }
+    },
+    "cached_feature_inference_seconds": 2.6258399579674006,
+    "timing_note": "Classification, retrieval and medoid only; cached pinned encoder features. Excludes image encoding, loading, metrics and bootstrap.",
+    "predictions_sha256": "fa0424c391a2fd4b6e3a4b50ae8d8dc8b5bceb559c5f2048edca00cd3ff595be",
+    "caveats": [
+      "Official test previously scored for original hard-gate model; selected test photos used in live demos. Not a pristine untouched test. No test-driven fitting or tuning in this evaluation.",
+      "Uneven regional coverage; sequence bootstrap does not cover all spatial dependence.",
+      "External StreetCLIP pretraining overlap remains unknown.",
+      "Reference coverage changes along with model formulation versus original model; not a controlled single-component ablation."
+    ]
+  },
   "example": {
     "selection": "Development query closest to the latest median error, excluding live-game gallery; illustrative saved result.",
     "queryImage": "/research/example-query.jpg",
@@ -278,6 +527,10 @@
     "full_expansion_v1": {
       "path": "project/results/full_expansion_v1/metrics.json",
       "sha256": "fa77390346734b7b675774e37341324b7d0ca8f5c1e8bfdc6627ee97757a0aaf"
+    },
+    "full_model_test_v1": {
+      "path": "project/results/full_model_test_v1/metrics.json",
+      "sha256": "d33c144c0e6c506554ad913a70df65d3c679f6446805d48f3f0ccaef60b36829"
     },
     "holdout_comparison_v1": {
       "path": "project/results/holdout_comparison_v1/metrics.json",

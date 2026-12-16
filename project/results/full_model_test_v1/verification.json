@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "development_predictions_reproduced": 2000,
+  "all_test_errors_independently_checked": 1816,
+  "shared_training_ids": 0,
+  "shared_training_sequences": 0,
+  "minimum_training_gap_km": 1.0007604172356488,
+  "frozen_model_hash_unchanged": true,
+  "original_test_artifacts_preserved": true
+}

@@ -1,3 +1,5 @@
+**Final frozen-model test evaluation — 16 December:** `full_expansion_v1`, 58,491 references, all 1,816 official-test photos: median 44.7 km, mean 116.8 km, P90 333.6 km; 36.23% / 52.59% / 66.13% within 25 / 50 / 100 km. Same-photo original model median 99.7 km; paired final-minus-original median difference −54.9 km, approximate sequence-bootstrap 95% interval [−68.7, −43.5]. Previously used test set, no new tuning; not pristine unseen evidence. Model hash unchanged, all 2,000 development predictions reproduced, all test distances independently checked, no shared IDs/sequences and minimum reference separation above 1 km. Results in `results/full_model_test_v1`; notebook Run All passed and How It Works updated.
+
 **Test-photo demo update — 16 December:** each new game now draws five random photos from all 1,816 mainland official-test images, without repeats or reuse of the preceding game’s photos. Model remains frozen. Reset the hosted demo after deployment to replace an already-open development-photo game. Worker accepts metadata-free JPEGs as well as older PNGs. How It Works and presentation notes updated.
 
 # Project plan and progress

@@ -76,8 +76,9 @@ Do not call the ResNet→StreetCLIP change an architecture-only ablation: pretra
 | Development | Latest 58,491-reference soft | 2,000 | 36.5 / 120.0 |
 | Reserved holdout | Previous 26,396-reference soft | 1,000 | 21.2 / 103.7 |
 | Official test | Original 6,396-reference hard | 1,816 | 99.7 / 169.0 |
+| Official test | Final 58,491-reference soft | 1,816 | 44.7 / 116.8 |
 
-Never attribute 21.2 or 99.7 to the latest model. The latest model has no new independent test estimate. The current development within-25/100-km rates are 42.05% / 68.55%, and P90 is 390.6 km: large misses remain.
+Never attribute 21.2 or 99.7 to the latest model. The frozen latest model now has a full official-test evaluation: median 44.7 km, mean 116.8 km, P90 333.6 km; 36.23% within 25 km, 52.59% within 50 km and 66.13% within 100 km. On identical test photos, its median is 54.9 km lower than the original model (approximate paired sequence-group bootstrap 95% interval for final minus original: [−68.7, −43.5] km). The test set was already used for the earlier evaluation and a few demo rounds; this is not a pristine untouched test. No fitting or tuning followed scoring. The current development within-25/100-km rates are 42.05% / 68.55%, and P90 is 390.6 km: large misses remain.
 
 The fixed holdout comparison is useful because all three models saw the same 1,000 photos: original hard median 52.1, expanded hard 27.8, expanded soft 21.2 km. Soft-minus-expanded-hard median difference was −6.7 km, approximate paired 95% bootstrap interval [−9.9, −3.5]. It supports those changes on that selected sample. It does not evaluate the latest model or represent Spain’s population. Holdout coverage was uneven (Catalonia 235, Murcia 2, Castilla-La Mancha 4). The holdout is now exposed.
 
