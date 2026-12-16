@@ -21,7 +21,7 @@ Open `/host` and sign in using `HOST_PASSWORD` from the private `game/.env.produ
 3. Three photos are drawn without replacement from the 1,816-photo mainland official-test set. The model runs live on each photo while players guess.
 4. Players tap the photo to open a full-screen viewer. Pinch or use +/− to zoom, drag to pan, and close to return to the same draft map pin. Escape also closes the viewer. Changing rounds dismisses the viewer.
 5. Each player places a map pin and submits once. Host sees thinking/submitted statuses, including the model. Guesses and truth stay hidden until Reveal.
-6. Reveal shows named pins (tap/hover), highlights selected names and sorts geographic errors. Next photo advances. Final ranking uses total distance; missed-round counts stay visible and incomplete players follow complete players.
+6. Reveal shows named pins (tap/hover), highlights selected names and sorts geographic errors. Next photo advances. Final scores show total distance and mean error over submitted rounds. Ranking uses total distance; missed-round counts stay visible and incomplete players follow complete players.
 7. **Reset demo** asks for confirmation, clears participants and guesses, draws three new photos avoiding the previous set, and reopens joining. Students re-enter names; the worker stays connected.
 
 A fresh internal session ID is created on reset. Cookies are tied to that session, and all actions and worker jobs identify their session/round, so old tabs or delayed predictions cannot submit into a fresh demo. Internal IDs are not room codes and are never part of the joining URL. Previously deployed room-query links now open the same active demo.

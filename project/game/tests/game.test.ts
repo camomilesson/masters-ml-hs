@@ -43,7 +43,7 @@ test('reference metadata is reveal-only and host-only, without private storage k
 test('ending early scores only revealed rounds actually played',()=>{
  const g=room();hostAction(g,'start');assert.throws(()=>hostAction(g,'finish'));
  submit(g,'a',g.rounds[0].id,{latitude:40,longitude:-3});hostAction(g,'reveal');hostAction(g,'finish');
- const s=snapshot(g,'host');assert.ok('players'in s);assert.equal(s.phase,'finished');assert.equal(s.roundCount,2);assert.equal(s.playedRoundCount,1);assert.equal(s.players![0].completed,1);assert.equal(s.players![0].totalKm,0);
+ const s=snapshot(g,'host');assert.ok('players'in s);assert.equal(s.phase,'finished');assert.equal(s.roundCount,2);assert.equal(s.playedRoundCount,1);assert.equal(s.players![0].completed,1);assert.equal(s.players![0].totalKm,0);assert.equal(s.players![0].meanKm,0);assert.equal(s.players!.find(p=>p.id==='b')!.meanKm,null);
 });
 
  test('live game draws three distinct official-test photos and avoids the preceding game',async()=>{
@@ -60,3 +60,14 @@ test('ending early scores only revealed rounds actually played',()=>{
  assert.equal(next.length,3);assert.equal(new Set(next.map(p=>p.key)).size,3);
  assert.ok(next.every(p=>!first.some(q=>p.key===q.key)));
  });
+
+test('final mean uses submitted rounds, with no zero-error credit for missed guesses',()=>{
+ const g=room();hostAction(g,'start');
+ submit(g,'a',g.rounds[0].id,{latitude:41,longitude:-3});submit(g,'b',g.rounds[0].id,{latitude:41,longitude:-3});
+ assert.equal(snapshot(g,'host').players?.find(p=>p.id==='a')?.meanKm,null);
+ hostAction(g,'reveal');hostAction(g,'next');submit(g,'a',g.rounds[1].id,{latitude:40,longitude:-3});hostAction(g,'reveal');hostAction(g,'next');
+ const s=snapshot(g,'host');assert.ok('players'in s);
+ const a=s.players!.find(p=>p.id==='a')!,b=s.players!.find(p=>p.id==='b')!;
+ assert.equal(a.meanKm,a.totalKm/2);assert.equal(b.meanKm,b.totalKm);assert.equal(b.completed,1);
+ assert.equal(s.players!.find(p=>p.id==='model')!.meanKm,null);
+});

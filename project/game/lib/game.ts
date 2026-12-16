@@ -87,10 +87,11 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   const players=entrants.map(p=>{
     const guess=p.model?round?.model:round?.guesses[p.id];
     const errors=game.rounds.slice(0,game.phase==='finished'?game.index+1:Math.max(0,game.index)+(revealed?1:0)).map(r=>{const g=p.model?r.model:r.guesses[p.id];return g?distance(g,r.photo):null;});
+    const totalKm=errors.reduce<number>((sum,e)=>sum+(e??0),0),completed=errors.filter(e=>e!==null).length;
     return {id:p.id,name:p.name,model:p.model,status:guess?'submitted':p.model?(round?.modelError?'unavailable':online?(game.worker?.ready?(game.phase==='lobby'?'ready':'predicting'):'loading'):'offline'):'thinking',
       guess:revealed&&guess?{latitude:guess.latitude,longitude:guess.longitude}:null,
       errorKm:revealed&&guess?distance(guess,round.photo):null,
-      totalKm:errors.reduce<number>((sum,e)=>sum+(e??0),0),completed:errors.filter(e=>e!==null).length};
+      totalKm,completed,meanKm:game.phase==='finished'&&completed?totalKm/completed:null};
   });
   if(revealed) players.sort((a,b)=>game.phase==='finished'?(b.completed-a.completed)||(a.totalKm-b.totalKm)||a.name.localeCompare(b.name):(a.errorKm??Infinity)-(b.errorKm??Infinity)||a.name.localeCompare(b.name));
   const own=playerId?round?.guesses[playerId]:undefined;
