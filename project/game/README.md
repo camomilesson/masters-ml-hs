@@ -22,7 +22,7 @@ Open `/host` and sign in using `HOST_PASSWORD` from the private `game/.env.produ
 4. Players tap the photo to open a full-screen viewer. Pinch or use +/− to zoom, drag to pan, and close to return to the same draft map pin. Escape also closes the viewer. Changing rounds dismisses the viewer.
 5. Each player places a map pin and submits once. Host sees thinking/submitted statuses, including the model. Guesses and truth stay hidden until Reveal.
 6. Reveal shows named pins (tap/hover), highlights selected names and sorts geographic errors. Next photo advances. Final ranking uses total distance; missed-round counts stay visible and incomplete players follow complete players.
-7. **Reset demo** asks for confirmation, clears participants and guesses, draws three new photos avoiding the previous set, and reopens joining. Students re-enter names; the worker stays connected.
+7. **Reset demo** asks for confirmation, clears participants and guesses, draws five new photos avoiding the previous set, and reopens joining. Students re-enter names; the worker stays connected.
 
 A fresh internal session ID is created on reset. Cookies are tied to that session, and all actions and worker jobs identify their session/round, so old tabs or delayed predictions cannot submit into a fresh demo. Internal IDs are not room codes and are never part of the joining URL. Previously deployed room-query links now open the same active demo.
 
@@ -81,7 +81,7 @@ Browser rehearsal with a local server running:
 PLAYWRIGHT_BROWSERS_PATH="$PWD/project/.cache/playwright" npm run test:e2e --prefix project/game
 ```
 
-Use `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` to test the hosted app. This resets the active demo: run when no real game is in progress. The test plays three rounds with two independent phones and the real GPU worker; verifies photo enlargement, pinch zoom and preserved draft pins; checks access controls, hidden guesses, reconnects and reset isolation; and saves screenshots under ignored `test-results/`. No holdout/test performance is rescored.
+Use `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` to test the hosted app. This resets the active demo: run when no real game is in progress. The test plays five rounds with two independent phones and the real GPU worker; verifies photo enlargement, pinch zoom and preserved draft pins; checks access controls, hidden guesses, reconnects and reset isolation; and saves screenshots under ignored `test-results/`. No holdout/test performance is rescored.
 
 ## Retrieved references — host only, after Reveal
 
