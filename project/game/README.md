@@ -18,7 +18,7 @@ Open `/host` and sign in using `HOST_PASSWORD` from the private `game/.env.produ
 
 1. Open `/host`; the lobby and QR appear immediately. QR always opens `/play`.
 2. Students enter a display name. Start enables once at least one player has joined and the live worker is ready. Joining closes at Start; existing browser identities may reconnect.
-3. Three photos are drawn without replacement from a geographically spread 30-photo gallery. The model runs live on each photo while players guess.
+3. Five photos are drawn without replacement from the 1,816-photo mainland official-test set. The model runs live on each photo while players guess.
 4. Players tap the photo to open a full-screen viewer. Pinch or use +/− to zoom, drag to pan, and close to return to the same draft map pin. Escape also closes the viewer. Changing rounds dismisses the viewer.
 5. Each player places a map pin and submits once. Host sees thinking/submitted statuses, including the model. Guesses and truth stay hidden until Reveal.
 6. Reveal shows named pins (tap/hover), highlights selected names and sorts geographic errors. Next photo advances. Final ranking uses total distance; missed-round counts stay visible and incomplete players follow complete players.
@@ -57,9 +57,9 @@ The browser polls the API every 1.2 seconds. The laptop worker polls about once 
 
 ## Photos and maps
 
-The pool contains two deterministic samples from each of the 15 mainland communities, drawn from already-used development validation photos (gallery seed 20261216). Pool construction does not use prediction errors. Each new demo draws three randomly at runtime and avoids its predecessor's photos. This is a classroom game, not a new independent benchmark.
+The pool contains all 1,816 photos in the existing mainland official-test manifest. Selection does not use prediction errors. Each new demo draws five randomly at runtime and avoids its predecessor's photos. The model is frozen and test photos are excluded from its training reference set. These five demonstration rounds are not a population-level accuracy estimate.
 
-`gallery.server.json` retains coordinates, regions and OSV-5M/OpenStreetView source IDs server-side. Public PNGs have opaque names, preserve original decoded RGB pixels, and strip metadata. To rebuild the same pool from local images:
+`gallery.server.json` retains coordinates, regions and OSV-5M/OpenStreetView source IDs server-side. Public JPEGs have opaque names, preserve original decoded RGB pixels without recompression, and strip metadata. Older PNGs remain available for sessions opened before this change. To rebuild the same pool from local images:
 
 ```sh
 project/.venv/bin/python project/game/scripts/prepare_gallery.py

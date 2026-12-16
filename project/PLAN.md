@@ -1,3 +1,5 @@
+**Test-photo demo update — 16 December:** each new game now draws five random photos from all 1,816 mainland official-test images, without repeats or reuse of the preceding game’s photos. Model remains frozen. Reset the hosted demo after deployment to replace an already-open development-photo game. Worker accepts metadata-free JPEGs as well as older PNGs. How It Works and presentation notes updated.
+
 # Project plan and progress
 
 Last updated: 16 December 2026.

@@ -1,28 +1,57 @@
-"""Export a geographically spread 30-photo development gallery; strip metadata, preserve RGB pixels.
+"""Export the complete mainland official-test pool for random classroom rounds.
 
-This gallery is a game, not a new benchmark. It never uses held-out test cohorts.
+Strip JPEG metadata without recompressing pixels. No filtering by prediction error.
 """
-import csv,hashlib,json,random
+import csv, hashlib, io, json
 from pathlib import Path
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[2]
-GAME=ROOT/'game'
-with (ROOT/'audit/split_v1.csv').open() as f:
-    rows=[r for r in csv.DictReader(f) if r['split']=='validation']
-rng=random.Random(20261216)
-regions=sorted({r['region'] for r in rows})
-selected=[row for region in regions for row in rng.sample([r for r in rows if r['region']==region],2)]
-old=json.loads((GAME/'gallery.server.json').read_text())
-photos=[]
-for row in selected:
-    key=hashlib.sha256(('donde-gallery-v1:'+row['id']).encode()).hexdigest()[:20]
-    path=GAME/'public/photos'/f'{key}.png'
-    with Image.open(ROOT/'data/images/train'/f"{row['id']}.jpg") as original:
-        image=Image.frombytes('RGB',original.size,original.convert('RGB').tobytes())
-        image.save(path,optimize=True)
-    photos.append({'key':key,'path':f'/photos/{key}.png','sourceId':row['id'],'region':row['region'],'latitude':float(row['latitude']),'longitude':float(row['longitude'])})
-(GAME/'gallery.server.json').write_text(json.dumps(photos,indent=2)+'\n')
-used={p['path'] for p in photos}
-for previous in old:
-    if previous['path'] not in used:(GAME/'public'/previous['path'].lstrip('/')).unlink(missing_ok=True)
-print(f'Exported {len(photos)} metadata-free development photos, two per mainland community.')
+ROOT = Path(__file__).resolve().parents[2]
+GAME = ROOT / 'game'
+
+
+def strip_metadata(data):
+    assert data[:2] == b'\xff\xd8'
+    output = bytearray(data[:2])
+    position = 2
+    while position < len(data):
+        start = position
+        assert data[position] == 255
+        while data[position] == 255:
+            position += 1
+        marker = data[position]
+        position += 1
+        if marker == 0xDA:  # Preserve the entire compressed scan.
+            output.extend(data[start:])
+            return bytes(output)
+        size = int.from_bytes(data[position:position + 2], 'big')
+        end = position + size
+        if not (0xE0 <= marker <= 0xEF or marker == 0xFE):
+            output.extend(data[start:end])
+        position = end
+    raise ValueError('JPEG has no scan')
+
+
+def main():
+    with (ROOT / 'results/final_test_v1/test_manifest.csv').open() as source:
+        rows = list(csv.DictReader(source))
+    assert len(rows) == 1816 and len({row['id'] for row in rows}) == 1816
+    photos = []
+    for row in rows:
+        key = hashlib.sha256(('donde-test-v1:' + row['id']).encode()).hexdigest()[:20]
+        original = (ROOT / 'data/images/test' / f"{row['id']}.jpg").read_bytes()
+        clean = strip_metadata(original)
+        with Image.open(io.BytesIO(original)) as before, Image.open(io.BytesIO(clean)) as after:
+            assert before.convert('RGB').tobytes() == after.convert('RGB').tobytes()
+            assert not after.getexif()
+        path = f'/photos/{key}.jpg'
+        (GAME / 'public' / path.lstrip('/')).write_bytes(clean)
+        photos.append(dict(key=key, path=path, sourceId=row['id'], region=row['region'],
+                           latitude=float(row['latitude']), longitude=float(row['longitude'])))
+    assert len({photo['key'] for photo in photos}) == len(photos)
+    (GAME / 'gallery.server.json').write_text(json.dumps(photos, indent=2) + '\n')
+    # Keep prior assets for games that were already open when this deploy happened.
+    print(f'Exported {len(photos)} official-test photos; decoded RGB pixels verified unchanged.')
+
+
+if __name__ == '__main__':
+    main()

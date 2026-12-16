@@ -71,7 +71,7 @@ def main():
             try:
                 job=post('poll').get('job')
                 if not job:stop.wait(1);continue
-                if not re.fullmatch(r'/photos/[a-f0-9]{20}\.png',job['imagePath']):raise ValueError('Unexpected photo path')
+                if not re.fullmatch(r'/photos/[a-f0-9]{20}\.(?:png|jpg)',job['imagePath']):raise ValueError('Unexpected photo path')
                 image=client.get(job['imagePath']);image.raise_for_status()
                 if len(image.content)>10*1024*1024:raise ValueError('Photo exceeds 10 MB')
                 print(f"Predicting {job['roundId']} from the round photo…",flush=True)
