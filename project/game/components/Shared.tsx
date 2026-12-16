@@ -12,4 +12,4 @@ export function PlayerList({state,highlight,onHighlight}:{state:Active;highlight
    {results?<span className="player-error">{km(state.phase==='finished'?p.completed?p.totalKm:null:p.errorKm)}{state.phase==='finished'&&<small>{p.completed}/{state.roundCount} rounds</small>}</span>:<span className={`player-status status-${p.status}`}>{p.status==='submitted'?'✓ Submitted':p.status==='predicting'?'◌ Predicting':p.status==='loading'?'◌ Loading':p.status==='ready'?'✓ Ready':p.status==='thinking'?(state.phase==='lobby'?'Joined':'Thinking'):p.status==='offline'?'Offline':'Unavailable'}</span>}
  </button>)}</div>;
 }
-export function Legend(){return <div className="map-legend"><span><i style={{background:color('truth')}}/>Actual location</span><span><i style={{background:color('model')}}/>StreetCLIP</span><span>Tap a pin or name to highlight</span></div>;}
+export function Legend(){return <div className="map-legend"><span><i style={{background:color('truth')}}/>Actual location</span><span><i style={{background:color('model')}}/>GeoGuessr AI</span><span>Tap a pin or name to highlight</span></div>;}

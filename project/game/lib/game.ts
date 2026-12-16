@@ -25,7 +25,7 @@ export function join(game: Game, id: string, rawName: string, now=Date.now()) {
   if (game.phase!=='lobby') throw new GameError('This game has started. Joining is closed.',409);
   const name=rawName.trim().replace(/\s+/g,' ');
   if (!name || name.length>24 || /[\u0000-\u001f\u007f]/.test(name)) throw new GameError('Use a name between 1 and 24 characters.');
-  if (['model','streetclip','actual location'].includes(name.toLowerCase())) throw new GameError('That name is reserved.');
+  if (['model','streetclip','geoguessr ai','actual location'].includes(name.toLowerCase())) throw new GameError('That name is reserved.');
   if (game.players.length>=80) throw new GameError('This demo is full.',409);
   if (game.players.some(p=>p.name.toLowerCase()===name.toLowerCase())) throw new GameError('That name is taken. Add an initial.',409);
   game.players.push({id,name,joinedAt:now});
@@ -79,7 +79,7 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   const round=game.rounds[game.index];
   const revealed=game.phase==='reveal'||game.phase==='finished';
   const online=!!game.worker && now-game.worker.at<20000;
-  const entrants=[...game.players.map(p=>({...p,model:false})),{id:'model',name:'StreetCLIP',joinedAt:0,model:true}];
+  const entrants=[...game.players.map(p=>({...p,model:false})),{id:'model',name:'GeoGuessr AI',joinedAt:0,model:true}];
   const players=entrants.map(p=>{
     const guess=p.model?round?.model:round?.guesses[p.id];
     const errors=game.rounds.slice(0,game.phase==='finished'?game.rounds.length:Math.max(0,game.index)+(revealed?1:0)).map(r=>{const g=p.model?r.model:r.guesses[p.id];return g?distance(g,r.photo):null;});
