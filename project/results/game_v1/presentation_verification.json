@@ -1,0 +1,19 @@
+{
+  "local_checks_passed": true,
+  "five_live_rounds": true,
+  "reference_pin_overlay_and_toggle": true,
+  "selected_reference_combined_with_model_pin": true,
+  "reference_card_map_highlighting": true,
+  "early_finish_logic": true,
+  "how_page_public_and_responsive": true,
+  "interactive_pipeline_and_lambda_demo": true,
+  "actual_notebook_excerpts": 4,
+  "research_artifacts_exported_without_training": true,
+  "saved_median_development_example_verified": true,
+  "notebook_original_code_sources_preserved": true,
+  "notebook_all_readonly_cells_executed": true,
+  "unit_tests_passed": 15,
+  "production_build_passed": true,
+  "presenter_guide": "project/PRESENTATION_GUIDE.md",
+  "hosted_verification": "pending deployment"
+}

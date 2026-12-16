@@ -39,3 +39,9 @@ test('reference metadata is reveal-only and host-only, without private storage k
  for(const role of ['host','player'] as const){const s=snapshot(g,role,'a',13);assert.ok('references'in s);assert.deepEqual(s.references,[]);assert.ok(!JSON.stringify(s).includes('9876500'));}
  hostAction(g,'reveal',14);const hostView=snapshot(g,'host',undefined,15),playerView=snapshot(g,'player','a',15);assert.ok('references'in hostView&&'references'in playerView);assert.equal(hostView.references?.length,5);assert.deepEqual(playerView.references,[]);assert.ok(!JSON.stringify(hostView).includes('private/'));assert.equal(hostView.references?.filter(r=>r.selected).length,1);
 });
+
+test('ending early scores only revealed rounds actually played',()=>{
+ const g=room();hostAction(g,'start');assert.throws(()=>hostAction(g,'finish'));
+ submit(g,'a',g.rounds[0].id,{latitude:40,longitude:-3});hostAction(g,'reveal');hostAction(g,'finish');
+ const s=snapshot(g,'host');assert.ok('players'in s);assert.equal(s.phase,'finished');assert.equal(s.roundCount,2);assert.equal(s.playedRoundCount,1);assert.equal(s.players![0].completed,1);assert.equal(s.players![0].totalKm,0);
+});

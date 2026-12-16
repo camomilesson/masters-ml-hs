@@ -1,0 +1,315 @@
+{
+  "updated": "16 December 2026",
+  "stages": [
+    {
+      "label": "Constant location",
+      "references": 6396,
+      "median": 314.7614127935317,
+      "mean": 316.2738252702742,
+      "within25": 0.0015,
+      "within100": 0.0545,
+      "source": "baselines_v1",
+      "lesson": "Establish what an image-free predictor can do."
+    },
+    {
+      "label": "ResNet18 \u00b7 1-NN",
+      "references": 6396,
+      "median": 305.20028254240196,
+      "mean": 328.18599431925867,
+      "within25": 0.151,
+      "within100": 0.273,
+      "source": "baselines_v1",
+      "lesson": "Some close matches, but a large failure tail."
+    },
+    {
+      "label": "ResNet18 \u00b7 tuned ridge",
+      "references": 6396,
+      "median": 277.4012295584238,
+      "mean": 290.9641406970559,
+      "within25": 0.0055,
+      "within100": 0.0805,
+      "source": "ridge_sweep_v1",
+      "lesson": "Regularization helped only a little."
+    },
+    {
+      "label": "ResNet18 \u00b7 MLP",
+      "references": 6396,
+      "median": 251.13814766501608,
+      "mean": 277.83628762322667,
+      "within25": 0.014,
+      "within100": 0.135,
+      "source": "mlp_v1",
+      "lesson": "Training median 45.4 km versus validation 251.1 km: substantial overfitting."
+    },
+    {
+      "label": "ResNet18 \u00b7 partial fine-tuning",
+      "references": 6396,
+      "median": 255.40021855194294,
+      "mean": 277.84420934763364,
+      "within25": 0.008,
+      "within100": 0.1175,
+      "source": "resnet_comparison_v1",
+      "lesson": "Improved its matched frozen control (277.9 km), but not the earlier MLP."
+    },
+    {
+      "label": "ResNet18 \u00b7 tuned kNN",
+      "references": 6396,
+      "median": 260.61487500901865,
+      "mean": 277.87420202700565,
+      "within25": 0.016,
+      "within100": 0.1375,
+      "source": "knn_sweep_v1",
+      "lesson": "Neighbour count and aggregation matter."
+    },
+    {
+      "label": "StreetCLIP \u00b7 1-NN",
+      "references": 6396,
+      "median": 89.9086940777774,
+      "mean": 195.30903159101914,
+      "within25": 0.3165,
+      "within100": 0.515,
+      "source": "streetclip_v1",
+      "lesson": "The representation package made the largest step forward."
+    },
+    {
+      "label": "StreetCLIP \u00b7 hard geographic gate",
+      "references": 6396,
+      "median": 58.88569955942155,
+      "mean": 147.71492408425325,
+      "within25": 0.3215,
+      "within100": 0.5995,
+      "source": "hybrid_geolocation_v1",
+      "lesson": "A training-only area classifier helped retrieval."
+    },
+    {
+      "label": "Expanded \u00b7 hard gate",
+      "references": 26396,
+      "median": 44.1053326115274,
+      "mean": 135.6399171372812,
+      "within25": 0.396,
+      "within100": 0.642,
+      "source": "data_expansion_v2",
+      "lesson": "More reference coverage helped."
+    },
+    {
+      "label": "Expanded \u00b7 soft weighting",
+      "references": 26396,
+      "median": 37.447025123037555,
+      "mean": 124.14839520381571,
+      "within25": 0.4205,
+      "within100": 0.668,
+      "source": "soft_weighting_v1",
+      "lesson": "Guide retrieval without discarding entire areas."
+    },
+    {
+      "label": "All eligible \u00b7 soft weighting",
+      "references": 58491,
+      "median": 36.50709966054414,
+      "mean": 119.99583261592572,
+      "within25": 0.4205,
+      "within100": 0.6855,
+      "source": "full_expansion_v1",
+      "lesson": "More than doubling references now gives a modest gain."
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort": "Development validation",
+      "model": "Latest soft model",
+      "references": 58491,
+      "n": 2000,
+      "images": 2000,
+      "median_km": 36.50709966054414,
+      "mean_km": 119.99583261592572,
+      "p90_km": 390.6012003957768,
+      "within_25_km": 0.4205,
+      "within_50_km": 0.5635,
+      "within_100_km": 0.6855,
+      "source": "full_expansion_v1",
+      "note": "Reused for development; no independent new test estimate."
+    },
+    {
+      "cohort": "Reserved holdout",
+      "model": "Previous soft model",
+      "references": 26396,
+      "n": 1000,
+      "images": 1000,
+      "median_km": 21.166804585697545,
+      "mean_km": 103.72461581661916,
+      "p90_km": 384.54834963291376,
+      "within_25_km": 0.535,
+      "within_50_km": 0.64,
+      "within_100_km": 0.747,
+      "source": "holdout_comparison_v1",
+      "note": "Fixed comparison before exposure; uneven geography; not the latest model."
+    },
+    {
+      "cohort": "Official test",
+      "model": "Original hard-gate model",
+      "references": 6396,
+      "n": 1816,
+      "images": 1816,
+      "median_km": 99.67482241569893,
+      "mean_km": 168.9767177900586,
+      "p90_km": 440.62675514533066,
+      "within_25_km": 0.20759911894273128,
+      "within_50_km": 0.3524229074889868,
+      "within_100_km": 0.5005506607929515,
+      "source": "final_test_v1",
+      "note": "Earlier locked model only; not a score for either later soft model."
+    }
+  ],
+  "example": {
+    "selection": "Development query closest to the latest median error, excluding live-game gallery; illustrative saved result.",
+    "queryImage": "/research/example-query.jpg",
+    "queryId": "320784236105658",
+    "truth": {
+      "latitude": 36.85097543146,
+      "longitude": -3.9847119677895
+    },
+    "prediction": {
+      "latitude": 36.779377018356,
+      "longitude": -4.3851773956217
+    },
+    "errorKm": 36.52747104778847,
+    "references": [
+      {
+        "rank": 1,
+        "image": "/research/example-ref-1.jpg",
+        "referenceId": "4499926653354047",
+        "latitude": 36.737533659482,
+        "longitude": -4.2243322797448,
+        "similarity": 0.9058125013205764,
+        "areaProbability": 0.4874867943392504,
+        "score": 0.9022200409333464,
+        "weight": 0.20810360418959775,
+        "medoidObjectiveKm": 12.44504203528658,
+        "selected": false
+      },
+      {
+        "rank": 2,
+        "image": "/research/example-ref-2.jpg",
+        "referenceId": "2820237611572879",
+        "latitude": 36.777962319383,
+        "longitude": -4.3850801228632,
+        "similarity": 0.9019887144004539,
+        "areaProbability": 0.4874867943392504,
+        "score": 0.8983962540132239,
+        "weight": 0.1999847040561806,
+        "medoidObjectiveKm": 3.8934082711813476,
+        "selected": false
+      },
+      {
+        "rank": 3,
+        "image": "/research/example-ref-3.jpg",
+        "referenceId": "264052015462852",
+        "latitude": 36.779377018356,
+        "longitude": -4.3851773956217,
+        "similarity": 0.9017990196425926,
+        "areaProbability": 0.4874867943392504,
+        "score": 0.8982065592553625,
+        "weight": 0.19959839375791433,
+        "medoidObjectiveKm": 3.847530478631162,
+        "selected": true
+      },
+      {
+        "rank": 4,
+        "image": "/research/example-ref-4.jpg",
+        "referenceId": "1376478289406047",
+        "latitude": 36.782370899346,
+        "longitude": -4.3865167722994,
+        "similarity": 0.9010842558565642,
+        "areaProbability": 0.4874867943392504,
+        "score": 0.8974917954693341,
+        "weight": 0.1981560985515949,
+        "medoidObjectiveKm": 3.8961083846416784,
+        "selected": false
+      },
+      {
+        "rank": 5,
+        "image": "/research/example-ref-5.jpg",
+        "referenceId": "977827382956422",
+        "latitude": 36.803692420237,
+        "longitude": -4.4032347067503,
+        "similarity": 0.8990469681224853,
+        "areaProbability": 0.4874867943392504,
+        "score": 0.8954545077352553,
+        "weight": 0.1941571994447123,
+        "medoidObjectiveKm": 5.4922888252154545,
+        "selected": false
+      }
+    ]
+  },
+  "excerpts": [
+    {
+      "title": "The split",
+      "section": "Frozen buffered validation split v1 \u2014 11 December 2026",
+      "text": "Select exactly 2,000 validation photos by random individual-image sampling, proportionally allocated across autonomous communities. Use seed `20261211`; regions organize proportional sampling only. No whole geographic cells are held out."
+    },
+    {
+      "title": "The representation",
+      "section": "StreetCLIP embedding-engine comparison \u2014 11 December 2026",
+      "text": "Pinned `geolocal/StreetCLIP` revision `e3561ba2ad9bf14c9efd6b0092607b8497efbfea`. Load only the vision encoder and visual projection, with frozen weights. Use official RGB/bicubic resize336/center crop336/CLIP normalization and float32 MPS inference. Save unnormalized projected **768-dimensional** embeddings; cosine search handles normalization implicitly and ridge standardizes using retained training rows only. No text prompts or encoder fine-tuning."
+    },
+    {
+      "title": "Soft weighting",
+      "section": "Soft geographic weighting \u2014 11 December 2026",
+      "text": "Reuse the expanded **26,396 training references**, pinned StreetCLIP embeddings and saved **60-area classifier**. Original **2,000-image development validation** stays unchanged. No download, image encoding, classifier refit or calibration."
+    },
+    {
+      "title": "The held-out check",
+      "section": "Reserved-holdout comparison \u2014 11 December 2026",
+      "text": "**Freeze before scoring:** compare the original 6,396-reference hard top-three-area gate, expanded 26,396-reference hard gate and expanded soft ranking at **\u03bb=0.005**. All use 60 training-only geographic clusters and a five-neighbour medoid weighted by original inverse cosine distances. No classifier, reference, parameter or aggregation changes. The selected candidate is the existing expanded soft model; these scores do not select a new winner."
+    }
+  ],
+  "sources": {
+    "baselines_v1": {
+      "path": "project/results/baselines_v1/metrics.json",
+      "sha256": "ed40f10850b870b4d07384d81fbeb44e8d7c5054b56cd3e3bb6a72b22f0a707a"
+    },
+    "data_expansion_v2": {
+      "path": "project/results/data_expansion_v2/metrics.json",
+      "sha256": "039270ac1edff66f0ccaf81b7e7f1c93962ad9df5b876e4a1f594ec21a8dc488"
+    },
+    "final_test_v1": {
+      "path": "project/results/final_test_v1/metrics.json",
+      "sha256": "92826d46a15863396b6a48219c6bf34798d567404b46e750c82cd4cb20052daf"
+    },
+    "full_expansion_v1": {
+      "path": "project/results/full_expansion_v1/metrics.json",
+      "sha256": "fa77390346734b7b675774e37341324b7d0ca8f5c1e8bfdc6627ee97757a0aaf"
+    },
+    "holdout_comparison_v1": {
+      "path": "project/results/holdout_comparison_v1/metrics.json",
+      "sha256": "5c67189f220b700df6451298eb6f66520be3ce37d432a5054521f52bed57f459"
+    },
+    "hybrid_geolocation_v1": {
+      "path": "project/results/hybrid_geolocation_v1/metrics.json",
+      "sha256": "d3f639ae99219706dc04ca897607109c35429f37476d1dcfce6ca3f5b81dc69e"
+    },
+    "knn_sweep_v1": {
+      "path": "project/results/knn_sweep_v1/metrics.json",
+      "sha256": "b566ea9b1d6b4c1253052bc2f7e5043677bd455c6cde02ba3be6a5e1ea446462"
+    },
+    "mlp_v1": {
+      "path": "project/results/mlp_v1/metrics.json",
+      "sha256": "1adc90d4f73c14fc83be3aa7cdd815f0b2dc072305af8cd8a28b1ad2e02d6222"
+    },
+    "resnet_comparison_v1": {
+      "path": "project/results/resnet_comparison_v1/metrics.json",
+      "sha256": "f4e9f54370b218f31ed0935fc8709a1a5558a827275a178a6ea4fadd6ca7c28d"
+    },
+    "ridge_sweep_v1": {
+      "path": "project/results/ridge_sweep_v1/metrics.json",
+      "sha256": "6cef5b64f62a676f70a88a11b0abff6f9a517e8c626769e5a981c813969723fc"
+    },
+    "soft_weighting_v1": {
+      "path": "project/results/soft_weighting_v1/metrics.json",
+      "sha256": "3e0705cd768ede655857f34d1cc353a42d23cc2c88ced6d8ace84bf5da9199d3"
+    },
+    "streetclip_v1": {
+      "path": "project/results/streetclip_v1/metrics.json",
+      "sha256": "0777fb0b991692fc1bddd1cab5b043ec44d3989cbcee6b6c04f97a3d94cdd628"
+    }
+  }
+}

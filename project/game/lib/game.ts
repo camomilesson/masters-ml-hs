@@ -42,6 +42,9 @@ export function hostAction(game: Game, action: string, now=Date.now()) {
     if (game.phase!=='reveal') throw new GameError('Reveal the current round first.',409);
     if (game.index+1===game.rounds.length) game.phase='finished';
     else {game.index++;game.phase='guessing';game.rounds[game.index].startedAt=now;}
+  } else if(action==='finish'){
+    if(game.phase!=='reveal')throw new GameError('Reveal the current round before ending.',409);
+    game.phase='finished';
   } else throw new GameError('Unknown host action.');
 }
 export function submit(game: Game, id: string, roundId: string, value: unknown, now=Date.now()) {
@@ -83,7 +86,7 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   const entrants=[...game.players.map(p=>({...p,model:false})),{id:'model',name:'GeoGuessr AI',joinedAt:0,model:true}];
   const players=entrants.map(p=>{
     const guess=p.model?round?.model:round?.guesses[p.id];
-    const errors=game.rounds.slice(0,game.phase==='finished'?game.rounds.length:Math.max(0,game.index)+(revealed?1:0)).map(r=>{const g=p.model?r.model:r.guesses[p.id];return g?distance(g,r.photo):null;});
+    const errors=game.rounds.slice(0,game.phase==='finished'?game.index+1:Math.max(0,game.index)+(revealed?1:0)).map(r=>{const g=p.model?r.model:r.guesses[p.id];return g?distance(g,r.photo):null;});
     return {id:p.id,name:p.name,model:p.model,status:guess?'submitted':p.model?(round?.modelError?'unavailable':online?(game.worker?.ready?(game.phase==='lobby'?'ready':'predicting'):'loading'):'offline'):'thinking',
       guess:revealed&&guess?{latitude:guess.latitude,longitude:guess.longitude}:null,
       errorKm:revealed&&guess?distance(guess,round.photo):null,
@@ -91,7 +94,7 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   });
   if(revealed) players.sort((a,b)=>game.phase==='finished'?(b.completed-a.completed)||(a.totalKm-b.totalKm)||a.name.localeCompare(b.name):(a.errorKm??Infinity)-(b.errorKm??Infinity)||a.name.localeCompare(b.name));
   const own=playerId?round?.guesses[playerId]:undefined;
-  return {role,sessionId:game.sessionId,phase:game.phase,roundNumber:game.index+1,roundCount:game.rounds.length,roundId:round?.id??null,
+  return {role,sessionId:game.sessionId,phase:game.phase,roundNumber:game.index+1,roundCount:game.rounds.length,playedRoundCount:Math.max(0,game.index+1),roundId:round?.id??null,
     photo:round?{key:round.photo.key,path:round.photo.path}:null,
     references:role==='host'&&revealed?(round?.references||[]).map(({assetKey,...ref})=>({...ref,thumbnailUrl:`/api/reference?session=${game.sessionId}&round=${round.id}&rank=${ref.rank}&size=thumb`,imageUrl:`/api/reference?session=${game.sessionId}&round=${round.id}&rank=${ref.rank}&size=full`})):[],
     truth:revealed&&round?{latitude:round.photo.latitude,longitude:round.photo.longitude}:null,

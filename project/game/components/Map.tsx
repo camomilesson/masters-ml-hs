@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import type { Point } from '@/lib/game';
 import { color } from '@/lib/client';
-export type Pin=Point & {id:string;name:string};
+export type Pin=Point & {id:string;name:string;referenceRank?:number;reference?:boolean};
 export default function GameMap({pins=[],choice,onPick,locked=false,fitKey='',highlight,onHighlight}:{pins?:Pin[];choice?:Point|null;onPick?:(p:Point)=>void;locked?:boolean;fitKey?:string;highlight?:string;onHighlight?:(id:string)=>void}){
   const element=useRef<HTMLDivElement>(null),map=useRef<L.Map|null>(null),layer=useRef<L.LayerGroup|null>(null);
   const pinKey=JSON.stringify(pins);
@@ -22,8 +22,8 @@ export default function GameMap({pins=[],choice,onPick,locked=false,fitKey='',hi
     if(!map.current||!layer.current)return;layer.current.clearLayers();
     const all=[...pins];if(choice&&!pins.length)all.push({...choice,id:'you',name:'Your guess'});
     for(const pin of all){
-      const el=document.createElement('div');el.className=`map-pin ${pin.id==='truth'?'truth-pin':pin.id==='model'?'model-pin':''} ${highlight===pin.id?'pin-highlight':''}`;
-      el.style.background=pin.id==='you'?'#153b31':color(pin.id);el.textContent=pin.id==='truth'?'★':pin.id==='model'?'M':pin.name.charAt(0).toUpperCase();
+      const el=document.createElement('div');el.className=`map-pin ${pin.id==='truth'?'truth-pin':pin.id==='model'?'model-pin':''} ${pin.reference?'reference-pin':''} ${pin.id==='model'&&pin.referenceRank?'model-reference':''} ${highlight===pin.id?'pin-highlight':''}`;
+      el.style.background=pin.reference?'#fffef9':pin.id==='you'?'#153b31':color(pin.id);el.textContent=pin.reference?String(pin.referenceRank):pin.id==='truth'?'★':pin.id==='model'?'M':pin.name.charAt(0).toUpperCase();if(pin.referenceRank)el.dataset.reference=String(pin.referenceRank);
       const label=document.createElement('span');label.textContent=pin.name;
       L.marker([pin.latitude,pin.longitude],{icon:L.divIcon({html:el,className:'pin-wrapper',iconSize:[32,32],iconAnchor:[16,16]}),title:pin.name,zIndexOffset:highlight===pin.id?2000:pin.id==='truth'?1000:pin.id==='model'?200:0}).bindTooltip(label,{direction:'top',offset:[0,-15]}).on('click',()=>onHighlight?.(pin.id)).addTo(layer.current);
     }

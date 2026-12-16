@@ -1,5 +1,15 @@
 # Next-session handoff — 15 December 2026
 
+## Presentation preparation — 16 December 2026
+
+Five user requests implemented: reference pins on host Reveal (four numbered hollow pins plus selected-reference badge on AI marker; toggle; card/map highlighting), five rounds with optional confirmed early finish, revised research-notebook narrative, a presenter guide/Q&A, and public `/how-it-works`.
+
+Notebook opening now separates evaluation identities and shows the development progression. Late expansion is moved into the evaluation narrative; final inference/game section added. All original code cells are preserved in order, and all artifact-reading cells executed successfully. Source metric/model artifacts are unchanged.
+
+`game/components/HowItWorks.tsx` uses `game/research.generated.json` and `game/public/research/`, exported from saved artifacts by `scripts/prepare_presentation.py`. Includes real charts, actual notebook excerpts, an illustrative λ sandbox, a cached median-error example outside the game gallery, evaluation caveats, architecture and questions. `PRESENTATION_GUIDE.md` gives a five-minute script, exact training/inference steps and likely questions. The final encoder is a frozen StreetCLIP ViT-L/14, not ResNet; the scaler/KMeans/logistic classifier are fitted by us.
+
+Local five-round live-GPU rehearsal, explanation-page browser checks, 15 rule/storage tests and production build passed. Hosted verification follows deployment; see `results/game_v1/presentation_verification.json`. Reset once after upgrading to replace a saved three-round demo with five. User understanding rehearsal is still to be done together; an asynchronous question asks which part they want to practise. Earlier dated sections below are historical.
+
 ## Retrieved-reference panel — 16 December 2026
 
 Reveal-only host **Why this guess?** panel implemented with five exact predictor references, selected-medoid highlight, visual cosine scores and enlarge/zoom controls. JPEG bytes are stored in private Supabase bucket `geo-references`, not polled game JSON. Bucket creation, authenticated roundtrip, public-download denial and cleanup passed. No SQL or env changes required. Updated laptop worker sends previews; restart it to use this feature. Local and hosted three-round live-GPU rehearsals passed with image-access controls. The hosted check took 55.4 seconds and verified real private-storage uploads, reference enlargement, selected coordinates and old-session rejection after Reset. The feature is deployed; refreshed host screens show **Why this guess?** after Reveal. Source: `game/lib/references.ts`, `game/app/api/reference/route.ts`, `game/components/ReferencesPanel.tsx`. See `game/README.md`.
