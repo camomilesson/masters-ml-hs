@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "baseline_predictions_reproduced": true,
+  "independent_all2000_distance_checks": true,
+  "independent_ranking_and_medoid_checks": 30,
+  "protected_hashes_unchanged": true,
+  "geometry": {
+    "development": {
+      "images": 2000,
+      "minimum_training_gap_km": 1.0001780859888036,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    },
+    "reserved_holdout": {
+      "images": 1000,
+      "minimum_training_gap_km": 1.0000165827410454,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    },
+    "official_test": {
+      "images": 1816,
+      "minimum_training_gap_km": 1.0007604172356488,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    }
+  },
+  "raw_image_encoder_checks": {
+    "passed": true,
+    "raw_image_checks": 16,
+    "training_rows": [
+      0,
+      5,
+      500,
+      6395,
+      6396,
+      10000,
+      20000,
+      26395,
+      26396,
+      27000,
+      32000,
+      40000,
+      48000,
+      55000,
+      58000,
+      58490
+    ],
+    "maximum_absolute_feature_difference": 7.62939453125e-06,
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "embedding_sha256": "d63ec0f429de01a6722dd4ebba774ecc0ebfb43032f9638b106137db74320732"
+  },
+  "exact_eligibility_set_verified": true
+}

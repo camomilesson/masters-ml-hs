@@ -6,8 +6,9 @@ import httpx
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--workers',type=int,default=12);p.add_argument('--limit',type=int,default=21000);p.add_argument('--tag',default='full');a=p.parse_args()
- rows=list(csv.DictReader((ROOT/'results/data_expansion_v2/download_manifest.csv').open()))[:a.limit]
+ p=argparse.ArgumentParser();p.add_argument('--workers',type=int,default=12);p.add_argument('--limit',type=int,default=21000);p.add_argument('--tag',default='full');p.add_argument('--result-dir',default='results/data_expansion_v2');a=p.parse_args()
+ result_dir=ROOT/a.result_dir
+ rows=list(csv.DictReader((result_dir/'download_manifest.csv').open()))[:a.limit]
  dest=ROOT/'data/images/train';dest.mkdir(parents=True,exist_ok=True)
  client=httpx.Client(follow_redirects=True,timeout=60,limits=httpx.Limits(max_connections=a.workers+2,max_keepalive_connections=a.workers+2))
  urls={};locks={r['archive']:threading.Lock() for r in rows}; stats={'wire_bytes':0,'requests':0,'retries':0}; lock=threading.Lock()
@@ -60,6 +61,6 @@ def main():
    if i%100==0 or i==len(rows):print(f'{i}/{len(rows)} {counts} elapsed={time.perf_counter()-t:.1f}s',flush=True)
  elapsed=time.perf_counter()-t;client.close()
  report={'started_utc':started,'workers':a.workers,'requested':len(rows),'elapsed_seconds':elapsed,'counts':counts,'downloaded_jpeg_bytes':jpegbytes,**stats,'images_per_second':counts['downloaded']/elapsed,'jpeg_MB_per_second':jpegbytes/elapsed/1e6,'failures':failures}
- (ROOT/'results/data_expansion_v2'/f'download_{a.tag}.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+ (result_dir/f'download_{a.tag}.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
  if failures:raise SystemExit(1)
 if __name__=='__main__':main()

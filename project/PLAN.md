@@ -1,12 +1,21 @@
 # Project plan and progress
 
-Last updated: 11 December 2026.
+Last updated: 16 December 2026.
 
 ## Resume here
 
-**Current position:** completed the fixed three-model comparison on the previously reserved 1,000-image holdout. Median/mean: original hard **52.1/152.1 km**, expanded hard **27.8/115.4 km**, expanded soft λ=0.005 **21.2/103.7 km**. Soft is 53.5% within 25 km and 74.7% within 100 km. No model refit, retuning or selection from outcomes. Holdout is now exposed; uneven geography limits generalization. Development soft score remains 37.4/124.1 km. Earlier original-model official test remains 99.7/169.0 km; not rescored.
+**Supabase verified — 16 December:** production configuration and separate laptop-worker secret are saved privately in ignored environment files. Real Supabase REST read/write and conditional-version checks passed; temporary test row removed. Next: Vercel import (`project/game`), production environment import, deployment and hosted rehearsal.
 
-**Next step:** build the small map demo and prepare the course report using the fixed expanded soft model. Preserve development, reserved-holdout and earlier official-test results as separate evaluations with their model/reference identities. No automatic tuning from the holdout; future reuse must be acknowledged.
+**Local game ready — 15 December:** `game/` contains the separate projector/phone views and `scripts/game_worker.py` runs the model live via outbound jobs. Local production-build rehearsal passed: two independent phones, three rounds and three real MPS predictions; 9 rule/concurrency tests passed. Supabase migration and storage adapter are prepared but hosted Supabase/Vercel are not configured. User requested local first. Resume with [SESSION_TODO.md](SESSION_TODO.md).
+
+**Predictor ready — 15 December:** `predictor.py` exposes photo/Pillow-image inference, batches, cached embeddings and a JSON CLI. Default: 58,491-reference `full_expansion_v1`; previous soft model supported. All 4,000 saved development predictions and five-neighbour IDs reproduced exactly; 16 raw-photo checks passed. No refit or new evaluation. See [predictor interface](PREDICTOR.md) and `results/predictor_v1/verification.json`. Next: implement the demo using the user’s requested interaction design.
+
+**Latest milestone — 14 December:** fixed all-eligible expansion completed with 58,491 training references. Development median/mean 36.5/120.0 km versus 37.4/124.1 km for the fixed 26,396-reference soft model. No tuning; held-out sequences and >=1 km buffers preserved against all three evaluation sets. Reserved holdout and official test not rescored. See [full expansion report](results/full_expansion_v1/README.md).
+
+
+**Previous evaluation milestone (11 December):** completed the fixed three-model comparison on the previously reserved 1,000-image holdout. Median/mean: original hard **52.1/152.1 km**, expanded hard **27.8/115.4 km**, expanded soft λ=0.005 **21.2/103.7 km**. Soft is 53.5% within 25 km and 74.7% within 100 km. No model refit, retuning or selection from outcomes. Holdout is now exposed; uneven geography limits generalization. Development soft score remains 37.4/124.1 km. Earlier original-model official test remains 99.7/169.0 km; not rescored.
+
+**Next step:** review the local game, then configure Supabase/Vercel and rehearse the hosted version; prepare the course report. The latest candidate is `data/models/full_expansion_v1.joblib`; the previous 26,396-reference soft model remains preserved. The latest candidate has development results only. Preserve development, reserved-holdout and earlier official-test results as separate evaluations with their model/reference identities. No automatic tuning from the holdout; future reuse must be acknowledged.
 
 Read this file for current decisions and outstanding work, [VISION.md](VISION.md) for the initial scope, and [main.ipynb](main.ipynb) for results and analysis. Refer to saved artifacts before repeating work. Existing embeddings can be indexed by the split; re-extraction is unnecessary.
 
@@ -181,7 +190,7 @@ Evidence: [hybrid report](results/hybrid_geolocation_v1/README.md), complete met
 
 Optional robustness checks: a larger buffer, multiple spatial splits, whole-area holdouts and creator effects. Optional representation comparison: CLIP or DINO. These are not requirements for the first complete result.
 
-### 5. Final evaluation and delivery — test complete; demo/report pending
+### 5. Final evaluation and delivery — test/local demo complete; hosted rehearsal/report pending
 
 - [x] Lock the declared median-selected 60-area/top-3/k=5 medoid before test scoring; model/package/protocol hashes saved.
 - [x] Download/CRC-verify all 1,816 official mainland test JPEGs (three cached, 1,813 new; 37.5 sec) and extract pinned StreetCLIP features (140.3 sec).
@@ -189,7 +198,8 @@ Optional robustness checks: a larger buffer, multiple spatial splits, whole-area
 - [x] Score the locked model and two predeclared fixed references on all test images; verify saved outputs and approximate sequence-group uncertainty intervals.
 - [x] Prepare [PRELIMINARY_PRESENTATION.md](PRELIMINARY_PRESENTATION.md) with implemented/planned pipeline diagrams, experimental evidence, actual examples and proposed roadmap; final submission still pending.
 - [ ] Prepare submission-ready course report: consolidate the completed experiment/test reports, method, comparisons, errors, limitations and compute costs.
-- [ ] Build a small demo: show a photo, accept a human map pin, reveal model/true locations and compare distance errors.
+- [x] Build and rehearse the local multiplayer photo/map demo with live model inference.
+- [ ] Configure Supabase/Vercel and rehearse the hosted game on several devices.
 
 #### Official-test outcome (locked model; no test-driven choice)
 
@@ -350,3 +360,13 @@ Artifacts: [reserved-holdout report](results/holdout_comparison_v1/README.md), `
 ## Topics saved for later discussion
 
 - [ ] Discuss image augmentation from class in a later session; user explicitly deferred this discussion. No augmentation experiment authorized or run yet.
+
+
+## All-eligible mainland expansion v1 — complete
+
+| Fixed soft-weighting model | Median km | Mean km | Within 25 km | Within 100 km |
+|---|---:|---:|---:|---:|
+| 26,396 references | 37.4 | 124.1 | 42.05% | 66.80% |
+| 58,491 references | 36.5 | 120.0 | 42.05% | 68.55% |
+
+Same fixed method, new clusters/classifier and larger reference pool. Development-only comparison; no new independent test estimate. See [report](results/full_expansion_v1/README.md), protocol and verification. Training references have no IDs/sequences in common with any evaluation cohort and >=1 km separation. Current and earlier packages are preserved; decide demo default explicitly.

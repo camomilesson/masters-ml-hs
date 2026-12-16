@@ -1,0 +1,57 @@
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 58227.40it/s]
+[transformers] [1mCLIPVisionModelWithProjection LOAD REPORT[0m from: geolocal/StreetCLIP
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+full_expansion_v1 passed
+soft_weighting_v1 passed
+{
+  "passed": true,
+  "models": {
+    "full_expansion_v1": {
+      "development_predictions_exact": 2000,
+      "all_neighbor_ids_exact": true,
+      "single_query_consistency_checks": 8,
+      "invalid_features_rejected": true,
+      "model_sha256": "b9ce926d94990685172fb4f98475fcdff9b214e1d9b370885d07e6a5732d6ec1",
+      "raw_image_checks": 16,
+      "maximum_feature_difference": 0.0,
+      "pillow_and_path_agree": true,
+      "json_serializable": true,
+      "device": "mps",
+      "warm_single_photo_seconds": 0.14421474980190396
+    },
+    "soft_weighting_v1": {
+      "development_predictions_exact": 2000,
+      "all_neighbor_ids_exact": true,
+      "single_query_consistency_checks": 8,
+      "invalid_features_rejected": true,
+      "model_sha256": "524aa983b1a67b0e352d8bcb6168dd236bab449e8addf2fe32fcf2a7cdd7a4f6"
+    }
+  }
+}

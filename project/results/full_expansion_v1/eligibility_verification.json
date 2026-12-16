@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "exact_all_eligible_set_verified": true,
+  "unique_training_ids": 58491,
+  "unique_training_sequences": 13103,
+  "training_region_counts": {
+    "Andalusia": 7887,
+    "Aragon": 3163,
+    "Asturias": 1609,
+    "Basque Country": 2604,
+    "Cantabria": 1877,
+    "Castille and Leon": 9824,
+    "Castille-La Mancha": 1752,
+    "Catalonia": 9773,
+    "Extremadura": 2214,
+    "Galicia": 5143,
+    "La Rioja": 663,
+    "Madrid": 4943,
+    "Murcia": 822,
+    "Navarre": 1441,
+    "Valencia": 4776
+  },
+  "coordinates_and_sequences_match_source": true,
+  "protected_hashes_unchanged": true
+}

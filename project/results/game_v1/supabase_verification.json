@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "real_supabase_rest": true,
+  "table_read": true,
+  "insert": true,
+  "conditional_update": true,
+  "stale_version_rejected": true,
+  "readback": true,
+  "temporary_row_removed": true
+}

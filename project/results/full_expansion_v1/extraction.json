@@ -1,0 +1,14 @@
+{
+  "shape": [
+    58491,
+    768
+  ],
+  "dtype": "float32",
+  "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+  "reused": 26396,
+  "newly_encoded": 32095,
+  "elapsed_seconds": 2517.6306324158795,
+  "embedding_sha256": "d63ec0f429de01a6722dd4ebba774ecc0ebfb43032f9638b106137db74320732",
+  "manifest_sha256": "c5ea92b956ab0bea3b6a62d977e4eb218e82152df461ee89b71e26c84c33c01f",
+  "device": "mps"
+}

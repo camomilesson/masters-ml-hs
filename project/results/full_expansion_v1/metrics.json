@@ -1,0 +1,24 @@
+{
+  "training_images": 58491,
+  "baseline_training_images": 26396,
+  "baseline": {
+    "images": 2000,
+    "median_km": 37.447025123037555,
+    "mean_km": 124.14839520381571,
+    "p90_km": 394.97016076512705,
+    "within_25_km": 0.4205,
+    "within_50_km": 0.5605,
+    "within_100_km": 0.668
+  },
+  "expanded": {
+    "images": 2000,
+    "median_km": 36.50709966054414,
+    "mean_km": 119.99583261592572,
+    "p90_km": 390.6012003957768,
+    "within_25_km": 0.4205,
+    "within_50_km": 0.5635,
+    "within_100_km": 0.6855
+  },
+  "evaluation": "Existing 2000-image development validation only; both other evaluations remain unscored. Previously exposed evaluation history remains disclosed.",
+  "elapsed_fit_and_evaluation_seconds": 19.24245004169643
+}

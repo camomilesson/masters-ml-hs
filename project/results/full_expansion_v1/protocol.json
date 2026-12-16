@@ -1,0 +1,54 @@
+{
+  "frozen_utc": "2026-12-14T16:01:52.045552+00:00",
+  "source_hashes": {
+    "source": "a850221021b6333338085f9c98ba91fd4d13dd42070c9644081d6df11082f34e",
+    "archive": "cc24ad8dbb49edeec3eaf473c811352acbee101186bc781c632d9e9b274c54e9",
+    "split": "3c144a238f6d5c24081bfd98fb680df48bd721f524e14123f157d99b96d33718",
+    "holdout": "3995d7fc8f554b3aeccf3b863bd6fc3dbfdbaeb72bcf39a9f98448938b701a7f",
+    "test": "6005b99a628a9f7183582e1fcf7d087fe4f64223964b551d601259820b0c4045"
+  },
+  "training_manifest_sha256": "c5ea92b956ab0bea3b6a62d977e4eb218e82152df461ee89b71e26c84c33c01f",
+  "download_manifest_sha256": "c5ea92b956ab0bea3b6a62d977e4eb218e82152df461ee89b71e26c84c33c01f",
+  "source_images": 89665,
+  "training_images": 58491,
+  "existing_references": 26396,
+  "additional_references": 32095,
+  "geometry": {
+    "development": {
+      "images": 2000,
+      "minimum_training_gap_km": 1.0001780859888036,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    },
+    "reserved_holdout": {
+      "images": 1000,
+      "minimum_training_gap_km": 1.0000165827410454,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    },
+    "official_test": {
+      "images": 1816,
+      "minimum_training_gap_km": 1.0007604172356488,
+      "shared_ids": 0,
+      "shared_sequences": 0
+    }
+  },
+  "settings": {
+    "clusters": 60,
+    "lambda": 0.005,
+    "k": 5,
+    "classifier_C": 1,
+    "seed": 20261211,
+    "cluster_n_init": 10,
+    "classifier_max_iter": 1000,
+    "classifier_tol": 0.0001
+  },
+  "policy": "All eligible official-training mainland images, no sequence cap. Hold out entire evaluation sequences and >=1km from all evaluation photos. No new evaluation photos selected. Score development only; no tuning. Training-set growth also changes view diversity.",
+  "protected_hashes": {
+    "data/models/soft_weighting_v1.joblib": "524aa983b1a67b0e352d8bcb6168dd236bab449e8addf2fe32fcf2a7cdd7a4f6",
+    "data/models/final_geolocation_v1.joblib": "580362e8a9de85ffa5493a3b4745b4eacfd377c3e848f689966954018480f377",
+    "results/holdout_comparison_v1/metrics.json": "5c67189f220b700df6451298eb6f66520be3ce37d432a5054521f52bed57f459",
+    "results/final_test_v1/metrics.json": "92826d46a15863396b6a48219c6bf34798d567404b46e750c82cd4cb20052daf"
+  },
+  "evaluation": "Existing 2000-image development validation only; both other evaluations remain unscored. Previously exposed evaluation history remains disclosed."
+}
