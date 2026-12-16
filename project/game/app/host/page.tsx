@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import GameMap from '@/components/GameMap';
+import ReferencesPanel from '@/components/ReferencesPanel';
 import { Brand, Connection, Legend, pinsFor, PlayerList } from '@/components/Shared';
 import { action, Active, useGame } from '@/lib/client';
 export default function Host(){
@@ -24,5 +25,6 @@ export default function Host(){
  <section className="host-stage"><div className="photo-panel"><div className="panel-caption"><span>THE PHOTO</span><span>{revealed?'REVEALED':'LOOK CLOSELY'}</span></div>{state.photo&&<img className="round-photo" src={state.photo.path} alt="Street-level view somewhere in mainland Spain"/>}<div className="photo-footer">{revealed?'Same photo. Different instincts.':'No hints. Just pixels.'}<span>↗</span></div></div>
  <div className="map-panel"><GameMap pins={pinsFor(state)} locked fitKey={`${state.roundId}-${state.phase}`} highlight={highlight} onHighlight={setHighlight}/>{revealed?<Legend/>:<div className="map-cover-label">Guesses stay hidden until the reveal.</div>}</div>
  <aside className="ranking-panel"><div className="section-heading"><h2>{state.phase==='finished'?'Final ranking':revealed?'Closest wins':'The players'}</h2><span>{state.phase==='finished'?'TOTAL ERROR':revealed?'DISTANCE':'STATUS'}</span></div><PlayerList state={state} highlight={highlight} onHighlight={setHighlight}/>{state.phase==='finished'&&<p className="muted">Lowest total distance wins. Players with missed rounds follow those who completed every round.</p>}</aside></section></>}
+ {revealed&&state&&<ReferencesPanel key={state.roundId} references={state.references}/>}
  <footer className="host-footer"><span>MAINLAND SPAIN · LIVE INFERENCE</span><span>StreetCLIP / 58,491 reference photos</span></footer></main>;
 }

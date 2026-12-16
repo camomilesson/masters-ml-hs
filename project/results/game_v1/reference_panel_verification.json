@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "local_live_three_round_rehearsal": true,
+  "real_gpu_reference_retrieval": true,
+  "five_reference_thumbnails": true,
+  "selected_reference_matches_predicted_coordinates": true,
+  "reference_enlargement": true,
+  "metadata_host_only_after_reveal": true,
+  "image_requests_before_reveal_rejected": true,
+  "player_image_requests_rejected": true,
+  "private_supabase_bucket_verified": true,
+  "image_bytes_not_in_game_snapshots": true,
+  "unit_tests_passed": 14,
+  "production_build_passed": true,
+  "hosted_rehearsal": "pending deployment"
+}

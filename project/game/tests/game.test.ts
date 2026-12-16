@@ -31,3 +31,11 @@ test('random rounds have no repeats and avoid the previous demo gallery',async()
  assert.equal(new Set(first.map(p=>p.key)).size,3);assert.equal(new Set(second.map(p=>p.key)).size,3);assert.ok(second.every(p=>!first.some(q=>p.key===q.key)));
  assert.equal(pool.length,12);assert.throws(()=>samplePhotos(pool,13,[],()=>0));
 });
+
+test('reference metadata is reveal-only and host-only, without private storage keys',()=>{
+ const g=room();hostAction(g,'start',10);const job=workerPoll(g,'w',true,'token',11)!;
+ const references=Array.from({length:5},(_,i)=>({rank:i+1,referenceId:String(9876500+i),latitude:40+i,longitude:-3,selected:i===0,cosineSimilarity:.8,rankingScore:.7,aggregationWeight:.2,assetKey:`private/${i}`}));
+ workerResult(g,'w',{sessionId:g.sessionId,roundId:job.roundId,lease:job.lease,prediction:{latitude:40,longitude:-3},references},12);
+ for(const role of ['host','player'] as const){const s=snapshot(g,role,'a',13);assert.ok('references'in s);assert.deepEqual(s.references,[]);assert.ok(!JSON.stringify(s).includes('9876500'));}
+ hostAction(g,'reveal',14);const hostView=snapshot(g,'host',undefined,15),playerView=snapshot(g,'player','a',15);assert.ok('references'in hostView&&'references'in playerView);assert.equal(hostView.references?.length,5);assert.deepEqual(playerView.references,[]);assert.ok(!JSON.stringify(hostView).includes('private/'));assert.equal(hostView.references?.filter(r=>r.selected).length,1);
+});

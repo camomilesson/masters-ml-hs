@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "bucket": "geo-references",
+  "private": true,
+  "upload_and_authenticated_download": true,
+  "public_download_denied": true,
+  "temporary_probe_removed": true
+}

@@ -2,7 +2,8 @@ export type Point = { latitude: number; longitude: number };
 export type Photo = Point & { key: string; path: string; sourceId: string };
 export type Guess = Point & { at: number };
 export type Player = { id: string; name: string; joinedAt: number };
-export type Round = { id: string; photo: Photo; guesses: Record<string, Guess>; model?: Guess; modelName?: string; modelError?: string; lease?: { worker: string; token: string; until: number }; startedAt?: number };
+export type RetrievedReference = Point & {rank:number;referenceId:string;selected:boolean;cosineSimilarity:number;rankingScore:number;aggregationWeight:number;assetKey:string};
+export type Round = { id: string; photo: Photo; guesses: Record<string, Guess>; model?: Guess; modelName?: string; modelError?: string; references?:RetrievedReference[]; lease?: { worker: string; token: string; until: number }; startedAt?: number };
 export type Game = { code: string; sessionId: string; phase: 'lobby'|'guessing'|'reveal'|'finished'; index: number; players: Player[]; rounds: Round[]; worker?: { id: string; at: number; ready: boolean }; createdAt: number };
 export class GameError extends Error { constructor(message: string, public status = 400) { super(message); } }
 export function point(value: unknown): Point {
@@ -65,13 +66,13 @@ export function workerPoll(game: Game, worker: string, ready: boolean, token: st
   if (!round.lease || round.lease.until<=now) round.lease={worker,token,until:now+60000};
   return {sessionId:game.sessionId,roundId:round.id,photoKey:round.photo.key,imagePath:round.photo.path,lease:round.lease.token};
 }
-export function workerResult(game: Game, worker: string, payload: {sessionId?:string;roundId:string;lease:string;prediction?:unknown;model?:string;error?:string},now=Date.now()) {
+export function workerResult(game: Game, worker: string, payload: {sessionId?:string;roundId:string;lease:string;prediction?:unknown;model?:string;error?:string;references?:RetrievedReference[]},now=Date.now()) {
   const round=game.rounds[game.index];
   if ((payload.sessionId && payload.sessionId!==game.sessionId) || game.phase!=='guessing' || round?.id!==payload.roundId) throw new GameError('Round closed; result discarded.',409);
   if (round.lease?.worker!==worker || round.lease.token!==payload.lease || round.lease.until<now) throw new GameError('Prediction lease expired.',409);
   if (round.model || round.modelError) return; // retry after a lost response
   if (payload.error) round.modelError='Prediction unavailable';
-  else {round.model={...point(payload.prediction),at:now};round.modelName=String(payload.model||'StreetCLIP').slice(0,100);}
+  else {round.references=payload.references||[];round.model={...point(payload.prediction),at:now};round.modelName=String(payload.model||'StreetCLIP').slice(0,100);}
   game.worker={id:worker,at:now,ready:true};
 }
 export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: string, now=Date.now()) {
@@ -92,6 +93,7 @@ export function snapshot(game: Game, role:'host'|'player'|'guest', playerId?: st
   const own=playerId?round?.guesses[playerId]:undefined;
   return {role,sessionId:game.sessionId,phase:game.phase,roundNumber:game.index+1,roundCount:game.rounds.length,roundId:round?.id??null,
     photo:round?{key:round.photo.key,path:round.photo.path}:null,
+    references:role==='host'&&revealed?(round?.references||[]).map(({assetKey,...ref})=>({...ref,thumbnailUrl:`/api/reference?session=${game.sessionId}&round=${round.id}&rank=${ref.rank}&size=thumb`,imageUrl:`/api/reference?session=${game.sessionId}&round=${round.id}&rank=${ref.rank}&size=full`})):[],
     truth:revealed&&round?{latitude:round.photo.latitude,longitude:round.photo.longitude}:null,
     players,playerId:playerId??null,ownGuess:own?{latitude:own.latitude,longitude:own.longitude}:null,
     submitted:players.filter(p=>p.status==='submitted'&&!p.model).length,workerOnline:online,workerReady:online&&!!game.worker?.ready};

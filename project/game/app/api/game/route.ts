@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest } from 'next/server';
 import { change, storageMode } from '@/lib/store';
+import { removeReferences } from '@/lib/references';
 import { ACTIVE_DEMO,activeDemo,roundPhotos } from '@/lib/demo';
 import { GameError,snapshot,join,hostAction,submit,resetGame } from '@/lib/game';
 import { host,player,cookie,sign,sameOrigin,equal,json,failure } from '@/lib/auth';
@@ -30,9 +31,10 @@ export async function POST(req:NextRequest){try{
       submit(g,session.id,String(body.roundId),body.guess);return;
     }
     if(!host(req))throw new GameError('Host sign-in required.',401);
-    if(body.action==='reset')resetGame(g,roundPhotos(g.rounds.map(r=>r.photo.key)));
+    if(body.action==='reset'){const keys=g.rounds.flatMap(r=>(r.references||[]).map(ref=>ref.assetKey));resetGame(g,roundPhotos(g.rounds.map(r=>r.photo.key)));return keys;}
     else hostAction(g,body.action);
   });
+  if(body.action==='reset'&&Array.isArray(result))await removeReferences(result).catch(()=>console.error('Old reference cleanup unavailable.'));
   const session=player(req,game.sessionId);
   if(body.action==='join'){
     const identity=game.players.find(p=>p.id===result);

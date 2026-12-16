@@ -82,3 +82,11 @@ PLAYWRIGHT_BROWSERS_PATH="$PWD/project/.cache/playwright" npm run test:e2e --pre
 ```
 
 Use `GAME_TEST_URL=https://donde-game.vercel.app GAME_TEST_ENV_FILE=.env.production.local` to test the hosted app. This resets the active demo: run when no real game is in progress. The test plays three rounds with two independent phones and the real GPU worker; verifies photo enlargement, pinch zoom and preserved draft pins; checks access controls, hidden guesses, reconnects and reset isolation; and saves screenshots under ignored `test-results/`. No holdout/test performance is rescored.
+
+## Retrieved references — host only, after Reveal
+
+Open **Why this guess?** below the host map after revealing a round. Five training-photo references are shown in soft-ranking order, with the selected geographic medoid labelled **Prediction location**. Any reference opens in the full-screen zoom/pan viewer. Visual similarity is a cosine score, not a confidence probability. This is retrieval evidence, not an attribution of individual pixels or proof of causal reasoning.
+
+The worker sends metadata-free JPEG thumbnails (320 px maximum edge) and larger previews (960 px maximum edge) from the exact five returned predictor matches. The coordinate predictor is unchanged. The Vercel API validates ranks, weights, JPEG bounds and that the selected reference's coordinates match the prediction. Images are stored outside shared game state, in private Supabase bucket `geo-references`; snapshots contain only small metadata and guarded image URLs. No new environment variables or SQL migration are required. The bucket has already been created and verified. For a new Supabase project, run `project/.venv/bin/python project/scripts/setup_reference_storage.py` once using its private production configuration.
+
+`/api/reference` requires a host cookie, the current session/round, and a revealed phase. Player and pre-reveal requests are rejected. Old-session URLs stop working after Reset, and stored images are removed on Reset. Full previews load only when opened; thumbnail bytes do not travel in every polling response. If preview storage fails, the coordinate prediction is still submitted without references. Past rounds predicted by an older worker do not retroactively get reference images.

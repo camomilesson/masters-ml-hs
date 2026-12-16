@@ -1,5 +1,9 @@
 # Next-session handoff — 15 December 2026
 
+## Retrieved-reference panel — 16 December 2026
+
+Reveal-only host **Why this guess?** panel implemented with five exact predictor references, selected-medoid highlight, visual cosine scores and enlarge/zoom controls. JPEG bytes are stored in private Supabase bucket `geo-references`, not polled game JSON. Bucket creation, authenticated roundtrip, public-download denial and cleanup passed. No SQL or env changes required. Updated laptop worker sends previews; restart it to use this feature. Local three-round live-GPU rehearsal passed with image-access controls; hosted verification follows deployment. Source: `game/lib/references.ts`, `game/app/api/reference/route.ts`, `game/components/ReferencesPanel.tsx`. See `game/README.md`.
+
 ## Single-demo update — 16 December 2026
 
 User requested and approved: no visible rooms/codes; one fixed `/play` QR; host opens `/host` directly; confirmed Reset clears players/guesses and reopens joining; player photos enlarge full-screen with pinch/pan; draw 3 random photos without replacement from a geographically spread 30-photo development gallery, avoiding the previous set. Implemented and passed local and hosted real-GPU three-round rehearsals plus 11 tests. Reset rotates internal session/round IDs and invalidates prior player cookies, guesses and worker results. No Supabase migration or environment changes needed.
